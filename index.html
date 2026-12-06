@@ -252,6 +252,26 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
 .lg-btn{font:inherit;color:var(--ink);border:3px solid var(--ink);border-radius:999px;background:var(--green);padding:2px 16px;cursor:pointer}
 .lg-btn.lg-y{background:var(--yellow)}.lg-btn.lg-w{background:#FFFFFF}.lg-btn.lg-c{background:var(--coral)}
 .lg-btn:active{transform:scale(.96)}
+.cq{position:fixed;inset:0;z-index:100;background:rgba(62,58,57,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+.cq[hidden]{display:none}
+.cq-box{background:#fff;border:3px solid var(--ink);border-radius:22px;padding:20px 18px;max-width:360px;width:100%;text-align:center;box-shadow:0 6px 0 var(--ink)}
+.cq-box h3{font-weight:400;font-size:20px;margin:0 0 8px}
+.cq-box p{margin:6px 0 12px}
+.cq-box textarea{width:100%;min-height:80px;font:inherit;color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:8px;background:var(--paper);resize:vertical;box-sizing:border-box}
+.cq-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.cq-rb{position:fixed;top:-30px;width:7px;height:22px;border:2px solid var(--ink);border-radius:4px;z-index:101;pointer-events:none;animation:cqfall linear forwards}
+@keyframes cqfall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--dx),110vh) rotate(var(--rot))}}
+.cq-ht{position:fixed;bottom:-30px;z-index:101;pointer-events:none;color:var(--coral);line-height:1;animation:cqup ease-out forwards}
+@keyframes cqup{0%{transform:translate(0,0) scale(.6);opacity:1}100%{transform:translate(var(--dx),-110vh) scale(1.2);opacity:.9}}
+.cq-fab{position:fixed;right:14px;bottom:14px;z-index:90;border-radius:999px;border:3px solid var(--ink);background:#CDB7E8;color:var(--ink);font:inherit;font-size:16px;line-height:1.2;cursor:pointer;box-shadow:0 4px 0 var(--ink);padding:8px 16px;animation:cqpulse 2s ease-in-out infinite}
+@keyframes cqpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@media (prefers-reduced-motion:reduce){.cq-fab{animation:none}}
+.cq-fab:active{transform:scale(.94)}
+.cq-box{position:relative}
+.cq-undo{margin-top:12px}
+.cq-back{border:0;background:none;color:var(--ink);font:inherit;font-size:14px;line-height:1;cursor:pointer;opacity:.6;padding:4px 6px;text-decoration:underline;text-underline-offset:3px}
+.cq-x{position:absolute;top:6px;right:8px;width:30px;height:30px;border:0;background:none;color:var(--ink);font:inherit;font-size:24px;line-height:1;cursor:pointer;opacity:.6}
+@media (prefers-reduced-motion:reduce){.cq-rb,.cq-ht{display:none}}
 .lg-dayhead{display:flex;justify-content:space-between;border-bottom:3px dashed var(--ink);padding:6px 0 2px;margin-top:8px}
 .lg-num{font-family:"Iansui",sans-serif;font-weight:400;font-size:21px}
 .lg-entry{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:3px dashed #e6e0d4}
@@ -422,6 +442,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
 </section>
 
 <footer>祝旅途愉快✿臭豬不可以當瑞比<br>小豬可以咬臭豬</footer>
+<div id="cq" class="cq" hidden><div class="cq-box" id="cq-body"></div></div>
 </div>
 <div id="printDoc"></div>
 
@@ -451,68 +472,100 @@ const TRIP = {
   ],
 
   days: [
-    { date:"12/21", iso:"2026-12-21", wk:"一", city:"miyazaki", scene:"takachiho", title:"抵達北九州,自駕前往宮崎", items:[
+    { date:"12/21", iso:"2026-12-21", wk:"一", city:"miyazaki", scene:"takachiho", title:"抵達北九州→高千穗→宮崎市區", items:[
       { time:"06:15", name:"抵達北九州機場", tag:"plane", note:"入境,領行李" },
       { time:"07:00", name:"早餐:在機場解決", tag:"meal", note:"1樓抵達大廳有 7-Eleven", place:"北九州空港 セブンイレブン" },
       { g:"養豬蓄銳", time:"07:30", name:"A:3樓展望台(免費)", tag:"rest", note:"3 樓,可看飛機起降、坐南側展望台的人工草皮與桌椅吃早餐。行李可推行李車或先寄放" },
       { g:"養豬蓄銳", time:"07:30", name:"B:2樓拍照點:銀河鐵道999 梅特爾人偶", tag:"rest", note:"2 樓航廈內紀念拍照點" },
-      { g:"養豬蓄銳", time:"07:30", name:"C:3樓足湯(南展望台旁,收費)", tag:"rest", note:"可邊泡腳邊看飛機,據說九州只有這裡有" },
-      { time:"09:00", name:"取租車", tag:"car", note:"記得帶駕照正本+日文譯本" },
-      { time:"09:30", name:"自駕前往高千穗", tag:"car", drive:"北九州機場→高千穗 約3.5~4小時" },
-{ time:"13:30(預計)", name:"停車:第1御塩井停車場", tag:"car", note:"第1御塩井1,000日圓(划船報到處在場內)。第2停車場1,000日圓。第3大橋800日圓(入場後60分鐘免費)。第4押方500日圓(入場後60分鐘免費)。第5田口野免費,但步行到乘船處約30分鐘", map:"高千穂峡 第1御塩井駐車場" },      { g:"午餐", time:"時間待定", name:"A:千穗之家(食事処 千穂の家)", tag:"meal", note:"★首推:在峽谷步道旁,最不繞路省時間。在高千穗峽步道入口旁,有流水麵,最省移動時間。營業 10:00~16:00,年中無休(舊資料);冬天有沒有流水麵沒確認。電話 0982-72-2115", place:"食事処 千穂の家 高千穂町" },
-      { g:"午餐", time:"時間待定", name:"B:ともえまる食堂", tag:"meal", note:"在高千穗神社附近,有高千穗牛炙燒丼、南蠻炸雞定食。營業 11:00~13:45(週一到週五還有 17:00~19:00),12/21 中午有開,建議 13:00 前到", place:"ともえまる食堂 高千穂町" },
-      { g:"午餐", time:"時間待定", name:"C:高千穗牛燒肉 和", tag:"meal", note:"高千穗牛。營業 11:00~14:00、17:00~20:30,週三休(12/21 週一有開)。午餐時段到 14:00,建議 13:30 前到", place:"高千穂牛焼肉 和 高千穂町" },
-      { time:"14:00", name:"高千穗峽步道(划船可選)", tag:"walk", book:"https://zh-tw-62123.site-translation.com/boat/detail.php", note:"步道免費入場,直接沿著峽谷走就能看到柱狀岩壁和真名井瀑布。划船可選,30分鐘/艘,最多3人,5,100日圓,8:30~17:00(最後受付16:30),河水暴漲會停開。可網路預約(乘船日2週前起到前2日9:00止,待官網確認),也有當日受付", map:"高千穂峡 貸しボート受付", feat:"約12萬年前阿蘇火山的熔岩被河水切開,形成高數十公尺的柱狀岩壁峽谷。真名井瀑布從岩壁落入翠綠潭水,划船可以近看,是高千穗最經典的畫面。" },      { g:"神社(二選一)", time:"15:15", name:"A:高千穗神社", tag:"torii", drive:"高千穗峽→高千穗神社 約10分(預計)", note:"參拜免費,境內平緩好走,30~50分鐘能走完主要動線。每晚的夜神樂(約20:00起,成人約1,000日圓)時間與價格待確認,而且當晚要開車去宮崎,時間對不上", feat:"位置貼近鎮中心,被高大杉木環繞,環境沉穩。境內有「夫婦杉」,也能感受高千穗神樂文化。", luck:"夫婦和合、緣結、家庭圓滿。夫婦杉是兩人牽手繞樹三圈,祈求感情圓滿", map:"高千穂神社" },
-      { g:"神社(二選一)", time:"15:15", name:"B:天岩戶神社(西本宮)+天安河原", tag:"torii", note:"參拜免費。停車場部分收費(費用待確認)", map:"天岩戸神社 西本宮", feat:"日本神話中天照大神躲進岩洞的傳說地。西本宮隔著河谷遙拜洞窟,步行約10分鐘可到天安河原,河灘上堆滿祈願的小石塔,氣氛安靜。", drive:"高千穗峽→天岩戶神社 約15分(預計)", luck:"主打開運招福、緣分、家庭平安,祭祀太陽神天照大神,適合祈求整體運勢轉好。天安河原堆小石塔許願。" },
-      { time:"19:30(預計)", name:"宮崎天空塔藝術飯店 入住", tag:"car", map:"宮崎県宮崎市高千穂通2-1-26 アートホテル宮崎スカイタワー", drive:"天岩戶神社→飯店 約2.5~3小時(預計)" },
-      { g:"晚餐", time:"晚上", name:"A:辛麺屋 桝元", tag:"meal", note:"★首推:開到凌晨,若從高千穗開回宮崎比預計晚,這間最不怕趕不上。辛麵,辣度從0辛到30辛可選,不吃辣可點0辛。中央通店 19:00 才開,營業到隔天凌晨3:00(週五到週日到4:00),無休", place:"辛麺屋 桝元 宮崎市" },
-      { g:"晚餐", time:"晚上", name:"B:ぐんけい 隠蔵", tag:"meal", note:"地頭雞炭火燒、雞肉刺身,從飯店步行約10分鐘。如果超過20:00才到市區,A、C 比較保險。營業 17:00~24:00(最後點餐23:00),不定休,建議先訂位,電話 0985-28-4365", place:"ぐんけい 隠蔵 宮崎市" },
-      { g:"晚餐", time:"晚上", name:"C:新鮮やきとり 恵屋プラス", tag:"meal", note:"庶民串燒居酒屋,出餐快,有炭烤雞肉串、南蠻炸雞、肉捲飯糰。宮崎市有「恵屋プラス」系列分店(昭和町店、大塚店等),另一份查核寫多數週一 17:00 起營業,我自己沒查到", place:"新鮮やきとり 恵屋プラス 宮崎市" },
-      { g:"晚餐", time:"晚上", name:"D:おぐら 本店", tag:"meal", note:"元祖南蠻炸雞定食。營業 11:00~15:00(最後點餐14:30)、17:00~20:30(最後點餐19:50);週二和第1、3週三休,12/21 是週一有開。19:30 入住後再過去很趕,電話 0985-22-2296", place:"おぐら 本店 宮崎市" }
+      { g:"養豬蓄銳", time:"07:30", name:"C:3樓足湯(南展望台旁,收費)", tag:"rest", note:"可邊泡腳邊看飛機,據說九州只有這裡有。務必準時取車出發" },
+      { time:"09:00", name:"取租車", tag:"car", note:"記得帶台灣駕照正本+日文譯本,確認車型與免滿油還車規定" },
+      { time:"09:30", name:"自駕前往高千穗", tag:"car", note:"建議走高速公路為主爭取時間", drive:"北九州機場→高千穗 約3.5~4小時" },
+      { time:"13:15(預計)", name:"停車:第1御塩井停車場", tag:"car", note:"第1御塩井1,000日圓(划船報到處在場內)。第2停車場1,000日圓。第3大橋800日圓(入場後60分鐘免費)。第4押方500日圓(入場後60分鐘免費)。第5田口野免費,但步行到乘船處約30分鐘", map:"高千穂峡 第1御塩井駐車場" },
+      { g:"午餐", time:"13:15(預計)", name:"A:ともえまる食堂", tag:"meal", note:"★首推:高千穗神社旁,招牌高千穗牛炙燒丼、南蠻炸雞定食。午間營業 11:00~14:00(部分標示最後點餐 13:45),週一有開,不可預約,建議 13:00~13:20 前抵達。若點了南蠻炸雞,晚餐請避開炸雞類。地址:宮崎県高千穂町三田井 1265-13", place:"ともえまる食堂 高千穂町" },
+      { g:"午餐", time:"13:15(預計)", name:"B:千穗之家(食事処 千穂の家)", tag:"meal", note:"就在高千穗峽步道入口旁,最不繞路省時間。營業 10:00~16:00,冬季有沒有流水麵以現場為準。電話 0982-72-2115", place:"食事処 千穂の家 高千穂町" },
+      { g:"午餐", time:"13:15(預計)", name:"C:高千穗牛燒肉 和", tag:"meal", note:"高千穗牛燒肉,午間營業 11:00~14:00,週一有開,建議 13:30 前到。若選這家,12/22 晚餐可再調整燒肉比例", place:"高千穂牛焼肉 和 高千穂町" },
+      { time:"14:15", name:"高千穗峽步道(不划船)", tag:"walk", note:"免費入場,沿峽谷步道欣賞柱狀岩壁與真名井瀑布,約 45~60 分鐘", map:"高千穂峡 真名井の滝", feat:"約12萬年前阿蘇火山的熔岩被河水切開,形成高數十公尺的柱狀岩壁峽谷。真名井瀑布從岩壁落入翠綠潭水,是高千穗最經典的畫面。" },
+      { time:"15:15", name:"天岩戶神社(西本宮)+天安河原", tag:"torii", note:"參拜免費,停留約 1~1.5 小時。停車場部分收費(費用待確認)。不排高千穗神社與夜神樂;約 16:45~17:00 天黑前出發往宮崎市區", map:"天岩戸神社 西本宮", feat:"日本神話中天照大神躲進岩洞的傳說地。西本宮隔著河谷遙拜洞窟,步行約10分鐘可到天安河原,河灘上堆滿祈願的小石塔,氣氛安靜。", drive:"高千穗峽→天岩戶神社 約15分(預計)", luck:"主打開運招福、緣分、家庭平安,祭祀太陽神天照大神,適合祈求整體運勢轉好。天安河原堆小石塔許願。" },
+      { time:"19:30(預計)", name:"宮崎天空塔藝術飯店 入住", tag:"car", note:"先回飯店停好車、放行李,再步行出門吃晚餐", map:"宮崎県宮崎市高千穂通2-1-26 アートホテル宮崎スカイタワー", drive:"天岩戶神社→飯店 約2.5~3小時(預計)" },
+      { g:"晚餐", time:"晚上", name:"A:辛麺屋 桝元 中央通店", tag:"meal", note:"★首推:週一 19:00~翌 03:00(最後點餐 02:30),最不怕長途開太晚打烊。辣度 0 辛到 30 辛可選,和中午的肉類、丼飯錯開。地址:宮崎県宮崎市中央通 8-29 池亀ビル 1F", place:"辛麺屋 桝元 中央通店 宮崎" },
+      { g:"晚餐", time:"晚上", name:"B:ぐんけい 本店隠蔵", tag:"meal", note:"宮崎地頭雞炭火燒名店,營業 17:00~24:00(最後點餐 23:00),無自家停車場。想吃豐盛地雞正餐可選這家,建議先訂位,電話 0985-28-4365。地址:宮崎県宮崎市中央通 8-12", place:"ぐんけい 本店隠蔵 宮崎市" },
+      { g:"晚餐", time:"晚上", name:"C:釜揚げうどん 織田薪 本店", tag:"meal", note:"Tabelog 烏龍麵百名店,週一 19:00~翌 01:00 營業,柚香溫熱烏龍麵加豆皮壽司,只收現金,適合晚到暖胃", place:"釜揚げうどん 織田薪 本店" },
+      { g:"晚餐", time:"晚上", name:"D:ギョーザ専門店 黒兵衛", tag:"meal", note:"Tabelog 餃子百名店,週一 18:00~翌 02:00 營業,現包現煎宮崎餃子。吧台 12 席,不可預約,只收現金,離織田薪步行 3 分鐘", place:"ギョーザ専門店 黒兵衛 宮崎" }
     ]},
-    { date:"12/22", iso:"2026-12-22", wk:"二", city:"miyazaki", scene:"car", title:"宮崎一日(景點待補)", sample:true, items:[
-      { time:"早上(時間待定)", name:"早餐:拉麺男(ラーメンマン)", tag:"meal", note:"宮崎早上吃拉麵的在地習慣。營業 06:00~21:00,週四休(12/22 週二有開)", place:"ラーメンマン 宮崎市" },
-      { time:"09:00(預計)", name:"青島神社+鬼之洗衣板", tag:"torii", note:"青島神社 08:00~17:30。鬼之洗衣板是海邊波浪狀的岩層,滿潮時會被海水蓋住,看不到", web:"https://www.google.com/search?q=青島+宮崎+潮見表+鬼の洗濯板", webLabel:"潮汐", drive:"飯店→青島 約25~30分(預計)", feat:"海中小島上的神社,周圍環繞著熱帶植物,以緣結聞名。島的外圍是「鬼之洗衣板」,退潮時露出一整片像洗衣板的波浪狀岩層。", map:"宮崎県宮崎市青島2-13-1 青島神社" },
-      { time:"10:00", name:"日南太陽花園(サンメッセ日南)", tag:"car", note:"成人1,000日圓。9:30~17:00,週三休。停車場免費", map:"サンメッセ日南", feat:"七尊摩艾像面向太平洋,是獲得智利復活節島長老會正式許可複製的。站在山丘上能看到整片日南海岸,拍照很出片。", drive:"青島→日南太陽花園 約40~50分(預計)" },
-      { time:"12:00", name:"午餐:鵜戶神宮周邊食堂(店家待確認)", tag:"meal", note:"鵜戶神宮參道附近有食堂,可吃日南海岸海鮮丼、伊勢龍蝦味噌湯、南蠻炸雞定食。下午還要逛飫肥城下町小吃,中午吃七八分飽就好", place:"鵜戸神宮 食堂 日南市" },
-      { time:"13:00", name:"鵜戶神宮", tag:"torii", note:"參拜免費。停車場免費(神社周邊3處,旺季可能客滿)", map:"鵜戸神宮", feat:"本殿建在面海的斷崖洞窟裡,朱紅色的殿宇和海浪是日南海岸代表景色。可以在海邊的龜石投擲「運玉」許願,以安產、緣結聞名。", drive:"日南太陽花園→鵜戶神宮 約15分(預計)", luck:"安產、育兒、夫婦和合、緣結。運玉投進龜石凹洞就能許願(男生左手、女生右手)。" },      { time:"14:50", name:"飫肥城跡", tag:"walk", note:"館舍營業 09:30~16:30,室內設施要在16:30前逛完。停車:飫肥城觀光停車場,普通車免費,在大手門附近,大型/中型車收費。地址:日南市飫肥10-1-2(來源不一)", map:"飫肥城観光駐車場", feat:"江戶時代伊東氏的城下町,有「九州小京都」之稱,保留石垣、武家屋敷和復原的大手門。街上可以吃到當地的魚漿天婦羅「飫肥天」。", drive:"鵜戶神宮→飫肥城跡 約30分(預計)" },
+    { date:"12/22", iso:"2026-12-22", wk:"二", city:"miyazaki", scene:"car", title:"宮崎日南海岸+市區逛街採買", sample:true, items:[
+      { g:"早餐", time:"早上(時間待定)", name:"A:拉麺男(ラーメンマン)", tag:"meal", note:"★首推:體驗宮崎早上吃拉麵的文化,營業 06:00~21:00,週四休(12/22 週二有開),停車場大。晚餐因此避開拉麵", place:"ラーメンマン 宮崎市" },
+      { g:"早餐", time:"早上(時間待定)", name:"B:飯店周邊咖啡廳輕食", tag:"meal", note:"店家待挑選", place:"宮崎駅 カフェ 朝食" },
+      { g:"早餐", time:"早上(時間待定)", name:"C:超商飯糰+咖啡", tag:"meal", note:"提早出發配合潮汐" },
+      { time:"09:00(預計)", name:"青島神社+鬼之洗衣板", tag:"torii", note:"青島神社 08:00~17:30。鬼之洗衣板是海邊波浪狀的岩層,滿潮時會被海水蓋住,看不到,出發前確認當日退潮時間", web:"https://www.google.com/search?q=青島+宮崎+潮見表+鬼の洗濯板", webLabel:"潮汐", drive:"飯店→青島 約25~30分(預計)", feat:"海中小島上的神社,周圍環繞著熱帶植物,以緣結聞名。島的外圍是「鬼之洗衣板」,退潮時露出一整片像洗衣板的波浪狀岩層。", map:"宮崎県宮崎市青島2-13-1 青島神社" },
+      { time:"10:15", name:"日南太陽花園(サンメッセ日南)", tag:"car", note:"成人1,000日圓。9:30~17:00,週三休,12/22 週二有開。停車場免費", map:"サンメッセ日南", feat:"七尊摩艾像面向太平洋,是獲得智利復活節島長老會正式許可複製的。站在山丘上能看到整片日南海岸,拍照很出片。", drive:"青島→日南太陽花園 約40分(預計)" },
+      { g:"午餐", time:"12:00", name:"A:シャンシャン茶屋(日南・鵜戶本店)", tag:"meal", note:"★首推:青島往日南太陽花園沿途的海景名店,招牌特大炸蝦定食與海鮮丼。多為午間營業且週三休,出發前確認 12/22 營業狀況。地址:宮崎県日南市大字伊比井 99-1(不是宮崎市區的宮崎店)", place:"シャンシャン茶屋 日南" },
+      { g:"午餐", time:"12:00", name:"B:魚料理 びびんや", tag:"meal", note:"日南油津港旁高評價海鮮食堂,在鵜戶神宮往飫肥城跡的順路上,主打海鮮丼與魚烏龍麵", place:"魚料理 びびんや 日南" },
+      { g:"午餐", time:"12:00", name:"C:鵜戶神宮參道周邊食堂", tag:"meal", note:"最不繞路,吃完直接步行參拜鵜戶神宮。下午還要逛飫肥城下町小吃,中午吃七八分飽就好", place:"鵜戸神宮 食堂 日南市" },
+      { time:"13:00", name:"鵜戶神宮", tag:"torii", note:"參拜免費。停車場免費(神社周邊3處,旺季可能客滿)", map:"鵜戸神宮", feat:"本殿建在面海的斷崖洞窟裡,朱紅色的殿宇和海浪是日南海岸代表景色。可以在海邊的龜石投擲「運玉」許願,以安產、緣結聞名。", drive:"日南太陽花園→鵜戶神宮 約15分(預計)", luck:"安產、育兒、夫婦和合、緣結。運玉投進龜石凹洞就能許願(男生左手、女生右手)。" },
+      { time:"14:50", name:"飫肥城跡", tag:"walk", note:"館舍營業 09:30~16:30,室內設施要在16:30前逛完。停車:飫肥城觀光停車場,普通車免費,在大手門附近。城下町散步可順吃當地小吃「飫肥天」。地址:日南市飫肥10-1-2(來源不一)", map:"飫肥城観光駐車場", feat:"江戶時代伊東氏的城下町,有「九州小京都」之稱,保留石垣、武家屋敷和復原的大手門。街上可以吃到當地的魚漿天婦羅「飫肥天」。", drive:"鵜戶神宮→飫肥城跡 約30分(預計)" },
       { time:"16:45", name:"驅車返回宮崎市區", tag:"car", drive:"飫肥城跡→宮崎市區 約50~60分(預計),17:00 左右天黑" },
-      { g:"逛街(二選一)", time:"順路(視需求)", name:"A:UNIQLO 宜得利Mall宮崎店", tag:"shop", note:"UNIQLO 和宜得利在同一個商場。營業時間:每天 10:00~21:00", place:"ニトリモール宮崎" },
-      { g:"逛街(二選一)", time:"順路(視需求)", name:"B:AEON MALL Miyazaki", tag:"shop", note:"營業 10:00~21:00,停車場大,自駕方便", place:"イオンモール宮崎" },
-      { time:"18:00", name:"回飯店停車、稍作休息", tag:"car", map:"宮崎県宮崎市高千穂通2-1-26 アートホテル宮崎スカイタワー" },
-      { time:"18:30", name:"宮崎站聖誕市集+AMU PLAZA 宮崎 海館", tag:"walk", note:"聖誕市集 11/20~12/25,平日 16:00~22:00(各攤位以現場為準)。AMU PLAZA 海館 10:00~20:00,逛街要在 20:00 前。晚餐可以在市集前後吃", place:"AMU PLAZA 宮崎 宮崎駅" },
-      { g:"晚餐", time:"晚上", name:"A:AMU PLAZA 宮崎 海館/橘通周邊(非拉麵正餐)", tag:"meal", note:"★首推:早上已經吃過拉麵,晚上改吃燒肉、定食或居酒屋,口味不會整天都像拉麵。店家待挑選。AMU PLAZA 海館 10:00~20:00", place:"AMU PLAZA 宮崎 宮崎駅" },
-      { g:"晚餐", time:"晚上", name:"B:營養軒", tag:"meal", note:"備選。宮崎拉麵老店。營業 10:30~23:30,週一休息(12/22 是週二有開)", place:"營養軒 宮崎市" },
-      { g:"晚餐", time:"晚上", name:"C:さといも", tag:"meal", note:"備選。宮崎拉麵。營業 10:30~22:00,週三休息(12/22 週二有開)", place:"さといも 宮崎市" },
-      { g:"晚餐", time:"晚上", name:"D:風来軒 本店", tag:"meal", note:"備選。宮崎拉麵。營業 11:00~22:00,每天都開", place:"拉麺 風来軒 本店 宮崎市" },
+      { g:"逛街(二選一)", time:"17:45(視需求)", name:"A:UNIQLO 宜得利Mall宮崎店", tag:"shop", note:"UNIQLO 和宜得利在同一個商場。營業時間:每天 10:00~21:00", place:"ニトリモール宮崎" },
+      { g:"逛街(二選一)", time:"17:45(視需求)", name:"B:AEON MALL Miyazaki", tag:"shop", note:"營業 10:00~21:00,停車場大,自駕方便", place:"イオンモール宮崎" },
+      { time:"18:30", name:"回飯店停車、稍作休息", tag:"car", map:"宮崎県宮崎市高千穂通2-1-26 アートホテル宮崎スカイタワー" },
+      { time:"18:45", name:"宮崎站聖誕市集+AMU PLAZA 宮崎 海館", tag:"walk", note:"聖誕市集 11/20~12/25,平日 16:00~22:00(各攤位以現場為準)。AMU PLAZA 海館 10:00~20:00,逛街要在 20:00 前。晚餐可以在市集前後吃", place:"AMU PLAZA 宮崎 宮崎駅" },
+      { g:"晚餐", time:"晚上", name:"A:焼肉 幸加園(橘通店)", tag:"meal", note:"★首推:宮崎牛指定高評價燒肉店,營業 16:00~23:00(最後點餐 22:30),無附設停車場,建議先回飯店停好車再步行前往,先訂位最穩。地址:宮崎県宮崎市橘通西 2-5-24。避開早上拉麵與中午海鮮,主攻宮崎牛", place:"焼肉 幸加園 橘通店" },
+      { g:"晚餐", time:"晚上", name:"B:大淀河畔みやちく(MIYACHIKU)", tag:"meal", note:"宮崎牛鐵板燒/燒肉指標名店,營業 17:00~21:30,需提前訂位", place:"大淀河畔みやちく" },
+      { g:"晚餐", time:"晚上", name:"C:炙り屋 牛蔵(GYUZO)", tag:"meal", note:"中央通個室宮崎牛燒肉,營業 17:00~24:00,離飯店近", place:"炙り屋 牛蔵 宮崎" },
+      { g:"晚餐", time:"晚上", name:"D:栄養軒 / さといも / 風来軒 本店", tag:"meal", note:"若早上沒吃到拉麵、晚上想吃宮崎豚骨拉麵的備案,12/22 週二三家皆有開(營養軒 10:30~23:30,週一休;さといも 10:30~22:00,週三休;風来軒 11:00~22:00,每天都開)", place:"拉麺 風来軒 本店 宮崎市" },
       { time:"晚餐後(視需求)", name:"MEGA 唐吉訶德 宮崎橘通店", tag:"shop", note:"當作散步順逛、挖寶補貨,不用每樣都比價。營業 09:00~翌02:00(這是 2020 年重新開幕時的資料,可能有變)", place:"MEGAドン・キホーテ 宮崎橘通店" }
     ]},
-    { date:"12/23", iso:"2026-12-23", wk:"三", city:"oita", scene:"onsen", title:"前往大分(地點待確認)", sample:true, items:[
-      { time:"早上(時間待定)", name:"早餐:宮崎市區咖啡廳或飯店早餐", tag:"meal", note:"首推。店家待挑選", place:"宮崎駅 カフェ 朝食" },
-      { time:"10:00", name:"退房,自駕前往大分(範例)", tag:"car", note:"注意: 12/23晚上住哪裡還沒確認。路線可混合:不趕時間的路段走平面或國道省一點 ETC,較趕就走高速" },
-      { time:"中午(時間待定)", name:"午餐:北上往大分途中順路餐廳", tag:"meal", note:"首推:改吃定食或海鮮,避開前兩天吃過的南蠻炸雞和拉麵。店家待挑選" },
-      { time:"下午(時間待定)", name:"大分市區商場逛街(UNIQLO 或 Donki)", tag:"shop", note:"早點入住休息。商場與營業時間待確認", place:"大分市 ショッピングモール" },
-      { time:"晚上(時間待定)", name:"晚餐:大分市區在地料理", tag:"meal", note:"首推:雞天、琉球丼或居酒屋。先避開 12/24 聖誕夜的燒肉、炊肉。店家待挑選", place:"大分駅 雞天 琉球丼" }
+    { date:"12/23", iso:"2026-12-23", wk:"三", city:"oita", scene:"onsen", title:"宮崎→日向岬→佐伯→大分→別府夜景", sample:true, items:[
+      { g:"早餐", time:"早上(時間待定)", name:"A:宮崎市區咖啡廳晨間套餐", tag:"meal", note:"★首推:如 コメダ珈琲店 或車站周邊喫茶店", place:"宮崎駅 カフェ 朝食" },
+      { g:"早餐", time:"早上(時間待定)", name:"B:飯店早餐", tag:"meal" },
+      { g:"早餐", time:"早上(時間待定)", name:"C:買麵包咖啡車上吃", tag:"meal", note:"準時出發" },
+      { time:"09:30~10:00", name:"退房,自駕北上往大分", tag:"car", note:"注意: 12/23晚上住哪裡還沒確認。高速與平面混合,視時間靈活調整" },
+      { time:"11:00", name:"日向岬(馬ヶ背)", tag:"walk", note:"海邊斷崖景點,散策自由,有遊歩道通到展望台,免費停車場。從東九州道日向IC下去約 8 公里、15 分", map:"日向岬 馬ヶ背" },
+      { g:"午餐", time:"中午(時間待定)", name:"A:さいき海の市場〇(或旁邊 鮮度壱番)", tag:"meal", note:"★首推:下東九州道佐伯 IC 順路即達,營業 9:30~18:00(軽食與鮮魚餐飲約 10:00~16:00 最後點餐),現挑現吃豐後水道握壽司與海鮮丼,停車場大、出餐快。地址:大分県佐伯市葛港 3-21", place:"さいき海の市場〇 佐伯" },
+      { g:"午餐", time:"中午(時間待定)", name:"B:錦寿司(佐伯站周邊)", tag:"meal", note:"佐伯壽司名店,大塊新鮮魚料,午間營業,需留意停車", place:"錦寿司 佐伯" },
+      { g:"午餐", time:"中午(時間待定)", name:"C:東九州道佐伯/別府灣沿途休息站食堂", tag:"meal", note:"若上午在日向岬停留較久、想趕進大分市區逛街時的省時方案。佐伯名店「塩湯」固定週三公休,12/23 週三已排除" },
+      { time:"15:00", name:"大分市區商場逛街(UNIQLO / 唐吉訶德)", tag:"shop", note:"如 Park Place 大分或市區大型店,自駕停車方便。營業時間待確認", place:"パークプレイス大分" },
+      { time:"17:30", name:"別府 Global Tower 展望台夜景(ビーコンプラザ)", tag:"walk", note:"成人300日圓。展望台在地上 100 公尺,四面玻璃、上方開放,看得到別府灣與溫泉街夜景。", map:"別府国際コンベンションセンター ビーコンプラザ グローバルタワー" },
+      { g:"晚餐", time:"晚上", name:"A:豊後酒場(AMU PLAZA 大分店)", tag:"meal", note:"★首推:大分車站旁(アミュプラザおおいた 1F),一次吃得到大分名物雞天、琉球丼與豐後水道料理。營業 11:00~24:00,年中無休,週三正常營業。避開隔天聖誕夜的燒肉、鍋物", place:"豊後酒場 大分" },
+      { g:"晚餐", time:"晚上", name:"B:おおいた酒飯屋 仁太(大分站前)", tag:"meal", note:"大分站前在地鄉土居酒屋,雞天、琉球丼、冠地雞炭火燒,營業 11:00~24:00", place:"おおいた酒飯屋 仁太" },
+      { g:"晚餐", time:"晚上", name:"C:いけす割烹 平家(別府)", tag:"meal", note:"若當晚住別府、看完夜景不想折返大分,可就近吃精緻和食御膳(竹莢魚、琉球丼、雞天御膳),出發前確認週三營業狀況", place:"いけす割烹 平家 別府" },
+      { g:"晚餐", time:"晚上", name:"D:東洋軒(別府・雞天發源老店)", tag:"meal", note:"別府名物雞天創始老店,週二休,12/23 週三有開,附大型停車場。晚間營業多至 20:00~21:00 左右,適合當晚住別府且早點吃晚餐時選擇", place:"レストラン東洋軒 別府" }
     ]},
-    { date:"12/24", iso:"2026-12-24", wk:"四", city:"kokura", scene:"sarakura", title:"小倉散步", sample:true, items:[
-      { g:"早餐", time:"早上(時間待定)", name:"A:別府灣服務區(北上方向)", tag:"meal", note:"★首推。大分上高速往北不久就到,展望台能俯瞰別府灣。可買咖啡、麵包,約15~20分鐘,省時順路", place:"別府湾SA 上り" },
-      { g:"早餐", time:"早上(時間待定)", name:"B:Komeda 珈琲店(大分市區)", tag:"meal", note:"備選。11:00 前點飲料免費送厚片吐司(可選水煮蛋、蛋沙拉或紅豆泥)。要選有附停車場的分店", place:"コメダ珈琲店 大分" },
-      { g:"早餐", time:"早上(時間待定)", name:"C:Joyfull(大分市區)", tag:"meal", note:"備選。大分是 Joyfull 的發源地,早上就營業,有免費停車場,有和式鮭魚定食、漢堡排早餐與飲料吧", place:"ジョイフル 大分" },
-      { time:"早餐後", name:"自駕大分→小倉", tag:"car", note:"若想省 ETC,可走國道10號搭配東九州道免費路段,比全程高速多約 30~50 分鐘(此為別人給的說法,還沒驗證)" },
-      { time:"11:30(預計)", name:"午餐:資さんうどん(接近小倉時)", tag:"meal", note:"北九州的在地烏龍麵連鎖,推薦肉ごぼ天うどん。查到魚町店、宇佐町店是 24 小時、全年無休;西小倉店 7:00~翌1:00。停車場有沒有,網路上查不到,出發前看地圖確認", place:"資さんうどん 小倉" },
-      { g:"下午(二選一)", time:"12:30", name:"A:THE OUTLETS KITAKYUSHU", tag:"shop", note:"就在皿倉山附近,逛完直接上山看夜景最順。營業 10:00~20:00,餐廳與美食街到 21:00(12 月年底有沒有調整,出發前看官網)。離 JR 太空世界站走路約 2~7 分鐘(各網站寫法不同)", map:"THE OUTLETS KITAKYUSHU" },
-      { g:"下午(二選一)", time:"12:30", name:"B:小倉城+庭園,再逛旦過市場、魚町銀天街、AMU PLAZA 小倉", tag:"walk", note:"小倉城在市中心,天守閣加庭園走一圈約 1.5~2 小時。想逛街、買伴手禮可在旦過市場、魚町銀天街、AMU PLAZA 小倉,有暖氣的商場比較舒服", map:"小倉城", place:"AMU PLAZA 小倉" },
+    { date:"12/24", iso:"2026-12-24", wk:"四", city:"kokura", scene:"sarakura", title:"鶴見岳+動物園→小倉→皿倉山夜景", sample:true, items:[
+      { g:"早餐", time:"早上(08:30 準時出發)", name:"A:Komeda 珈琲店(別府/大分有停車場分店)", tag:"meal", note:"★首推:07:00 起營業,點飲料送厚片吐司,吃完直接上山最省時", place:"コメダ珈琲店 別府" },
+      { g:"早餐", time:"早上(08:30 準時出發)", name:"B:Joyfull(別府/大分分店)", tag:"meal", note:"大分發源連鎖家庭餐廳,免費停車場大,和西式早餐皆有", place:"ジョイフル 別府" },
+      { g:"早餐", time:"早上(08:30 準時出發)", name:"C:超商飯糰三明治車上吃", tag:"meal", note:"可直接搶 09:00 開門第一波" },
+      { time:"09:00", name:"鶴見岳(別府ロープウェイ)", tag:"cable", note:"往復成人1,800日圓(各資料寫法不一,舊資料寫1,600)。冬季(11/15~3/14) 09:00 開始,上山末班 16:30、下山末班 17:00。山頂風大極冷,需戴帽子手套;天氣差或檢修可能停駛,電話 0977-22-2278。先玩鶴見岳再去動物園,順序也可對調", map:"別府ロープウェイ 鶴見岳" },
+      { time:"10:45", name:"九州自然動物公園 African Safari", tag:"car", note:"成人2,600日圓,停車免費。可開自己的租車進猛獸區自駕遊園,不用等 Jungle Bus,約 50~60 分鐘一圈(不能下車)。12 月閉園約 15:30~16:00", map:"九州自然動物公園アフリカンサファリ" },
+      { time:"12:45", name:"從安心院 IC 上東九州道,自駕北上前往小倉", tag:"car", note:"約 1.5 小時,建議走高速確保下午皿倉山時間充裕" },
+      { g:"午餐", time:"時間待定", name:"A:資さんうどん 小倉東インター店", tag:"meal", note:"★首推:下小倉東 IC 順路即達,有免費大型停車場,營業 7:00~24:00(最後點餐 23:30),推薦肉ごぼ天うどん(牛肉牛蒡天婦羅烏龍麵),出餐極快。地址:福岡県北九州市小倉南区上葛原 2-18-50", place:"資さんうどん 小倉東インター店" },
+      { g:"午餐", time:"時間待定", name:"B:どきどきうどん(如 肉うどん いのうえ)", tag:"meal", note:"北九州特色黑色濃郁湯頭燉牛肉塊烏龍麵,多數營業至下午 14:00~15:00,賣完為止", place:"肉うどん いのうえ 小倉南区" },
+      { g:"午餐", time:"時間待定", name:"C:東九州道 今川/上毛/古賀 PA 休息站", tag:"meal", note:"若上午動物園停留較久,直接在高速公路休息站吃熱烏龍麵省時間" },
       { time:"16:00", name:"開車去皿倉山停車場", tag:"car", note:"帆柱公園立體停車場,24小時,2小時內100日圓/4小時內200日圓/超過4小時300日圓,高度限制2.2m,入口在屋頂側", map:"帆柱公園立体駐車場", drive:"小倉市區→皿倉山停車場 約15~20分(預計)" },
-      { time:"16:30", name:"皿倉山夜景(纜車加斜坡車)", tag:"cable", note:"往返通票1,230日圓/人。12月日落約17:10,16:30上山可看夕陽→藍調時刻→夜景。官網:11~3 月 10:00~20:00(上山最後一班19:20),每週二休(12/24 是週四有開),12/31 提早結束。確認電話 093-671-4761。山頂約622公尺,晚上很冷風大,帶帽子手套", map:"皿倉山ケーブルカー山麓駅", web:"https://www.google.com/search?q=皿倉山ケーブルカー+スロープカー+公式+夜景+運行状況", webLabel:"官網", feat:"北九州夜景入選「日本新三大夜景」。能一次看到洞海灣、若戶大橋和整片城市燈海。" },
-      { time:"18:30", name:"下山回小倉飯店停車", tag:"car", note:"先放東西、把車停好,晚餐走路去最輕鬆" },
-      { g:"晚餐", time:"19:15", name:"A:焼肉の龍園 小倉本店", tag:"meal", note:"★首推之一。燒肉。查到的營業時間:平日 11:30~15:00、17:00~23:00(最後點餐22:30),12/24 是週四。定休日寫無,但各網站不完全一致。電話 093-531-1129,聖誕夜建議先訂位", place:"焼肉の龍園 小倉本店" },
-      { g:"晚餐", time:"19:15", name:"B:焼肉酒場 天彦", tag:"meal", note:"燒肉。營業時間待確認,聖誕夜建議先訂位", place:"焼肉酒場 天彦 小倉" },
-      { g:"晚餐", time:"19:15", name:"C:焼肉商店 一(hazime)", tag:"meal", note:"燒肉。營業時間待確認,聖誕夜建議先訂位", place:"焼肉商店 一 小倉" },
-      { g:"晚餐", time:"19:15", name:"D:炊き肉 GYU-CYAN 小倉店", tag:"meal", note:"★首推之一。鍋物,看完冷冷的夜景吃熱鍋很舒服。營業時間查不到(搜尋只找到名稱類似的「炊き肉 牛ちゃん 小倉店」,不確定是不是同一家),出發前看地圖確認,聖誕夜建議先訂位", place:"炊き肉 GYU-CYAN 小倉店" }
+      { time:"16:30", name:"皿倉山夜景(纜車加斜坡車)", tag:"cable", note:"往返通票1,230日圓/人。12月日落約17:10,16:30上山可看夕陽→藍調時刻→夜景。官網:11~3 月 10:00~20:00(上山最後一班19:20),每週二休(12/24 是週四有開),12/31 提早結束。資料寫 12/24、12/25 18:30~19:30 有「皿倉山 X'mas Night」特別活動(待確認)。確認電話 093-671-4761。山頂約622公尺,晚上很冷風大,帶帽子手套", map:"皿倉山ケーブルカー山麓駅", web:"https://www.google.com/search?q=皿倉山ケーブルカー+スロープカー+公式+夜景+運行状況", webLabel:"官網", feat:"北九州夜景入選「日本新三大夜景」。能一次看到洞海灣、若戶大橋和整片城市燈海。" },
+      { time:"18:30", name:"下山回小倉飯店停車、放行李", tag:"car", note:"先放東西、把車停好,晚餐走路去最輕鬆" },
+      { g:"晚餐", time:"19:15", name:"A:焼肉の龍園 小倉本店", tag:"meal", note:"★首推:小倉神戶牛/九州和牛燒肉名店,晚間營業 17:00~23:00(最後點餐 22:30,部分資訊標示 22:30 結束),聖誕夜務必提前訂位,電話 093-531-1129。地址:福岡県北九州市小倉北区鍛冶町 1-8-15", place:"焼肉の龍園 小倉本店" },
+      { g:"晚餐", time:"19:15", name:"B:炊き肉 牛ちゃん(GYU-CYAN)小倉店", tag:"meal", note:"看完冷冷夜景吃大量青蔥高麗菜加薄切和牛的炊肉鍋非常暖胃,出發前確認營業並訂位", place:"炊き肉 牛ちゃん 小倉店" },
+      { g:"晚餐", time:"19:15", name:"C:博多もつ鍋 前田屋 小倉店(或 もつ鍋 田しゅう 小倉店)", tag:"meal", note:"福岡名物和牛牛腸鍋,冷天吃鍋舒服且相對好預約", place:"もつ鍋 田しゅう 小倉店" },
+      { g:"晚餐", time:"19:15", name:"D:焼肉酒場 天彦 / 焼肉商店 一(hazime)", tag:"meal", note:"小倉站周邊燒肉備選,出發前核對 12/24 營業與訂位", place:"焼肉酒場 天彦 小倉" }
     ]},
     { date:"12/25", iso:"2026-12-25", wk:"五", city:"kokura", scene:"xmas", title:"最後一天,搭夜間班機回台", sample:true, items:[
-{ time:"08:00", name:"早餐:小倉站周邊輕食、麵包、咖啡", tag:"meal", note:"首推。要在 08:30 退房、09:00 還車前吃完", place:"小倉駅 カフェ パン" },      { time:"08:30", name:"退房(10:00前)" },      { time:"09:00", name:"小倉站還車", tag:"car", map:"JR小倉駅" },      { time:"11:00", name:"北九州市漫畫博物館", tag:"walk", note:"常設展 一般480日圓。在小倉站新幹線口旁的 あるあるCity 5、6 樓,每週二休(12/25 是週五有開)", map:"北九州市漫画ミュージアム" },      { time:"中午(時間待定)", name:"午餐:唐戶市場(下關)", tag:"train", note:"★首推:吃海鮮或握壽司。若 12/25 有開且中午前就到。市場平日約 05:00~15:00(各店不同),賣完就收,太晚去可能沒東西吃;若沒開或已收攤,改在門司港吃燒咖哩。「活きいき馬関街」週五到週日與假日舉辦,官方寫年末年始不辦,往年約 12 月中旬就結束,所以 12/25 多半沒有(唐戶市場 083-231-0001)", map:"唐戸市場", feat:"下關是河豚之都,市場有現做現吃的海鮮與握壽司,週末的「活きいき馬関街」最熱鬧。吃完走幾分鐘就是海邊。" },      { time:"傍晚(時間待定)", name:"門司港", tag:"train", note:"備選午餐:燒咖哩。唐戶→門司港可搭關門聯絡船,約5分鐘(班次、票價待確認)", map:"門司港駅", feat:"「門司港レトロ」保留大正時期的西洋建築,例如舊門司站,港邊傍晚會點燈。當地名物是焗烤咖哩。" },      { time:"傍晚(時間待定)", name:"晚餐:小倉站周邊或門司港", tag:"meal", note:"首推。要在 20:30~21:00 搭機場巴士前吃完,避免機場內餐飲少或打烊。店家待挑選", place:"小倉駅 ディナー" },
-      { time:"(待確認)", name:"前往北九州機場", tag:"bus", note:"已還車,搭機場巴士(西鐵),單程710日圓,約35~43分。時刻表待確認(查到晚班23:00發/23:40到,趕不上23:50班機),建議20:30~21:00搭", map:"北九州空港" },      { time:"23:50", name:"搭7G801回台北", tag:"takeoff" }
+      { g:"早餐", time:"08:00", name:"A:シロヤ(SHIROYA)小倉店+站內咖啡", tag:"meal", note:"★首推:北九州超人氣老字號麵包(煉乳法國麵包、歐姆蛋捲),外帶配咖啡最快,不耽誤 08:30 退房還車", place:"シロヤ 小倉店" },
+      { g:"早餐", time:"08:00", name:"B:小倉站內/アミュプラザ周邊連鎖咖啡店", tag:"meal", note:"Doutor / Tully's / Starbucks", place:"小倉駅 カフェ" },
+      { g:"早餐", time:"08:00", name:"C:飯店早餐", tag:"meal", note:"若 07:30 前可快速吃完" },
+      { time:"08:30", name:"退房(10:00前)", note:"行李寄放小倉站投幣置物櫃或飯店櫃檯,傍晚回站領取" },
+      { time:"09:00", name:"小倉站還車", tag:"car", note:"確認免滿油還車驗車手續", map:"JR小倉駅" },
+      { time:"11:00", name:"北九州市漫畫博物館", tag:"walk", note:"常設展 一般480日圓。在小倉站新幹線口旁的 あるあるCity 5、6 樓,每週二休(12/25 是週五有開)。短時間快閃拿人孔蓋明信片", map:"北九州市漫画ミュージアム" },
+      { time:"中午~傍晚", name:"門司港懷舊區(可選:關門聯絡船往返下關唐戶市場)", tag:"train", note:"提醒:12/25(週五)唐戶市場 1 樓沒有週末壽司街「活きいき馬關街」(資料寫 2026 年最後一場為 12/20),要吃海鮮需去 2 樓食堂,所以建議把門司港燒咖哩設為首選。唐戶→門司港可搭關門聯絡船,約5分鐘(班次、票價待確認)", map:"門司港駅", feat:"「門司港レトロ」保留大正時期的西洋建築,例如舊門司站,港邊傍晚會點燈。當地名物是焗烤咖哩。" },
+      { g:"午餐", time:"中午", name:"A:BEAR FRUITS(ベアフルーツ)門司港本店", tag:"meal", note:"★首推:門司港站出站步行 1 分鐘,招牌半熟蛋起司燒咖哩,11:00 起營業,中午前往最穩。地址:福岡県北九州市門司区西海岸 1-4-7 門司港センタービル 1F", place:"BEAR FRUITS 門司港本店" },
+      { g:"午餐", time:"中午", name:"B:伽哩本舗 門司港レトロ店", tag:"meal", note:"門司港燒咖哩創始名店之一,2 樓可看關門海峽海景邊吃海鮮/河豚燒咖哩", place:"伽哩本舗 門司港レトロ店" },
+      { g:"午餐", time:"中午", name:"C:唐戶市場 2 樓「市場食堂 よし」或「海転からと市場寿司」", tag:"meal", note:"若搭 JR 到下關或從門司港搭 5 分鐘聯絡船過去,可上 2 樓食堂吃河豚定食或迴轉壽司。13:30~14:00 左右午休,需中午前抵達。電話 083-231-0001", map:"唐戸市場", feat:"下關是河豚之都,市場有現做現吃的海鮮與握壽司。吃完走幾分鐘就是海邊。" },
+      { g:"午餐", time:"中午", name:"D:プリンセスピピ(Princess Phi Phi)", tag:"meal", note:"門司港另一間蔬菜果泥甘甜風味燒咖哩人氣店", place:"プリンセスピピ 門司港" },
+      { g:"晚餐", time:"傍晚", name:"A:小倉鉄なべ 本店(鐵鍋煎餃)或 天ぷら ふじしま", tag:"meal", note:"★首推:離小倉站步行 3~5 分鐘內,上菜快、價格親民,與中午燒咖哩完全錯開。吃完順路領行李搭機場巴士。天ぷら ふじしま在站前地下街,老字號天婦羅", place:"小倉鉄なべ 本店" },
+      { g:"晚餐", time:"傍晚", name:"B:一蘭 小倉店 / 暖暮 小倉店", tag:"meal", note:"離台前想用一碗熱騰騰九州豚骨拉麵收尾,離小倉站極近", place:"一蘭 小倉店" },
+      { g:"晚餐", time:"傍晚", name:"C:小倉駅/アミュプラザ小倉 餐廳樓層和食定食", tag:"meal", note:"就在車站樓上,最不用擔心拖行李移動,抓 19:00 開吃、20:15 結帳較從容", place:"アミュプラザ小倉 レストラン" },
+      { g:"晚餐", time:"傍晚", name:"D:小倉站內購買駅弁+炸雞,帶到北九州機場候機室享用", tag:"meal", note:"機場內餐飲少或早早打烊,這是備案" },
+      { time:"20:30~21:00", name:"小倉站搭機場巴士前往北九州機場", tag:"bus", note:"西鐵機場巴士,單程710日圓,約35~43分。23:00 末班車會趕不上登機,務必搭這個時段。時刻表待確認", map:"北九州空港" },
+      { time:"23:50", name:"搭7G801回台北", tag:"takeoff" }
     ]}
   ],
 
@@ -1280,6 +1333,85 @@ $("#pdfBtn").onclick = () => {
   window.addEventListener("afterprint", done);
   setTimeout(() => window.print(), 100);
 };
+
+/* 回台灣後的情侶小視窗: 抵達台灣時間(回程班機抵達時間)一到就跳出來問一次,答案只存在這支手機的瀏覽器 */
+(function(){
+  const ARRIVE = new Date("2026-12-26T01:30:00+08:00");
+  const KEY = "kyushu_couple_q1";
+  const rd = () => { try{ return JSON.parse(localStorage.getItem(KEY) || "null"); }catch(e){ return null; } };
+  const wr = v => { try{ localStorage.setItem(KEY, JSON.stringify(v)); }catch(e){} };
+  const demo = /[?&]demo=1/.test(location.search);
+  const box = document.getElementById("cq"), body = document.getElementById("cq-body");
+  const close = () => { box.hidden = true; };
+  const show = (html, back) => {
+    body.innerHTML = '<button type="button" class="cq-x" id="cq-x" aria-label="關閉">×</button>' + html + (back ? '<div class="cq-undo"><button type="button" class="cq-back" id="cq-back">我點錯了</button></div>' : '');
+    document.getElementById("cq-x").onclick = close;
+    if (back) document.getElementById("cq-back").onclick = back;
+    box.hidden = false;
+  };
+  const shareText = a => "首次出國行程完成!有沒有當瑞比(氣噗噗)?" + (a.ans === "yes" ? "有。原因:" + (a.why || "(沒寫)") : "沒有,很棒!");
+  async function send(a){
+    const t = shareText(a);
+    if (navigator.share){ try{ await navigator.share({title:"九州旅行小問卷", text:t}); return; }catch(e){ return; } }
+    try{ await navigator.clipboard.writeText(t); alert("已複製,可以貼給對方"); }catch(e){ prompt("請長按全選後複製:", t); }
+  }
+  function confetti(){
+    const cols = ["#F2A497", "#F6D27A", "#A8D3E6", "#B9DAA5"];
+    for (let i = 0; i < 46; i++){
+      const r = document.createElement("div");
+      r.className = "cq-rb";
+      r.style.left = (Math.random() * 100) + "vw";
+      r.style.background = cols[i % cols.length];
+      r.style.setProperty("--dx", (Math.random() * 120 - 60) + "px");
+      r.style.setProperty("--rot", (360 + Math.random() * 720) + "deg");
+      r.style.animationDuration = (2.2 + Math.random() * 2) + "s";
+      r.style.animationDelay = (Math.random() * 0.8) + "s";
+      document.body.appendChild(r);
+      setTimeout(() => r.remove(), 5200);
+    }
+  }
+  function hearts(){
+    for (let i = 0; i < 28; i++){
+      const h = document.createElement("div");
+      h.className = "cq-ht";
+      h.textContent = "♥";
+      h.style.left = (Math.random() * 100) + "vw";
+      h.style.fontSize = (16 + Math.random() * 18) + "px";
+      h.style.setProperty("--dx", (Math.random() * 80 - 40) + "px");
+      h.style.animationDuration = (2.4 + Math.random() * 2) + "s";
+      h.style.animationDelay = (Math.random() * 0.8) + "s";
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 5400);
+    }
+  }
+  function ask(){
+    show('<h3>恭喜臭豬和小豬<br>完成首次出國行程✿</h3><p>有沒有當瑞比(氣噗噗)?</p><div class="cq-row"><button class="lg-btn lg-c" id="cq-yes">是</button><button class="lg-btn lg-y" id="cq-no">否</button></div>');
+    document.getElementById("cq-yes").onclick = () => why();
+    document.getElementById("cq-no").onclick = () => { const a = {ans:"no", t:Date.now()}; if (!demo) wr(a); done(a, "很棒!兩隻豬都有乖乖的\n獎勵臭豬親小豬一下"); confetti(); };
+  }
+  function why(pre){
+    show('<h3>豬豬,發生什麼事了呢?</h3><textarea id="cq-why" placeholder="寫下來吧"></textarea><div class="cq-row"><button class="lg-btn lg-c" id="cq-ok">送出</button></div>', ask);
+    if (pre) document.getElementById("cq-why").value = pre;
+    document.getElementById("cq-ok").onclick = () => { const a = {ans:"yes", why:document.getElementById("cq-why").value.trim(), t:Date.now()}; if (!demo) wr(a); done(a, "沒關係,小豬抱抱臭豬\n先親親一下,再慢慢說"); };
+  }
+  function done(a, msg){
+    const back = () => { if (!demo) wr(null); if (a.ans === "yes") why(a.why); else ask(); };
+    show('<h3>' + esc(msg).replace(/\n/g, "<br>") + '</h3>' + (a.ans === "yes" ? '<div class="cq-row"><button class="lg-btn lg-c" id="cq-kiss">已經親親了</button></div>' : '') + '<div class="cq-row"><button class="lg-btn lg-g" id="cq-send">傳給對方</button><button class="lg-btn lg-w" id="cq-close">關閉</button></div>', back);
+    document.getElementById("cq-send").onclick = () => send(a);
+    document.getElementById("cq-close").onclick = close;
+    const k = document.getElementById("cq-kiss");
+    if (k) k.onclick = () => { body.querySelector("h3").innerHTML = "好耶,和好了♥"; k.parentNode.remove(); hearts(); };
+  }
+  const arrived = demo || Date.now() >= ARRIVE.getTime();
+  if (arrived && !document.getElementById("cq-fab")){
+    const f = document.createElement("button");
+    f.id = "cq-fab"; f.className = "cq-fab"; f.type = "button"; f.textContent = "♥ 點我點我";
+    f.setAttribute("aria-label", "有沒有當瑞比"); f.title = "有沒有當瑞比";
+    f.onclick = ask;
+    document.body.appendChild(f);
+  }
+  if (arrived && !rd()) ask();
+})();
 </script>
 </body>
 </html>
