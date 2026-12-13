@@ -152,6 +152,9 @@ nav a:nth-child(4n+4){background:var(--green)}
 .hotel .where{color:var(--muted);font-size:14px}
 .hotel .dates{margin:8px 0;display:flex;gap:6px;flex-wrap:wrap}
 .hotel .room{font-size:14px;margin-top:6px}
+.hotel .hl{display:flex;align-items:flex-start;gap:6px}
+.hotel .hico{width:20px;height:20px;flex-shrink:0;margin-top:1px}
+.hotel .hico *{stroke:#3E3A39;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
 .hotel .tel a{color:var(--ink)}
 .hotel.warn{background:var(--yellow)}
 footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
@@ -587,11 +590,13 @@ const TRIP = {
   hotels: [
     { name:"宮崎天空塔藝術飯店", area:"宮崎/宮崎縣", in:"2026/12/21(一) 15:00後", out:"2026/12/23(三) 11:00前",
       room:"精緻 加大雙人床房", plan:"",
+      notes:[{ic:"bag", t:"地下停車場只有樓梯，行李多的話先在飯店門口下車，把行李寄放在前台再去停車。"}],
       addr:"880-0812 宮崎縣宮崎市高千穗通2-1-26", mapQuery:"宮崎県宮崎市高千穂通2-1-26 アートホテル宮崎スカイタワー", mapUrl:"", tel:"", mapcode:"" },
     { name:"(12/23晚上待確認)", area:"", in:"2026/12/23(三)", out:"2026/12/24(四)",
       room:"", plan:"尚未找到這晚的訂單", warn:true, mapQuery:"", mapUrl:"", tel:"", mapcode:"" },
     { name:"小倉舒適酒店", area:"北九州/福岡縣", in:"2026/12/24(四) 15:00後", out:"2026/12/25(五) 10:00前",
       room:"標準 雙人房", plan:"",
+      notes:[{ic:"meal", t:"附早餐"}],
       addr:"802-0001 福岡縣北九州市小倉北區淺野2-6-21", mapQuery:"福岡県北九州市小倉北区浅野2-6-21 コンフォートホテル小倉", mapUrl:"", tel:"", mapcode:"" }
   ],
 
@@ -613,8 +618,13 @@ const TRIP = {
     "電子用品": ["手機充電線","車用手機架","車用充電器","行動電源","轉接頭(日本為雙平頭)"],
     "衣物(12月偏冷)": ["保暖外套","發熱衣","圍巾手套","好走的鞋","睡衣"],
     "盥洗與藥品": ["牙刷牙膏","保養品","常備藥","口罩"],
-    "其他": ["折疊雨傘","小背包","購物袋"]
-  }
+    "其他": ["折疊雨傘","小背包","購物袋","抱枕"]
+  },
+
+  /* 記帳裡預先放好的已知費用: 每支手機第一次打開時自動加一次(刪掉後不會再跑回來) */
+  ledgerPreset: [
+    { key:"car_rental", day:0, cur:"JPY", amt:30630, cat:"交通", pay:"信用卡", who:0, split:[0,1], note:"租車車資(已含稅)" }
+  ]
 };
 
 /* 天氣城市(座標用來向 Open-Meteo 取預報; link 是日本氣象廳官方頁面) */
@@ -1146,6 +1156,14 @@ $("#dayCard").addEventListener("touchend", e => {
 renderDays(); renderDay(false); buildRoad(); moveVehicle(cur, true); renderWeather(); loadWeather();
 
 /* 住宿 */
+/* 住宿卡每行前面的小圖示: pin=地址、bed=房型、meal=早餐、bag=行李 */
+const HICON = {
+  pin: '<path d="M12 22s-7-7.2-7-12.5a7 7 0 0 1 14 0C19 14.8 12 22 12 22z" fill="#F2A497"/><circle cx="12" cy="9.5" r="2.6" fill="#fff"/>',
+  bed: '<path d="M2 6v14" fill="none"/><rect x="2" y="12" width="20" height="5" rx="1" fill="#A8D3E6"/><rect x="4" y="8.5" width="6" height="3.5" rx="1" fill="#fff"/><path d="M22 17v3" fill="none"/>',
+  meal: '<path d="M3 11h18q-1 8-9 8t-9-8z" fill="#F6D27A"/><path d="M9 8q1.5-1.5 0-3M12 8q1.5-1.5 0-3M15 8q1.5-1.5 0-3M8 21h8" fill="none"/>',
+  bag: '<rect x="5" y="7" width="14" height="12" rx="2" fill="#F2A497"/><path d="M9.5 7V4.5h5V7M9.5 10v6M14.5 10v6" fill="none"/><circle cx="8" cy="21" r="1" fill="#3E3A39"/><circle cx="16" cy="21" r="1" fill="#3E3A39"/>'
+};
+const hLine = (ic, label, text) => `<div class="room hl">${HICON[ic] ? `<svg class="hico" viewBox="0 0 24 24" role="img" aria-label="${esc(label)}">${HICON[ic]}</svg>` : ""}<span>${esc(text)}</span></div>`;
 $("#hotels").innerHTML = TRIP.hotels.map(h => {
   const mapHref = h.mapUrl || (h.mapQuery ? gmap(h.mapQuery) : "");
   const navHref = h.mapQuery ? gnav(h.mapQuery) : (h.mapUrl || "");
@@ -1153,10 +1171,11 @@ $("#hotels").innerHTML = TRIP.hotels.map(h => {
   <div class="card hotel ${h.warn?"warn":""}">
     <h3>${esc(h.name)}</h3>
     ${h.area ? `<div class="where">${esc(h.area)}</div>` : ""}
-    ${h.addr ? `<div class="room">${esc(h.addr)}</div>` : ""}
+    ${h.addr ? hLine("pin", "地址", h.addr) : ""}
     <div class="dates"><span class="pill">入住 ${esc(h.in)}</span><span class="pill">退房 ${esc(h.out)}</span></div>
-    ${h.room ? `<div class="room">${esc(h.room)}</div>` : ""}
+    ${h.room ? hLine("bed", "房型", h.room) : ""}
     ${h.plan ? `<div class="room">${esc(h.plan)}</div>` : ""}
+    ${(h.notes || []).map(n => hLine(n.ic, "備註", n.t)).join("")}
     ${h.tel ? `<div class="room tel">電話 <a href="tel:${esc(h.tel.replace(/[^\d+]/g,""))}">${esc(h.tel)}</a></div>` : ""}
     ${h.mapcode ? `<div class="room">Mapcode ${esc(h.mapcode)}</div>` : ""}
     ${navHref ? `<div class="btnrow"><a class="btn nav" href="${esc(navHref)}" target="_blank" rel="noopener">開車導航</a></div>` : ""}
@@ -1210,7 +1229,15 @@ checklist("before", TRIP.before, "#l-before", "#p-before");
 
 /* 記帳 (兩個人: 臭豬 與 小豬) */
 const LG_KEY = "ledger_v1";
-let LG = store.get(LG_KEY, null) || {rate:0.21, budget:0, people:["臭豬","小豬"], nid:1, items:[]};
+let LG = store.get(LG_KEY, null) || {rate:0.209, budget:0, people:["臭豬","小豬"], nid:1, items:[]};
+if (LG.rate === 0.21) LG.rate = 0.209; /* 舊預設匯率沒被改過的,換成 2026/12/11 台銀日圓現金賣出 0.2087 */
+LG.seeded = LG.seeded || [];
+(TRIP.ledgerPreset || []).forEach(p => {
+  if (LG.seeded.includes(p.key)) return;
+  const {key, ...it} = p;
+  LG.items.push({id:LG.nid++, ...it});
+  LG.seeded.push(key);
+});
 const lgTwd = it => it.cur === "JPY" ? it.amt * LG.rate : it.amt;
 const lgFmt = n => Math.round(n).toLocaleString("en-US");
 const lgMsg = t => { $("#lg-msg").textContent = t; };
@@ -1277,6 +1304,7 @@ function lgImport(raw){
   try{
     const i = raw.indexOf("--備份資料--"); const j = JSON.parse((i >= 0 ? raw.slice(i + 8) : raw).trim());
     if (!j || !Array.isArray(j.items) || !Array.isArray(j.people)) throw new Error("bad");
+    j.seeded = (TRIP.ledgerPreset || []).map(p => p.key); /* 匯入的資料不再自動補預設費用,避免重複 */
     LG = j; lgForm(); lgRender(); lgMsg(`已匯入${LG.items.length}筆`);
   }catch(e){ lgMsg("匯入失敗,看起來不是備份資料"); }
 }
@@ -1307,7 +1335,7 @@ $("#lg-dl").onclick = () => {
 };
 $("#lg-imp").onclick = () => lgImport($("#lg-box").value);
 $("#lg-file").onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => lgImport(String(r.result)); r.readAsText(f); };
-$("#lg-reset").onclick = () => { LG = {rate:LG.rate, budget:LG.budget, people:LG.people, nid:1, items:[]}; lgForm(); lgRender(); lgMsg("已清空明細"); };
+$("#lg-reset").onclick = () => { LG = {rate:LG.rate, budget:LG.budget, people:LG.people, nid:1, items:[], seeded:LG.seeded}; lgForm(); lgRender(); lgMsg("已清空明細"); };
 
 /* 匯出 PDF: 組一份只給列印用的版面(全部天數展開、不含按鈕/天氣/待辦),再叫瀏覽器列印成 PDF */
 function buildPrintDoc(){
