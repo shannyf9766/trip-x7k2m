@@ -457,7 +457,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
    - must:true 會標"必去"
    - map:"地點名稱" 會自動出現"地圖"與"導航"按鈕(Google地圖,自駕模式)
    - city: miyazaki / oita / kokura,決定該天顯示哪個城市的天氣 (大分已先登記, 去大分那天就把該天的 city 改成 oita)
-   - scene: car 自駕摩艾 / udo 鵜戶神宮 / onsen 溫泉 / sarakura 皿倉山夜景 / xmas 雪夜聖誕,該天卡片上方的小插圖(不填就沒有)
+   - scene: car 自駕摩艾 / aoshima 青島洗衣板 / udo 鵜戶神宮 / onsen 溫泉 / sarakura 皿倉山夜景 / xmas 雪夜聖誕,該天卡片上方的小插圖(不填就沒有)
    - 標示"範例"的內容是先放的示意,請改成真正的安排
    ========================================================== */
 const TRIP = {
@@ -478,10 +478,10 @@ const TRIP = {
     { date:"12/21", iso:"2026-12-21", wk:"一", city:"miyazaki", scene:"car", title:"抵達北九州→日南太陽花園(摩艾)→鵜戶神宮→宮崎市區", items:[
       { time:"06:15", name:"抵達北九州機場", tag:"plane", note:"提醒⚠️請牽好你的小豬避免被抓去賣掉\n入境，領行李" },
       { time:"07:00", name:"早餐:在機場解決", tag:"meal", note:"1樓抵達大廳有7-Eleven", place:"北九州空港 セブンイレブン" },
-      { g:"養豬蓄銳(機場悠閒休息補眠)", time:"07:30", name:"A:3樓展望台(免費)", tag:"rest", note:"3樓，可看飛機起降、坐南側展望台的人工草皮與桌椅吃早餐。(註:3樓足湯已停止日常營業，直接略過)\n行李可推行李車或先寄放" },
-      { g:"養豬蓄銳(機場悠閒休息補眠)", time:"07:30", name:"B:2樓拍照點:銀河鐵道999梅特爾人偶", tag:"rest", note:"2樓航廈內紀念拍照點" },
+      { g:"養豬蓄銳", time:"07:30", name:"A:3樓展望台(免費)", tag:"rest", note:"3樓，可看飛機起降、坐南側展望台的人工草皮與桌椅吃早餐。\n行李可推行李車或先寄放" },
+      { g:"養豬蓄銳", time:"07:30", name:"B:2樓拍照點:銀河鐵道999梅特爾人偶", tag:"rest", note:"2樓航廈內紀念拍照點" },
       { time:"09:30", name:"取租車", tag:"car", note:"臭豬開著租來的硬皮鯊追著日落~🎵\n記得帶台灣駕照正本+日文譯本。" },
-      { time:"10:00", name:"準時自駕出發前往日南海岸", tag:"car", note:"中途在高速公路休息站(如別府灣 SA 或川南 PA)快速吃午餐、上廁所，預計15:00抵達日南。\n行程粗發！辛苦臭豬了", drive:"北九州機場→日南太陽花園 約4~4.5小時(走東九州自動車道全程高速，約330公里)" },
+      { time:"10:00", name:"準時自駕出發前往日南海岸", tag:"car", note:"中途在高速公路休息站(如別府灣 SA 或川南 PA)快速吃午餐、上廁所，預計15:00抵達日南。\n行程粗發！為了圓夢摩艾+臭豬合體，辛苦臭豬了", drive:"北九州機場→日南太陽花園 約4~4.5小時(走東九州自動車道全程高速，約330公里)" },
       { time:"15:00", name:"日南太陽花園(サンメッセ日南)", tag:"moai", note:"七尊摩艾和大臭豬\n成人1,000日圓。營業時間09:30-17:00(最終入園16:30)。停車場免費。建議停留約1小時15分，16:15左右離開。", feat:"七尊摩艾像面向太平洋，是獲得智利復活節島長老會正式許可複製的。站在山丘上能看到整片日南海岸拍照很出片。", map:"サンメッセ日南" },
       { time:"16:30", name:"鵜戶神宮", tag:"torii", note:"參拜免費。停車場免費。12月日落約17:10，黃昏時分洞窟本殿點燈很有氣氛，建議停留約30~40分鐘，17:00左右結束行程北返。", feat:"本殿建在面海的斷崖洞窟裡，朱紅色的殿宇和海浪是日南海岸代表景色。可以在海邊的龜石投擲「運玉」許願，以安產、緣結聞名。", luck:"安產、育兒、夫婦和合、緣結。運玉投進龜石凹洞就能許願(男生左手、女生右手)。", drive:"日南太陽花園→鵜戶神宮 約15分(預計)", map:"鵜戸神宮" },
       { time:"晚上", name:"宮崎天空塔藝術飯店 入住", tag:"hotel", note:"住宿客專用停車場收費:每晚1,100日圓(含稅，先到先得制，可停時段14:00~隔天11:00;機械車位限高1.55m，休旅車或高頂車由現場人員引導停平面)。\n先回飯店停好車、放行李，再步行出門吃晚餐", drive:"鵜戶神宮→飯店 約50~60分(預計)", map:"宮崎県宮崎市高千穂通2-1-26 アートホテル宮崎スカイタワー" },
@@ -490,18 +490,22 @@ const TRIP = {
       { g:"晚餐", time:"晚上", name:"C:釜揚げうどん 織田薪 本店", tag:"meal", eat:"柚香釜揚烏龍麵(釜揚げうどん，附溫泉蛋高湯沾醬)、五目豆皮壽司(いなり寿司)", price:"約800~1,200日圓/人", note:"Tabelog 烏龍麵百名店，週一營業時間19:00-02:00(週日休)。\n停車場:無附設停車場，只收現金，適合晚到暖胃。", place:"釜揚げうどん 織田薪 本店" },
       { g:"晚餐", time:"晚上", name:"D:ギョーザ専門店 黒兵衛", tag:"meal", eat:"現包現煎燒餃子(焼きギョーザ，一人份8顆皮薄酥脆)", price:"約1,000~2,000日圓/人", note:"Tabelog 餃子百名店，週一營業時間18:00-02:00，現包現煎宮崎餃子。\n停車場:無附設停車場，不可預約，只收現金，離織田薪步行3分鐘。", place:"ギョーザ専門店 黒兵衛 宮崎" }
     ]},
-    { date:"12/22", iso:"2026-12-22", wk:"二", city:"miyazaki", scene:"xmas", title:"青島神社・鬼之洗衣板→宮崎神宮→宮崎市區逛街(3COINS)→聖誕市集", items:[
-      { time:"08:30", name:"早餐:拉麺男(ラーメンマン)", tag:"meal", eat:"豚骨拉麵(とんこつラーメン，湯頭濃郁不膩，可選濃淡度)", price:"約800~1,100日圓/人", note:"★首推:SSS級必吃拉麵。體驗宮崎早上吃拉麵的文化，營業時間06:00-21:00(週四休，週二營業)。\n停車場:附設大型免費停車場。", place:"ラーメンマン 宮崎市" },
-      { time:"09:30", name:"青島神社+鬼之洗衣板(停留約1.5~2小時)", tag:"torii", note:"青島神社營業時間08:00-17:30。鬼之洗衣板是海邊波浪狀的岩層，滿潮時會被海水蓋住看不到，出發前確認當日退潮時間。\n順路加碼:神社入口旁步行1分鐘即達免費入園的「宮交南國植物園」(週二開放)，或可到青島海灘公園海景咖啡廳放空。", feat:"海中小島上的神社，周圍環繞著熱帶植物，以緣結聞名。\n島的外圍是「鬼之洗衣板」，退潮時露出一整片像洗衣板的波浪狀岩層。", drive:"拉麵男→青島 約25~30分(預計)", map:"宮崎県宮崎市青島2-13-1 青島神社", web:"https://www.data.jma.go.jp/kaiyou/db/tide/suisan/suisan.php?stn=MG", webLabel:"潮汐" },
-      { g:"午餐(錯開早餐拉麵，精選青島海鮮／宮崎南蠻炸雞)", time:"12:00", name:"A:青島海鮮定食・海鮮丼(魚益 / 網元 魚師の店 / 鬼扇 等青島參道周邊名店)", tag:"meal", eat:"在地現流海鮮丼、生魚片定食、炭烤伊勢龍蝦味噌湯", price:"約1,500~2,800日圓/人", note:"★首推:就在青島參道與海灘周邊，逛完青島神社步行或開車2分鐘即達，週二中午皆正常營業。\n停車場:使用青島周邊停車場或店家附設停車位。", place:"青島 海鮮丼 宮崎" },
-      { g:"午餐(錯開早餐拉麵，精選青島海鮮／宮崎南蠻炸雞)", time:"12:00", name:"B:おぐら 本店(或 瀬頭店)｜宮崎元祖南蠻炸雞名店", tag:"meal", eat:"元祖南蠻炸雞定食(チキン南蛮，淋滿特製塔塔醬的厚切雞胸排，配白飯與濃湯)", price:"約1,300~1,800日圓/人", note:"營業時間:11:00-15:00、17:00-20:30(週二營業，瀬頭店附設大型免費停車場，從青島回宮崎神宮方向超順路)。\n地址:宮崎県宮崎市瀬頭2-2-23(瀬頭店)", place:"味のおぐら 瀬頭店" },
-      { g:"午餐(錯開早餐拉麵，精選青島海鮮／宮崎南蠻炸雞)", time:"12:00", name:"C:青島海灘公園海景咖啡廳(AOSHIMA BEACH PARK / South Shore / LDK)", tag:"meal", eat:"漢堡簡餐、日向夏甜點、手沖咖啡", price:"約1,000~1,800日圓/人", note:"適合早上拉麵吃很飽、中午想看海吹風吃輕食的選擇，週二正常營業。", place:"AOSHIMA BEACH PARK" },
+    { date:"12/22", iso:"2026-12-22", wk:"二", city:"miyazaki", scene:"aoshima", title:"青島神社・鬼之洗衣板→宮崎神宮→宮崎市區逛街(3COINS)→聖誕市集", items:[
+      { time:"早上", name:"早餐:拉麺男(ラーメンマン)", tag:"meal", eat:"豚骨拉麵(とんこつラーメン，湯頭濃郁不膩，可選濃淡度)", price:"約800~1,100日圓/人", note:"★首推:SSS級必吃拉麵。體驗宮崎早上吃拉麵的文化，營業時間06:00-21:00(週四休，週二營業)。\n停車場:附設大型免費停車場。", place:"ラーメンマン 宮崎市" },
+      { time:"早上", name:"青島神社+鬼之洗衣板(停留約1.5~2小時)", tag:"torii", note:"青島神社營業時間08:00-17:30。鬼之洗衣板是海邊波浪狀的岩層，滿潮時會被海水蓋住看不到，出發前確認當日退潮時間。\n順路加碼:神社入口旁步行1分鐘即達免費入園的「宮交南國植物園」(週二開放)，或可到青島海灘公園海景咖啡廳放空。", feat:"海中小島上的神社，周圍環繞著熱帶植物，以緣結聞名。\n島的外圍是「鬼之洗衣板」，退潮時露出一整片像洗衣板的波浪狀岩層。", drive:"拉麵男→青島 約25~30分(預計)", map:"宮崎県宮崎市青島2-13-1 青島神社", web:"https://www.data.jma.go.jp/kaiyou/db/tide/suisan/suisan.php?stn=MG", webLabel:"潮汐" },
+      { g:"午餐", time:"12:00", name:"A:青島海鮮定食・海鮮丼(魚益 / 網元 魚師の店 / 鬼扇 等青島參道周邊名店)", tag:"meal", eat:"在地現流海鮮丼、生魚片定食、炭烤伊勢龍蝦味噌湯", price:"約1,500~2,800日圓/人", note:"★首推:就在青島參道與海灘周邊，逛完青島神社步行或開車2分鐘即達，週二中午皆正常營業。\n停車場:使用青島周邊停車場或店家附設停車位。", place:"青島 海鮮丼 宮崎" },
+      { g:"午餐", time:"12:00", name:"B:おぐら 本店(或 瀬頭店)｜宮崎元祖南蠻炸雞名店", tag:"meal", eat:"元祖南蠻炸雞定食(チキン南蛮，淋滿特製塔塔醬的厚切雞胸排，配白飯與濃湯)", price:"約1,300~1,800日圓/人", note:"營業時間:11:00-15:00、17:00-20:30(週二營業，瀬頭店附設大型免費停車場，從青島回宮崎神宮方向超順路)。\n地址:宮崎県宮崎市瀬頭2-2-23(瀬頭店)", place:"味のおぐら 瀬頭店" },
+      { g:"午餐", time:"12:00", name:"C:青島海灘公園海景咖啡廳(AOSHIMA BEACH PARK / South Shore / LDK)", tag:"meal", eat:"漢堡簡餐、日向夏甜點、手沖咖啡", price:"約1,000~1,800日圓/人", note:"適合早上拉麵吃很飽、中午想看海吹風吃輕食的選擇，週二正常營業。", place:"AOSHIMA BEACH PARK" },
       { time:"13:30", name:"宮崎神宮(停留約45~60分鐘)", tag:"torii", note:"參拜免費、全年開放，附設免費大型停車場。", feat:"供奉神武天皇的千年古社，高聳古老的杉木林道氣氛清幽莊嚴，與熱鬧的青島神社風格截然不同。", map:"宮崎県宮崎市神宮2-4-1 宮崎神宮" },
       { time:"14:45", name:"逛街:AEON MALL Miyazaki(含 3COINS+plus、UNIQLO)", tag:"shop", note:"營業時間10:00-21:00，附設免費大型停車場，自駕方便。\n2樓有全宮崎縣唯一的超大型「3COINS+plus」，可慢慢採購到18:15。", drive:"宮崎神宮→AEON MALL 約10~15分(同一側方向順路)", place:"イオンモール宮崎" },
       { time:"18:30", name:"回飯店停車、養豬蓄銳(放戰利品)", tag:"hotel", map:"宮崎県宮崎市高千穂通2-1-26 アートホテル宮崎スカイタワー" },
       { time:"18:45", name:"宮崎站聖誕市集+AMU PLAZA 宮崎 海館", tag:"xmas", note:"聖誕市集11/20~12/25，平日營業時間16:00-22:00(以現場為準)。\nAMU PLAZA 海館營業時間10:00-20:00(10樓屋頂還有空中「交通神社」可看夜景)。", place:"AMU PLAZA 宮崎 宮崎駅" },
-      { g:"晚餐", time:"20:00", name:"A:焼肉 幸加園(橘通店)", tag:"meal", eat:"宮崎牛特選五花(特選カルビ)、厚切牛舌(上タン塩)、內臟拼盤、石鍋拌飯", price:"約4,500~7,000日圓/人", note:"★首推:營業時間16:00-23:00(週二營業)，建議提前預約。\n停車場:無店內專屬免費停車場(先回飯店停好車再步行前往)。\n地址:宮崎県宮崎市橘通西2-5-24", map:"宮崎県宮崎市橘通西2-5-24 焼肉 幸加園" },
+      { g:"晚餐", time:"20:00", name:"A:焼肉 幸加園(橘通店)", tag:"meal", eat:"宮崎牛特選五花(特選カルビ)、厚切牛舌(上タン塩)、內臟拼盤、石鍋拌飯", price:"約4,500~7,000日圓/人", note:"營業時間:16:00-23:00(週二營業)，建議提前預約。\n停車場:無店內專屬免費停車場(先回飯店停好車再步行前往)。\n地址:宮崎県宮崎市橘通西2-5-24", map:"宮崎県宮崎市橘通西2-5-24 焼肉 幸加園" },
       { g:"晚餐", time:"20:00", name:"B:炙り屋 牛蔵(GYUZO)", tag:"meal", eat:"宮崎牛稀有部位拼盤、炙燒和牛握壽司、特選牛五花", price:"約4,500~6,500日圓/人", note:"營業時間:17:00-24:00(週二營業)，全室個室(包廂)燒肉，營業到午夜，逛街較晚時吃最從容，建議提前訂位。\n停車場:無附設停車場，離飯店步行約5~7分鐘。\n地址:宮崎県宮崎市中央通3-11楽園ビル1F", map:"宮崎県宮崎市中央通3-11 炙り屋 牛蔵" },
+      { g:"晚餐", time:"20:00", name:"C:宮崎肉本舗(Miyazaki Niku Honpo)", tag:"meal", eat:"A5等級宮崎牛五花、黑毛和牛上等部位、蔥鹽厚切牛舌", price:"約4,000~5,500日圓/人(依吃到飽方案而定)", note:"全獨立包廂的A5宮崎牛與黑毛和牛燒肉吃到飽，不用單點一盤一盤算，預算好控制。\n營業時間:18:00-24:00(週二營業)，建議提前訂位。無額外服務費，僅收現金。\n離飯店步行約7~8分鐘。\n地址:宮崎県宮崎市千草町1-9 29ビル1F", place:"宮崎肉本舗 宮崎市" },
+      { g:"晚餐", time:"20:00", name:"D:焼肉とうがらし(橘通)", tag:"meal", eat:"宮崎牛特選盛拼盤(特選肋排、里肌、特上牛舌)、韓式煎餅、泡菜", price:"約4,000~5,000日圓/人", note:"宮崎市中心的在地人氣燒肉店，A4、A5等級宮崎黑毛和牛，單點與拼盤價格比觀光名店親民。\n營業時間:17:00-24:00(週一定休，週二營業)。\n離飯店步行約6分鐘。\n地址:宮崎県宮崎市中央通6-13 MSビル1F", place:"焼肉とうがらし 宮崎市" },
+      { g:"晚餐", time:"20:00", name:"E:いごこち屋 あんばい(鄉土料理居酒屋)", tag:"meal", eat:"宮崎地頭雞炭火料理、宮崎牛排/炙燒、當季生魚片拼盤", price:"約3,500~4,500日圓/人", note:"不想連吃燒肉時可選，一次吃到A4・A5宮崎牛、宮崎地頭雞、生魚片與在地燒酎。\n營業時間:17:30-24:00(最後點餐22:45，週日定休，週二營業)。\n離飯店步行約6分鐘。\n地址:宮崎県宮崎市橘通西3-3-33", place:"いごこち屋 あんばい 宮崎" },
+      { g:"晚餐", time:"20:00", name:"F:炎の舞 らくい 宮崎駅店", tag:"meal", eat:"藁燒鰹魚(稻草燒鰹魚)、宮崎地雞炭火燒、南蠻炸雞、半熟親子丼", price:"約2,500~3,500日圓/人", note:"就在宮崎站1樓，逛完聖誕市集不用走回鬧區。招牌是現點現做的稻草炙燒鰹魚，價格親民，不訂位也比較容易有位子。\n營業時間:11:00-15:00、17:00-22:00(週二營業)。\n地址:宮崎県宮崎市錦町1-8 AMU PLAZA 宮崎「ひむかきらめき市場」1F", place:"炎の舞 らくい 宮崎駅店" },
       { time:"晚上", name:"MEGA 唐吉訶德 宮崎橘通店", tag:"shop", note:"餐後當作散步順逛、挖寶補貨，步行回飯店即可。", place:"MEGAドン・キホーテ 宮崎橘通店" }
     ]},
     { date:"12/23", iso:"2026-12-23", wk:"三", city:"oita", scene:"onsen", title:"宮崎→日向岬→佐伯→大分→別府夜景", items:[
@@ -954,6 +958,49 @@ function sceneTakachiho(){
     </g>`;
 }
 
+/* 12/22 青島神社: 前景一條條平行的鬼之洗衣板, 站在上面的兩個人, 遠方海上小島(椰子樹, 紅鳥居)與彌生橋 */
+function sceneAoshima(){
+  const cid = "ao" + (++_clipId);
+  const palm = (x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M0 0Q-4 -18 4 -36" fill="none" stroke="${INK}" stroke-width="${8 / k}"/><path d="M0 0Q-4 -18 4 -36" fill="none" stroke="${STONE}" stroke-width="${3 / k}"/>
+    <g fill="#B9DAA5" stroke="${INK}" stroke-width="${2.5 / k}"><path d="M4 -36Q-10 -48 -24 -38Q-10 -40 4 -36Z"/><path d="M4 -36Q18 -48 32 -38Q18 -40 4 -36Z"/><path d="M4 -36Q-6 -54 4 -60Q8 -48 4 -36Z"/><path d="M4 -36Q-16 -40 -20 -24Q-6 -34 4 -36Z"/><path d="M4 -36Q24 -40 28 -24Q14 -34 4 -36Z"/></g></g>`;
+  const bperson = (x, y, k, coat, hat, scarf, d) => `<g transform="translate(${x} ${y}) scale(${k})" stroke="${INK}" stroke-width="${3 / k}" stroke-linejoin="round" stroke-linecap="round"><path d="M-15 0Q-17 -34 0 -38Q17 -34 15 0Z" fill="${coat}"/><circle cx="0" cy="-48" r="11" fill="${hat}"/><circle cx="0" cy="-61" r="3.5" fill="#FFFCF6" stroke-width="${3 / k}"/><rect x="-11" y="-40" width="22" height="6" rx="3" fill="${scarf}" stroke-width="${3 / k}"/><path d="M${7 * d} -36H${14 * d}V-20L${9 * d} -22Z" fill="${scarf}" stroke-width="${3 / k}"/></g>`;
+  const shelf = "M60 214Q84 176 190 166Q300 158 360 164V214Z";
+  let water = "", ridges = "";
+  for (let i = 0; i < 12; i++){
+    const xb = 40 + i * 30, xt = 170 + i * 17;
+    water += `<path d="M${xb + 9} 214L${xt + 5} 160"/>`;
+    ridges += `<path d="M${xb} 214Q${(xb + xt) / 2 - 4} 188 ${xt} 160"/>`;
+  }
+  let posts = "";
+  for (let i = 0; i < 7; i++){ const x = 22 + i * 26, t = x / 190, y = 136 - 8 * t; posts += `<path d="M${x} ${y}V${y + 10}"/>`; }
+  return skyPart() + `
+    <defs><clipPath id="${cid}"><path d="${shelf}"/></clipPath></defs>
+    <rect y="124" width="360" height="90" fill="#A8D3E6" stroke="${INK}" stroke-width="3"/>
+    <path d="M184 144Q258 154 334 144Q258 162 184 144Z" fill="${STONE}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M186 144Q194 108 258 104Q322 108 332 144Z" fill="#B9DAA5" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+    <g stroke="${INK}" stroke-width="3" stroke-linejoin="round">
+      <rect x="276" y="106" width="22" height="15" fill="#F2A497"/><rect x="283" y="112" width="8" height="9" fill="#F6D27A"/>
+      <path d="M270 106L287 95L304 106Z" fill="#B9DAA5"/>
+    </g>
+    ${palm(206, 130, .8)}${palm(320, 128, .72)}${palm(306, 138, .55)}
+    <g stroke="${INK}" stroke-width="3" stroke-linejoin="round" fill="#F2A497"><rect x="240" y="94" width="5" height="30"/><rect x="261" y="94" width="5" height="30"/><rect x="234" y="87" width="38" height="7" rx="3"/><rect x="238" y="101" width="30" height="4"/></g>
+    <g fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"><path d="M46 146V160M100 143V158M150 141V156"/></g>
+    <path d="M0 150Q96 142 190 138V145Q96 149 0 158Z" fill="#F2A497" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+    <g fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round">${posts}<path d="M0 140Q96 132 190 128"/></g>
+    <g class="gull" style="animation-delay:-4s"><g transform="translate(70 66)"><path d="M-9 0Q-4.5 -6 0 0Q4.5 -6 9 0" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"/></g></g>
+    <g class="gull" style="animation-delay:-15s"><g transform="translate(118 50) scale(.8)"><path d="M-9 0Q-4.5 -6 0 0Q4.5 -6 9 0" fill="none" stroke="${INK}" stroke-width="3.75" stroke-linecap="round"/></g></g>
+    <g class="wv" fill="none" stroke="#FFFCF6" stroke-width="3" stroke-linecap="round"><path d="M8 190q10-6 20 0t20 0M14 172q8-5 16 0t16 0M120 158q8-5 16 0"/></g>
+    <path d="${shelf}" fill="${STONE}"/>
+    <g clip-path="url(#${cid})" fill="none" stroke-linecap="round">
+      <g stroke="#A8D3E6" stroke-width="6">${water}</g>
+      <g stroke="${INK}" stroke-width="2.5" opacity=".55">${ridges}</g>
+    </g>
+    <path d="${shelf}" fill="none" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+    ${bperson(232, 200, .6, "#A8D3E6", "#F2A497", "#F6D27A", -1)}${bperson(258, 199, .6, "#F6D27A", "#A8D3E6", "#F2A497", 1)}
+    <g fill="#FFFCF6" stroke="${INK}" stroke-width="2"><circle class="spray" cx="70" cy="204" r="4.5"/><circle class="spray" style="animation-delay:-.9s" cx="62" cy="198" r="3.5"/><circle class="spray" style="animation-delay:-1.7s" cx="78" cy="198" r="3"/></g>`;
+}
+
 let _clipId = 0;
 const framed = (inner, vb, rx) => {
   const [x, y, w, h] = vb.split(" ").map(Number), id = "clip" + (++_clipId);
@@ -962,6 +1009,7 @@ const framed = (inner, vb, rx) => {
 const SCENES = {
   takachiho:{ vb:"0 30 360 180", fn:sceneTakachiho, label:"高千穗峽的岩壁峽谷與真名井瀑布, 小船上的兩個人" },
   car:      { vb:"0 30 360 180", fn:() => sceneCar(false), label:"自駕小車沿著海岸公路, 路邊有摩艾石像" },
+  aoshima:  { vb:"0 30 360 180", fn:sceneAoshima, label:"海上小島的青島神社, 椰子樹與紅色鳥居, 島周圍的鬼之洗衣板, 橋上牽手的兩個人" },
   udo:      { vb:"0 30 360 180", fn:sceneUdo, label:"海邊山崖洞窟裡的朱紅神社 (鵜戶神宮)" },
   onsen:    { vb:"0 30 360 180", fn:sceneOnsen, label:"冬天的露天溫泉與湯屋, 冒著蒸氣, 下著雪" },
   sarakura: { vb:"0 30 360 180", fn:sceneSarakura, label:"皿倉山夜景, 滿城燈火與纜車" },
