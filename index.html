@@ -1388,6 +1388,10 @@ $("#pdfBtn").onclick = () => {
       setTimeout(() => h.remove(), 5400);
     }
   }
+  function thanks(){
+    show('<h3>謝謝臭豬<br>帶小豬出來玩❤️</h3><div class="cq-row"><button class="lg-btn lg-c" id="cq-thx">不客氣</button></div>');
+    document.getElementById("cq-thx").onclick = ask;
+  }
   function ask(){
     show('<h3>恭喜臭豬和小豬<br>完成首次出國行程🌸</h3><p>有沒有當瑞比(氣噗噗)?😤</p><div class="cq-row"><button class="lg-btn lg-c" id="cq-yes">是</button><button class="lg-btn lg-y" id="cq-no">否</button></div>');
     document.getElementById("cq-yes").onclick = () => { const a = {ans:"yes", t:Date.now()}; if (!demo) wr(a); done(a, "沒關係,小豬抱抱臭豬🤗\n豬豬,發生什麼事了呢?"); };
@@ -1432,10 +1436,10 @@ $("#pdfBtn").onclick = () => {
     const f = document.createElement("button");
     f.id = "cq-fab"; f.className = "cq-fab"; f.type = "button"; f.textContent = "❤️ 點我點我";
     f.setAttribute("aria-label", "有沒有當瑞比"); f.title = "有沒有當瑞比";
-    f.onclick = ask;
+    f.onclick = thanks;
     document.body.appendChild(f);
   }
-  if (arrived && !rd()) ask();
+  if (arrived && !rd()) thanks();
 })();
 </script>
 </body>
