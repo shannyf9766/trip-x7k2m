@@ -1520,7 +1520,7 @@ $("#pdfBtn").onclick = () => {
   if (arrived && !rd()) thanks();
 })();
 
-/* 出發前的興奮小視窗: 照時鐘時段(台灣時間)換內容,每個時段各跳一次(網址加 ?hype=1~8 可以預覽各時段) */
+/* 出發前的興奮小視窗: 照時鐘時段(台灣時間)換內容,時段內每次打開都跳(網址加 ?hype=1~8 可以預覽各時段) */
 (function(){
   const START = new Date(TRIP.start).getTime();
   const m = location.search.match(/[?&]hype=(\d)/);
@@ -1571,8 +1571,6 @@ $("#pdfBtn").onclick = () => {
   const now = Date.now();
   const st = demo ? STAGES[Math.min(demo, STAGES.length) - 1] : STAGES.find(x => now >= x.from && now < x.to);
   if (!st) return;
-  const KEY = "kyushu_hype_stage";
-  try{ if (!demo && localStorage.getItem(KEY) === st.id) return; if (!demo) localStorage.setItem(KEY, st.id); }catch(e){}
   const box = document.getElementById("cq"), body = document.getElementById("cq-body");
   const H = 3600000;
   const leftText = () => {
