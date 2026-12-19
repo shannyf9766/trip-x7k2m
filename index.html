@@ -264,6 +264,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
 .cq-box textarea{width:100%;min-height:80px;font:inherit;color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:8px;background:var(--paper);resize:vertical;box-sizing:border-box}
 .cq-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px}
 .cq-rb{position:fixed;top:-30px;width:7px;height:22px;border:2px solid var(--ink);border-radius:4px;z-index:101;pointer-events:none;animation:cqfall linear forwards}
+.hy-em{width:auto;height:auto;border:0;border-radius:0;font-size:24px;line-height:1}
 @keyframes cqfall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--dx),110vh) rotate(var(--rot))}}
 .cq-ht{position:fixed;bottom:-30px;z-index:101;pointer-events:none;color:var(--coral);line-height:1;animation:cqup ease-out forwards}
 @keyframes cqup{0%{transform:translate(0,0) scale(.6);opacity:1}100%{transform:translate(var(--dx),-110vh) scale(1.2);opacity:.9}}
@@ -1517,6 +1518,94 @@ $("#pdfBtn").onclick = () => {
     document.body.appendChild(f);
   }
   if (arrived && !rd()) thanks();
+})();
+
+/* 出發前的興奮小視窗: 照時鐘時段(台灣時間)換內容,每個時段各跳一次(網址加 ?hype=1~8 可以預覽各時段) */
+(function(){
+  const START = new Date(TRIP.start).getTime();
+  const m = location.search.match(/[?&]hype=(\d)/);
+  const demo = m ? +m[1] : 0;
+  const T = x => new Date(x).getTime();
+  const STAGES = [
+    { id:"s1", fx:['🌙','⭐','💤','✨'], from:T("2026-12-20T00:00:00+08:00"), to:T("2026-12-20T03:00:00+08:00"),
+      title:'小豬行李已收好✿', text:'現在在夢裡<br>和臭豬登機中💤',
+      yes:'晚安🐷', no:'我也要一起做夢',
+      yesMsg:'<h3>晚安🌙</h3><p>夢裡見,臭豬</p>', yesBtn:'晚安',
+      noMsg:'<h3>快來!!!</h3><p>夢裡的飛機<br>只差你還沒登機</p>', noBtn:'我來了' },
+    { id:"s2", fx:['🧳','👕','🧦','🎒'], from:T("2026-12-20T03:00:00+08:00"), to:T("2026-12-20T07:00:00+08:00"),
+      title:'臭豬下班到家啦!!🏠', text:'趕快收拾行李<br>收完快去睡覺',
+      yes:'收好了!', no:'還沒…',
+      yesMsg:'<h3>好棒!快去睡💤</h3><p>睡飽飽<br>明天才有力氣開硬皮鯊</p>', yesBtn:'晚安',
+      noMsg:'<h3>快去收!!!😤</h3><p>收完才可以睡覺喔</p>', noBtn:'好啦,現在收' },
+    { id:"s3", fx:['🗿','💤','🐑'], from:T("2026-12-20T07:00:00+08:00"), to:T("2026-12-20T13:00:00+08:00"),
+      title:'不要偷進來這邊👀', text:'繼續去睡覺💤',
+      yes:'好啦去睡', no:'我睡不著',
+      yesMsg:'<h3>乖🐷</h3><p>睡飽再來看</p>', yesBtn:'晚安',
+      noMsg:'<h3>閉上眼睛數摩艾🗿</h3><p>一隻摩艾、兩隻摩艾…<br>數到七隻就睡著了</p>', noBtn:'好啦' },
+    { id:"s4", fx:['☀️','⏰','🥐'], from:T("2026-12-20T13:00:00+08:00"), to:T("2026-12-20T17:00:00+08:00"),
+      title:'臭豬起床了沒?☀️', text:'今天是出發前<br>最後一天!',
+      yes:'起床了!', no:'再睡五分鐘',
+      yesMsg:'<h3>早安🐷</h3><p>小豬已經<br>興奮一整天了</p>', yesBtn:'我也是!',
+      noMsg:'<h3>不行!!!😤</h3><p>再睡就要被小豬咬了</p>', noBtn:'好啦,起床' },
+    { id:"s5", fx:['🛂','🧸','💴'], from:T("2026-12-20T17:00:00+08:00"), to:T("2026-12-20T20:00:00+08:00"),
+      title:'最後檢查一次!📋', text:'護照✔ 駕照正本+日文譯本✔<br>小豬的抱枕✔<br>還有…臭豬自己✔',
+      yes:'全部都帶了!', no:'等等我再看一下',
+      yesMsg:'<h3>完美🐷</h3><p>先吃飽飽<br>明天要當司機的人<br>不可以餓肚子</p>', yesBtn:'吃飯去',
+      noMsg:'<h3>慢慢看👀</h3><p>最重要的是<br>不要把小豬忘在家裡</p>', noBtn:'好,檢查好了' },
+    { id:"s6", fx:['✈️','☁️','🎉'], from:T("2026-12-20T20:00:00+08:00"), to:START,
+      title:'準備去機場啦✈️', text:'哇哈哈哈哈哈<br>等不及當掛件了',
+      yes:'出發!', no:'還在收…',
+      yesMsg:'<h3>衝啊🐷🐽</h3><p>下次睜開眼睛<br>就在九州了</p>', yesBtn:'出發!',
+      noMsg:'<h3>快點快點!!!🏃</h3><p>飛機不等豬的</p>', noBtn:'衝刺中' },
+    { id:"s7", fx:['🐷','🐽','🍙'], from:T("2026-12-21T06:15:00+09:00"), to:T("2026-12-21T08:00:00+09:00"), after:true,
+      title:'養豬蓄銳時間💤', text:'平安抵達九州啦🗾<br>09:00 取車前<br>先在機場休息一下',
+      yes:'休息中', no:'已經在亂跑了',
+      yesMsg:'<h3>掛件豬已上線🐷</h3><p>吃個早餐<br>等等臭豬要開長途</p>', yesBtn:'好',
+      noMsg:'<h3>抓回來!!!🐽</h3><p>掛件要乖乖<br>掛在臭豬身上</p>', noBtn:'掛好了' },
+    { id:"s8", fx:null, from:T("2026-12-21T08:00:00+09:00"), to:T("2026-12-21T09:00:00+09:00"), after:true,
+      title:'啊啊啊啊!!!<br>出發兜風囉🚗', text:'小廢物已經就位✿<br>臭豬準備好在車上<br>幫我擦口水了沒?🤤',
+      yes:'準備好了!', no:'還沒…',
+      yesMsg:'<h3>出發吧!🚗💨</h3><p>硬皮鯊已加滿油<br>口水巾也準備好了</p>', yesBtn:'衝啊🐷🐽',
+      noMsg:'<h3>快點準備!!!😤</h3><p>小豬的口水<br>已經快流下來了</p>', noBtn:'好啦,準備好了' }
+  ];
+  const now = Date.now();
+  const st = demo ? STAGES[Math.min(demo, STAGES.length) - 1] : STAGES.find(x => now >= x.from && now < x.to);
+  if (!st) return;
+  const KEY = "kyushu_hype_stage";
+  try{ if (!demo && localStorage.getItem(KEY) === st.id) return; if (!demo) localStorage.setItem(KEY, st.id); }catch(e){}
+  const box = document.getElementById("cq"), body = document.getElementById("cq-body");
+  const H = 3600000;
+  const leftText = () => {
+    const t = START - Date.now();
+    if (t <= 0) return "";
+    const h = Math.floor(t / H), mi = Math.floor(t % H / 60000);
+    return '<p>' + (h >= 24 ? "還有 " + Math.floor(h / 24) + " 天 " + (h % 24) + " 小時" : (h > 0 ? "離出發還有 " + h + " 小時 " + mi + " 分" : "只剩 " + mi + " 分鐘!")) + '</p>';
+  };
+  function burst(){
+    const cols = ["#F2A497", "#F6D27A", "#A8D3E6", "#B9DAA5"];
+    const em = st.fx;
+    for (let i = 0; i < (em ? 30 : 40); i++){
+      const r = document.createElement("div");
+      r.className = em ? "cq-rb hy-em" : "cq-rb";
+      r.style.left = (Math.random() * 100) + "vw";
+      if (em){ r.textContent = em[i % em.length]; r.style.fontSize = (18 + Math.random() * 14) + "px"; r.style.setProperty("--rot", (Math.random() * 80 - 40) + "deg"); }
+      else { r.style.background = cols[i % cols.length]; r.style.setProperty("--rot", (360 + Math.random() * 720) + "deg"); }
+      r.style.setProperty("--dx", (Math.random() * 120 - 60) + "px");
+      r.style.animationDuration = (2.2 + Math.random() * 2) + "s";
+      r.style.animationDelay = (Math.random() * 0.6) + "s";
+      document.body.appendChild(r);
+      setTimeout(() => r.remove(), 5000);
+    }
+  }
+  const close = () => { box.hidden = true; };
+  function show(html){
+    body.innerHTML = '<button type="button" class="cq-x" id="cq-x" aria-label="關閉">×</button>' + html;
+    document.getElementById("cq-x").onclick = close;
+    box.hidden = false;
+  }
+  show('<h3>' + st.title + '</h3>' + (st.after ? '' : leftText()) + '<p>' + st.text + '</p><div class="cq-row"><button class="lg-btn lg-c" id="hy-ok">' + st.yes + '</button><button class="lg-btn lg-y" id="hy-no">' + st.no + '</button></div>');
+  document.getElementById("hy-ok").onclick = () => { burst(); show(st.yesMsg + '<div class="cq-row"><button class="lg-btn lg-g" id="hy-end">' + st.yesBtn + '</button></div>'); document.getElementById("hy-end").onclick = close; };
+  document.getElementById("hy-no").onclick = () => { show(st.noMsg + '<div class="cq-row"><button class="lg-btn lg-c" id="hy-end">' + st.noBtn + '</button></div>'); document.getElementById("hy-end").onclick = () => { burst(); close(); }; };
 })();
 </script>
 </body>
