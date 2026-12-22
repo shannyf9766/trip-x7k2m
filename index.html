@@ -629,7 +629,25 @@ const TRIP = {
 
   /* 記帳裡預先放好的已知費用: 每支手機第一次打開時自動加一次(刪掉後不會再跑回來) */
   ledgerPreset: [
-    { key:"car_rental", day:0, cur:"JPY", amt:30630, cat:"交通", pay:"信用卡", who:0, split:[0,1], note:"租車車資(已含稅)" }
+    { key:"car_rental", day:0, o:900, cur:"JPY", amt:30630, cat:"交通", pay:"信用卡", who:0, split:[0,1], note:"租車車資(已含稅)" },
+    { key:"d1_711_am", day:0, o:845, cur:"JPY", amt:891, cat:"餐飲", pay:"信用卡", who:0, split:[0,1], note:"08:45早餐7-11" },
+    { key:"d1_lunch", day:0, o:1245, cur:"JPY", amt:2850, cat:"餐飲", pay:"信用卡", who:0, split:[0,1], note:"12:45午餐休息站" },
+    { key:"d1_berry", day:0, o:1252, cur:"JPY", amt:1180, cat:"餐飲", pay:"信用卡", who:0, split:[0,1], note:"12:52休息站草莓+飲料" },
+    { key:"d1_711_pm", day:0, o:1440, cur:"JPY", amt:280, cat:"餐飲", pay:"信用卡", who:0, split:[0,1], note:"14:40 7-11" },
+    { key:"d1_nichinan", day:0, o:1534, cur:"JPY", amt:2000, cat:"門票", pay:"信用卡", who:0, split:[0,1], note:"15:34日南太陽花園" },
+    { key:"d1_park", day:0, o:1800, cur:"JPY", amt:800, cat:"交通", pay:"信用卡", who:0, split:[0,1], note:"晚上停車(24小時)" },
+    { key:"d1_hoteltax", day:0, o:1805, cur:"JPY", amt:800, cat:"住宿", pay:"信用卡", who:1, split:[0,1], note:"宮崎飯店宿泊稅" },
+    { key:"d1_karamen", day:0, o:2038, cur:"JPY", amt:2300, cat:"餐飲", pay:"信用卡", who:0, split:[0,1], note:"20:38晚餐辛麺屋 桝元" },
+    { key:"d1_donki", day:0, o:2117, cur:"JPY", amt:1959, cat:"購物", pay:"信用卡", who:0, split:[0,1], note:"21:17唐吉訶德" },
+    { key:"d1_711_night", day:0, o:2129, cur:"JPY", amt:613, cat:"餐飲", pay:"信用卡", who:0, split:[0,1], note:"21:29宵夜7-11" },
+    { key:"d2_ramen", day:1, o:800, cur:"JPY", amt:1950, cat:"餐飲", pay:"信用卡", who:0, split:[0,1], note:"早餐拉麺男(900+900+150)" },
+    { key:"d2_aoshima_park", day:1, o:1000, cur:"JPY", amt:500, cat:"交通", pay:"信用卡", who:0, split:[0,1], note:"青島停車" },
+    { key:"d2_undama", day:1, o:1400, cur:"JPY", amt:200, cat:"其他", pay:"信用卡", who:0, split:[0,1], note:"鵜戶神宮運玉" },
+    { key:"d2_obiten", day:1, o:1530, cur:"JPY", amt:730, cat:"餐飲", pay:"信用卡", who:0, split:[0,1], note:"15:30小點心おび天 蔵" },
+    { key:"d2_toll", day:1, o:1700, cur:"JPY", amt:150, cat:"交通", pay:"信用卡", who:0, split:[0,1], note:"過路費" },
+    { key:"d2_aeon", day:1, o:1822, cur:"JPY", amt:3940, cat:"餐飲", pay:"信用卡", who:0, split:[0,1], note:"18:22晚餐AEON" },
+    { key:"d2_badge", day:1, o:2000, cur:"JPY", amt:600, cat:"購物", pay:"信用卡", who:0, split:[0], note:"東橫INN徽章" },
+    { key:"d2_family", day:1, o:2107, cur:"JPY", amt:851, cat:"餐飲", pay:"信用卡", who:0, split:[0,1], note:"21:07宵夜全家" }
   ]
 };
 
@@ -1296,11 +1314,16 @@ let LG = store.get(LG_KEY, null) || {rate:0.209, budget:0, people:["臭豬","小
 if (LG.rate === 0.21) LG.rate = 0.209; /* 舊預設匯率沒被改過的,換成 2026/12/11 台銀日圓現金賣出 0.2087 */
 LG.seeded = LG.seeded || [];
 (TRIP.ledgerPreset || []).forEach(p => {
-  if (LG.seeded.includes(p.key)) return;
   const {key, ...it} = p;
-  LG.items.push({id:LG.nid++, ...it});
+  if (LG.seeded.includes(key)){   // 加過的: 內容有更正就跟著更新，自己刪掉的不會回來
+    const old = LG.items.find(x => x.k === key || (!x.k && key === "car_rental" && x.note === it.note && x.amt === it.amt));
+    if (old) Object.assign(old, it, {k:key});
+    return;
+  }
+  LG.items.push({id:LG.nid++, k:key, ...it});
   LG.seeded.push(key);
 });
+const lgDay = di => LG.items.filter(it => it.day === di).sort((a, b) => (a.o ?? 9999) - (b.o ?? 9999));   // 同一天照時間排
 const lgTwd = it => it.cur === "JPY" ? it.amt * LG.rate : it.amt;
 const lgFmt = n => Math.round(n).toLocaleString("en-US");
 const lgMsg = t => { $("#lg-msg").textContent = t; };
@@ -1329,7 +1352,7 @@ function lgRender(){
   $("#lg-barT").textContent = LG.budget ? `已用NT$${lgFmt(total)}/NT$${lgFmt(LG.budget)}(${Math.round(total / LG.budget * 100)}%)` : "還沒有設定預算上限";
   let html = "";
   TRIP.days.forEach((d, di) => {
-    const its = LG.items.filter(it => it.day === di); if (!its.length) return;
+    const its = lgDay(di); if (!its.length) return;
     html += `<div class="lg-dayhead"><span>${esc(d.date)}(${esc(d.wk)})</span><span class="lg-num">NT$${lgFmt(its.reduce((a, it) => a + lgTwd(it), 0))}</span></div>`;
     its.forEach(it => {
       html += `<div class="lg-entry"><div class="lg-m"><span class="lg-tag">${esc(it.cat)}</span>${esc(it.note || "(沒有備註)")}<small>${esc(LG.people[it.who] ?? "?")}付 · ${esc(it.pay)} · 分攤${it.split.length}人</small></div>` +
@@ -1355,7 +1378,7 @@ function lgRender(){
 function lgExport(){
   let t = `旅遊記帳(匯率1日幣=${LG.rate}台幣)\n`;
   TRIP.days.forEach((d, di) => {
-    const its = LG.items.filter(it => it.day === di); if (!its.length) return;
+    const its = lgDay(di); if (!its.length) return;
     t += `\n${d.date}(${d.wk}) 小計NT$${lgFmt(its.reduce((a, it) => a + lgTwd(it), 0))}\n`;
     its.forEach(it => { t += `- ${it.cat} ${it.cur === "JPY" ? "¥" + lgFmt(it.amt) + "(NT$" + lgFmt(lgTwd(it)) + ")" : "NT$" + lgFmt(it.amt)} ${it.note || ""} [${LG.people[it.who] ?? "?"}付]\n`; });
   });
