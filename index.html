@@ -528,9 +528,9 @@ const TRIP = {
       { g:"午餐", time:"中午", name:"A:さいき海の市場〇+旁邊 鮮度壱番", tag:"meal", eat:"豐後水道當日現切握壽司(1貫自選，比目魚、關竹莢魚、鮪魚腹)、佐伯海鮮丼、胡麻烏龍麵(ごまだしうどん)", price:"約1,200~2,200日圓/人", note:"★首推:不限午休最穩，下佐伯IC順路即達。\n營業時間:09:30-18:00(鮮魚餐飲供應到16:00無午休，週三營業)，13:00抵達也不怕午休關門。\n停車場:附設免費大型停車場，出餐快，吃飽直接上高速往大分。\n地址:大分県佐伯市葛港3-21", place:"さいき海の市場〇 佐伯" },
       { g:"午餐", time:"中午", name:"B:佐伯拉麵 ラーメン上海 / 藤河内(ふじかわうち)", tag:"meal", eat:"佐伯拉麵(濃厚豚骨醬油湯頭+中粗直麵+蒜粉)", price:"約800~1,200日圓/人", note:"在地熱食備案。佐伯是九州有名的拉麵小鎮。\n營業時間:多營業到14:30~15:00(週三營業)，翻桌快、停車方便。\n也可選:味処 むさし。", place:"ラーメン上海 佐伯" },
       { g:"午餐", time:"中午", name:"C:東九州道 別府灣SA休息站食堂", tag:"meal", eat:"豐後牛丼、烏龍麵(如玄林館)", price:"約800~1,500日圓/人", note:"趕路備案:日向岬待比較久時選，不進佐伯市區。\n全天營業無午休，還能俯瞰別府灣海景。\n停車場:休息站免費大型停車場。" },
-      { time:"下午", name:"[水溝蓋卡5]大分市D001:大分市美術館", tag:"card", note:"09:00-17:00，免費大廳櫃檯領取。\n大分4張裡最早關門，務必第一站先拿!", map:"大分市美術館" },
+      { time:"下午", name:"[水溝蓋卡5]大分市D001:大分市美術館", tag:"card", note:"10:00-17:30，免費大廳櫃檯領取。\n大分4張裡最早關門，務必第一站先拿!", map:"大分市美術館" },
       { time:"下午", name:"[水溝蓋卡6]大分市C001:大分県立美術館(OPAM)商店「PortoPorta」", tag:"card", note:"10:00-19:00，1樓免費區領取。", map:"大分県立美術館 OPAM" },
-      { time:"下午", name:"[水溝蓋卡7]大分市B001:大分市竹町通商店街振興組合", tag:"card", note:"平日10:00-17:00，務必16:30前抵達。", map:"大分市 竹町通商店街" },
+      { time:"下午", name:"[水溝蓋卡7]大分市B001:大分市竹町通商店街振興組合", tag:"card", note:"09:00-18:00。", map:"大分市 竹町通商店街" },
       { time:"下午", name:"[水溝蓋卡8]大分市A001:大分市観光案内所", tag:"card", note:"08:30-19:00，在JR大分站內。", map:"大分市観光案内所 JR大分駅" },
       { time:"17:00", name:"別府Global Tower展望台夜景(ビーコンプラザ)", tag:"tower", note:"看~是我為你打下的天下~\n營業時間:09:00-19:00(最終入場18:30)。成人300日圓。\n停車場:附設收費停車場(最初1小時免費，之後每小時100日圓)。\n四樓展望台離地面100公尺，四面玻璃看得到別府灣與溫泉街燈火。", drive:"JR大分站→Global Tower約20~25分(預計)", map:"別府国際コンベンションセンター ビーコンプラザ グローバルタワー" },
       { g:"晚餐", time:"晚上", name:"A:レストラン東洋軒(別府・雞天發源老店)", tag:"meal", eat:"元祖本家雞天定食(本家とり天定食，外皮香脆多汁、配特製醋醬油與黃芥末)、柚子雞天定食", price:"約1,500~2,200日圓/人", note:"★首推:最順路，還在平地市區、往飯店必經方向。先在平地吃飽再上山入住，不用折返。\n營業時間:11:00-15:00、17:00-21:00(L.O.20:30，週二休，12/23週三有開)，18:05抵達剛好趕上第一波，避開排隊。\n停車場:附設大型免費停車場。", drive:"Global Tower→東洋軒 約8~10分(預計)", place:"レストラン東洋軒 別府" },
@@ -629,7 +629,8 @@ const TRIP = {
 
   /* 記帳裡預先放好的已知費用: 每支手機第一次打開時自動加一次(刪掉後不會再跑回來) */
   ledgerPreset: [
-    { key:"car_rental", day:0, o:900, cur:"JPY", amt:30630, cat:"交通", pay:"信用卡", who:0, split:[0,1], note:"租車車資(已含稅)" },
+    { key:"car_rental", day:0, o:0, cur:"JPY", amt:30630, cat:"交通", pay:"信用卡", who:0, split:[0,1], note:"租車車資" },
+    { key:"d1_juice", day:0, o:840, cur:"JPY", amt:541, cat:"餐飲", pay:"信用卡", who:1, split:[1], note:"7-11果汁+維C" },
     { key:"d1_711_am", day:0, o:845, cur:"JPY", amt:891, cat:"餐飲", pay:"信用卡", who:0, split:[0,1], note:"08:45早餐7-11" },
     { key:"d1_lunch", day:0, o:1245, cur:"JPY", amt:2850, cat:"餐飲", pay:"信用卡", who:0, split:[0,1], note:"12:45午餐休息站" },
     { key:"d1_berry", day:0, o:1252, cur:"JPY", amt:1180, cat:"餐飲", pay:"信用卡", who:0, split:[0,1], note:"12:52休息站草莓+飲料" },
@@ -646,6 +647,7 @@ const TRIP = {
     { key:"d2_obiten", day:1, o:1530, cur:"JPY", amt:730, cat:"餐飲", pay:"信用卡", who:0, split:[0,1], note:"15:30小點心おび天 蔵" },
     { key:"d2_toll", day:1, o:1700, cur:"JPY", amt:150, cat:"交通", pay:"信用卡", who:0, split:[0,1], note:"過路費" },
     { key:"d2_aeon", day:1, o:1822, cur:"JPY", amt:3940, cat:"餐飲", pay:"信用卡", who:0, split:[0,1], note:"18:22晚餐AEON" },
+    { key:"d2_3coins", day:1, o:1849, cur:"JPY", amt:5390, cat:"購物", pay:"信用卡", who:1, split:[1], note:"18:49 3COINS" },
     { key:"d2_badge", day:1, o:2000, cur:"JPY", amt:600, cat:"購物", pay:"信用卡", who:0, split:[0], note:"東橫INN徽章" },
     { key:"d2_family", day:1, o:2107, cur:"JPY", amt:851, cat:"餐飲", pay:"信用卡", who:0, split:[0,1], note:"21:07宵夜全家" }
   ]
@@ -1316,7 +1318,7 @@ LG.seeded = LG.seeded || [];
 (TRIP.ledgerPreset || []).forEach(p => {
   const {key, ...it} = p;
   if (LG.seeded.includes(key)){   // 加過的: 內容有更正就跟著更新，自己刪掉的不會回來
-    const old = LG.items.find(x => x.k === key || (!x.k && key === "car_rental" && x.note === it.note && x.amt === it.amt));
+    const old = LG.items.find(x => x.k === key || (!x.k && key === "car_rental" && x.cat === it.cat && x.amt === it.amt));
     if (old) Object.assign(old, it, {k:key});
     return;
   }
