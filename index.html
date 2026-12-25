@@ -329,12 +329,12 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
   <div class="scene" id="heroScene"></div>
   <h1>北九州 × 宮崎之旅</h1>
   <p class="sub">2026.12.21-12.25 | 4天4夜</p>
-  <p class="count-title" id="countTitle">距離出發還有</p>
+  <p class="count-title" id="countTitle">平安回家囉🐷🐷</p>
   <div class="count" id="count">
-    <div><b id="cd">--</b><span>天</span></div>
-    <div><b id="ch">--</b><span>小時</span></div>
-    <div><b id="cm">--</b><span>分</span></div>
-    <div><b id="cs">--</b><span>秒</span></div>
+    <div><b>5</b><span>天</span></div>
+    <div><b>16</b><span>張水溝蓋卡</span></div>
+    <div><b>5</b><span>支影片</span></div>
+    <div><b>2</b><span>隻豬</span></div>
   </div>
 </section>
 
@@ -475,9 +475,9 @@ const TRIP = {
   // ★旅遊影片: 一天一支，Drive 連結貼在那一天後面的引號中間。空白=還沒好;貼上哪天，哪天就出現按鈕
   videos: {
     "12/21": "https://drive.google.com/file/d/1w0LCyxcXKJ8IakLDtKM9pXsx35ipGlZ9/view",
-    "12/22": "https://drive.google.com/file/d/1eNAzxr8nNsB37JVdkdpHgIOx8dpwejme/view",
-    "12/23": "",
-    "12/24": "",
+    "12/22": "https://drive.google.com/file/d/1UyNzXeWsc6KinOOB4P6j8tBG4-T2DEvp/view",
+    "12/23": "https://drive.google.com/file/d/1j-A74egmL_mvN8fzcgwzL21Aqp6tTuEn/view",
+    "12/24": "https://drive.google.com/file/d/1vLoO0eMsiZj7Go96fa0uiXzh6u5TH9KL/view",
     "12/25": ""
   },
   start: "2026-12-21T03:00:00+08:00",   // 出發倒數的基準(去程起飛時間,台北時間)
@@ -554,24 +554,25 @@ const TRIP = {
       { time:"晚上", name:"小倉舒適酒店CHECK-IN", tag:"hotel", note:"附早餐。\n飯店停車場(戶外)21台，一晚900日圓(15:00~隔天10:00)，先到先停。", map:"福岡県北九州市小倉北区浅野2-6-21 コンフォートホテル小倉" },
       { time:"晚上", name:"宵夜:飯店附近的居酒屋", tag:"meal" }
     ]},
-    { date:"12/25", iso:"2026-12-25", wk:"五", city:"kokura", scene:"xmas", title:"門司港→唐戶市場→機場回家", items:[
-      { g:"早餐", time:"早上", name:"A:シロヤ(SHIROYA)小倉店+站內咖啡", tag:"meal", eat:"招牌煉乳法國麵包(サニーパン)、迷你歐姆蛋捲(オムレット，鮮奶油夾心超經典)", price:"約300~600日圓/人(外帶麵包價格超佛心)", note:"★首推:營業時間08:00-19:30左右(無休)，北九州超人氣老字號麵包，外帶配咖啡最快，不耽誤08:30退房還車。\n停車場:無附設停車場(位於小倉站前商店街步行圈)。", place:"シロヤ 小倉店" },
-      { g:"早餐", time:"早上", name:"B:小倉站內/アミュプラザ周邊連鎖咖啡店", tag:"meal", price:"約600~900日圓/人", note:"營業時間:07:00/07:30起營業(Doutor / Tully's / Starbucks)。\n停車場:無附設停車場(站內步行即達)。", place:"小倉駅 カフェ" },
-      { g:"早餐", time:"早上", name:"C:飯店早餐", tag:"meal", price:"約1,200~1,800日圓/人", note:"若07:30前可快速吃完。" },
-      { time:"早上", name:"退房(10:00前)", tag:"hotel", note:"行李寄放小倉站投幣置物櫃或飯店櫃檯，傍晚回站領取" },
+    { date:"12/25", iso:"2026-12-25", wk:"五", city:"kokura", scene:"xmas", title:"唐戶市場→長府→關門隧道→門司港→小倉城→回家", items:[
+      { time:"早上", name:"早餐:小倉舒適酒店早餐", tag:"meal" },
+      { time:"早上", name:"退房", tag:"hotel", note:"行李先寄放在飯店，晚上再回來拿。" },
       { time:"早上", name:"[水溝蓋卡15]北九州市D001:セブン-イレブン 若松区役所前店", tag:"card", note:"24小時營業。", map:"セブンイレブン 若松区役所前店" },
-      { time:"早上", name:"小倉站還車", tag:"car", note:"確認免滿油還車驗車手續", map:"JR小倉駅" },
-      { time:"11:00", name:"[水溝蓋卡16|全制霸!]北九州市C001:北九州市漫画ミュージアム", tag:"card", note:"11:00-19:00，週五有開，あるあるCity 5、6樓櫃檯領取。", map:"北九州市漫画ミュージアム" },
-      { time:"中午~下午", name:"門司港懷舊區(可選:關門聯絡船往返下關唐戶市場)", tag:"train", note:"提醒:12/25(週五)唐戶市場1樓沒有週末壽司街「活きいき馬關街」(資料寫2026年最後一場為12/20)，要吃海鮮需去2樓食堂，所以建議把門司港燒咖哩設為首選。唐戶→門司港可搭關門聯絡船，約5分鐘(單程成人400日圓，約20分鐘一班)。", feat:"「門司港レトロ」保留大正時期的西洋建築，例如舊門司站，港邊傍晚會點燈。當地名物是焗烤咖哩。", map:"門司港駅" },
-      { g:"午餐", time:"中午", name:"A:BEAR FRUITS(ベアフルーツ)門司港本店", tag:"meal", eat:"超級燒咖哩(スーパー焼きカレー，半熟蛋+濃郁起司焗烤，桌上特製「驚奇香料」必灑)、牛肉燒咖哩", price:"約1,100~1,600日圓/人", note:"★首推:門司港站出站步行1分鐘，營業時間週日至週四11:00-20:30、週五至週六11:00-21:30(12/25週五營業)，中午前往最穩。\n停車場:無專屬停車場(已還車搭JR前來，若自駕則停門司港周邊付費停車場)。\n地址:福岡県北九州市門司区西海岸1-4-7門司港センタービル1F", place:"BEAR FRUITS 門司港本店" },
-      { g:"午餐", time:"中午", name:"B:伽哩本舗 門司港レトロ店", tag:"meal", eat:"昔日懷舊燒咖哩(昔の焼きカレー)、河豚炸物燒咖哩(ふぐの唐揚げ焼きカレー)", price:"約1,200~1,800日圓/人", note:"營業時間:11:00-20:00左右(週五營業)，門司港燒咖哩創始名店之一，2樓可看關門海峽海景邊吃海鮮/河豚燒咖哩。\n停車場:無專屬停車場。", place:"伽哩本舗 門司港レトロ店" },
-      { g:"午餐", time:"中午", name:"C:唐戶市場2樓「市場食堂 よし」或「海転からと市場寿司」", tag:"meal", eat:"河豚生魚片定食(ふく刺し定食)、炸河豚(ふぐ唐揚げ)、海鮮丼", price:"約1,500~2,800日圓/人", note:"營業時間:食堂多為06:00/10:00-14:00左右(13:30-14:00左右午休，需中午前抵達，電話083-231-0001)。\n停車場:已還車可搭JR到下關或從門司港搭5分鐘聯絡船過去。", feat:"下關是河豚之都，市場有現做現吃的海鮮與握壽司。吃完走幾分鐘就是海邊。", map:"唐戸市場" },
-      { g:"午餐", time:"中午", name:"D:プリンセスピピ(Princess Phi Phi)", tag:"meal", eat:"王樣燒咖哩(王様焼きカレー，以大量蔬菜果泥熬煮的甘甜濃郁咖哩)", price:"約1,200~1,700日圓/人", note:"營業時間:11:00-15:00/17:00-21:00(週五營業)，門司港另一間蔬菜果泥甘甜風味燒咖哩人氣店。\n停車場:無專屬停車場。", place:"プリンセスピピ 門司港" },
-      { g:"晚餐", time:"晚上", name:"A:小倉鉄なべ 本店(鐵鍋煎餃)或 天ぷら ふじしま", tag:"meal", eat:"小倉鉄なべ:一口鐵鍋煎餃(鉄なべ餃子，外皮焦脆多汁)、柚子胡椒水餃;天ぷら ふじしま:現炸天婦羅定食(天ぷら定食，附蘿蔔泥沾醬與味噌湯)", price:"約1,000~2,000日圓/人", note:"★首推:離小倉站步行3~5分鐘內，上菜快、價格親民，與中午燒咖哩完全錯開。小倉鉄なべ晚間約17:00-23:00(週五營業);天ぷら ふじしま在站前地下街，營業時間10:00-19:30(週四公休，12/25週五營業)。吃完順路領行李搭機場巴士。\n停車場:無專屬停車場(已還車步行前往)。", place:"小倉鉄なべ 本店" },
-      { g:"晚餐", time:"晚上", name:"B:一蘭 小倉店 / 暖暮 小倉店", tag:"meal", eat:"天然豚骨拉麵(一蘭)或 烈火拉麵/半熟蛋豚骨拉麵(暖暮)", price:"約1,000~1,400日圓/人", note:"營業時間:10:00/11:00-24:00以上(週五營業)，離台前想用一碗熱騰騰九州豚骨拉麵收尾，離小倉站極近。\n停車場:無專屬停車場(已還車步行前往)。", place:"一蘭 小倉店" },
-      { g:"晚餐", time:"晚上", name:"C:小倉駅/アミュプラザ小倉 餐廳樓層和食定食", tag:"meal", eat:"九州炸豬排定食、炭烤牛舌定食或海鮮和食御膳", price:"約1,500~2,500日圓/人", note:"營業時間:11:00-22:00(最後點餐21:00-21:30)，就在車站樓上，最不用擔心拖行李移動，抓19:00開吃、20:15結帳較從容。\n停車場:無專屬停車場(站內直達)。", place:"アミュプラザ小倉 レストラン" },
-      { g:"晚餐", time:"晚上", name:"D:小倉站內購買駅弁+炸雞，帶到北九州機場候機室享用", tag:"meal", price:"約1,000~1,500日圓/人", note:"機場內餐飲少或早早打烊，這是備案。" },
-      { time:"20:30~21:00", name:"小倉站搭機場巴士前往北九州機場", tag:"bus", note:"西鐵機場巴士，單程710日圓，約35~43分。23:00末班車會趕不上登機，務必搭這個時段。時刻表待確認", map:"北九州空港" },
+      { time:"早上", name:"小倉站還車", tag:"car", map:"JR小倉駅" },
+      { time:"中午", name:"門司港搭船到唐戶", tag:"boat", note:"關門聯絡船，約5分鐘就到對岸的下關。", map:"門司港 関門汽船のりば" },
+      { time:"中午", name:"午餐:唐戶市場", tag:"meal", note:"吃了河豚刺身!下關是河豚之都。", map:"唐戸市場" },
+      { time:"下午", name:"[水溝蓋卡16]下關市:長府観光会館", tag:"card", map:"長府観光会館 下関市" },
+      { time:"下午", name:"長府庭園", tag:"walk", note:"以前長府毛利藩家老的宅邸，以池塘為中心的日式庭園。", map:"長府庭園 下関市" },
+      { time:"下午", name:"關門隧道(人行道)", tag:"walk", note:"走路穿過海底，從下關走回門司，全長780公尺，中間會跨過山口縣和福岡縣的縣界。\n兩邊都蓋章，拿到「關門TOPPA!記念證」。", map:"関門トンネル人道 下関側入口" },
+      { time:"下午", name:"和布刈神社", tag:"torii", note:"關門海峽旁邊的神社，就在隧道門司側出口附近。\n參拜完搭公車回門司港。", map:"和布刈神社" },
+      { time:"下午", name:"舊門司三井俱樂部", tag:"walk", note:"1921年蓋的西洋建築，愛因斯坦夫婦也住過。\n看完搭JR回小倉。", map:"旧門司三井倶楽部" },
+      { time:"下午", name:"[水溝蓋卡17]北九州市C001:北九州市漫画ミュージアム", tag:"card", note:"11:00-19:00，週五有開，あるあるCity 5、6樓櫃檯領取。", map:"北九州市漫画ミュージアム" },
+      { time:"晚上", name:"東橫INN買徽章", tag:"shop", note:"收集「ご当地GENKIバッジ」的福岡限定款。", map:"東横INN 小倉駅" },
+      { time:"晚上", name:"小倉城", tag:"castle", note:"從小倉站這邊走路過去參觀。1602年細川忠興開始蓋的城。", map:"小倉城" },
+      { time:"晚上", name:"晚餐:小倉鉄なべ(鐵鍋餃子)", tag:"meal", map:"小倉鉄なべ 本店" },
+      { time:"晚上", name:"晚餐第二攤:Inaseya(沾麵・拉麵)", tag:"meal", note:"吃了沾麵。\n地址:福岡県北九州市小倉北区京町1-3-7", map:"Tsukemen Ramen Inaseya 北九州市小倉北区京町1-3-7" },
+      { time:"晚上", name:"回飯店拿行李", tag:"hotel", map:"福岡県北九州市小倉北区浅野2-6-21 コンフォートホテル小倉" },
+      { time:"晚上", name:"小倉站搭機場巴士前往北九州機場", tag:"bus", note:"西鐵機場巴士，單程710日圓。", map:"北九州空港" },
       { time:"23:50", name:"搭7G801回台北", tag:"takeoff", note:"平安降落台灣後，記得再打開這裡看看，有獨家彩蛋✿" }
     ]}
   ],
@@ -667,23 +668,6 @@ function tagIcon(t){
 }
 const gmap = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
 const gnav = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
-
-/* 倒數 */
-function tick(){
-  const END = new Date("2026-12-25T23:50:00+09:00").getTime();   // 回程班機起飛
-  let t = new Date(TRIP.start).getTime() - Date.now();
-  if (t <= 0){
-    t = END - Date.now();
-    if (t <= 0){ $("#countTitle").textContent = "平安回家囉"; ["cd","ch","cm","cs"].forEach(i => $("#"+i).textContent = "0"); return; }
-    $("#countTitle").textContent = "旅程還剩";
-  }
-  const s = Math.floor(t/1000);
-  $("#cd").textContent = Math.floor(s/86400);
-  $("#ch").textContent = Math.floor(s%86400/3600);
-  $("#cm").textContent = Math.floor(s%3600/60);
-  $("#cs").textContent = s%60;
-}
-tick(); setInterval(tick, 1000);
 
 /* 插圖 (首頁與每天卡片上的小插圖) */
 const INK = "#3E3A39", STONE = "#E9E2D0", DARK = "#2F2C2B";
