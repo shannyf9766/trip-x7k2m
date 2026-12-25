@@ -272,7 +272,6 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
 @keyframes cqpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
 @media (prefers-reduced-motion:reduce){.cq-fab{animation:none}}
 .cq-fab:active{transform:scale(.94)}
-.cq-fab.cq-fab2{bottom:74px;background:var(--yellow)}
 .cq-box{position:relative}
 .cq-undo{margin-top:12px}
 .cq-back{border:0;background:none;color:var(--ink);font:inherit;font-size:14px;line-height:1;cursor:pointer;opacity:.6;padding:4px 6px;text-decoration:underline;text-underline-offset:3px}
@@ -319,8 +318,8 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
 <body>
 
 <nav><div class="wrap">
-  <a href="#top">首頁</a><a href="#flight">航班</a><a href="#plan">行程</a><a href="#weather">天氣</a>
-  <a href="#todo">待辦</a><a href="#hotel">住宿</a><a href="#before">出發前</a><a href="#pack">行李</a><a href="#ledger">記帳</a><a href="#video" id="navVideo" hidden>影片</a>
+  <a href="#top">首頁</a><a href="#video" id="navVideo" hidden>成果發表會</a><a href="#flight">航班</a><a href="#plan">行程</a><a href="#weather">天氣</a>
+  <a href="#todo">待辦</a><a href="#hotel">住宿</a><a href="#before">出發前</a><a href="#pack">行李</a><a href="#ledger">記帳</a>
 </div></nav>
 
 <div class="wrap">
@@ -336,6 +335,15 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
     <div><b id="ch">--</b><span>小時</span></div>
     <div><b id="cm">--</b><span>分</span></div>
     <div><b id="cs">--</b><span>秒</span></div>
+  </div>
+</section>
+
+<!-- ===== 成果發表會(每天的影片) ===== -->
+<section id="video" hidden>
+  <h2><span class="dot" style="background:var(--coral)"></span>成果發表會</h2>
+  <div class="card" style="text-align:center">
+    <div class="lg-title">臭豬和小豬的九州回憶🎬</div>
+    <div id="videoBtn"></div>
   </div>
 </section>
 
@@ -438,15 +446,6 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
   </div>
 </section>
 
-<!-- ===== 旅遊影片 ===== -->
-<section id="video" hidden>
-  <h2><span class="dot" style="background:var(--coral)"></span>旅遊影片</h2>
-  <div class="card" style="text-align:center">
-    <div class="lg-title">臭豬和小豬的九州回憶🎬</div>
-    <div id="videoBtn"></div>
-  </div>
-</section>
-
 <!-- ===== 匯出 PDF ===== -->
 <section id="pdf">
   <h2><span class="dot" style="background:var(--green)"></span>旅行紀念 PDF</h2>
@@ -475,8 +474,8 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
 const TRIP = {
   // ★旅遊影片: 一天一支，Drive 連結貼在那一天後面的引號中間。空白=還沒好;貼上哪天，哪天就出現按鈕
   videos: {
-    "12/21": "",
-    "12/22": "",
+    "12/21": "https://drive.google.com/file/d/1w0LCyxcXKJ8IakLDtKM9pXsx35ipGlZ9/view",
+    "12/22": "https://drive.google.com/file/d/1eNAzxr8nNsB37JVdkdpHgIOx8dpwejme/view",
     "12/23": "",
     "12/24": "",
     "12/25": ""
@@ -523,61 +522,44 @@ const TRIP = {
       { time:"晚上", name:"東橫INN買徽章", tag:"mango", note:"東橫INN的「ご当地GENKIバッジ」，每個縣市圖案都不一樣的地區限定徽章，全套52種(日本47都道府縣+海外5國)。\n宮崎限定款是芒果造型。\n1個300日圓(含稅)，在飯店櫃檯買，沒有住宿也可以買。\n每間店只賣當地的款式，不能調貨，想收集就要到當地買。", place:"東横INN 宮崎" },
       { time:"晚上", name:"回飯店養豬蓄銳", tag:"hotel", note:"吃宵夜", map:"宮崎県宮崎市高千穂通2-1-26 アートホテル宮崎スカイタワー" },
     ]},
-    { date:"12/23", iso:"2026-12-23", wk:"三", city:"oita", scene:"onsen", title:"日向岬→佐伯→大分市區領卡→別府夜景→入住別府觀光艾斯", items:[
-      { g:"早餐", time:"早上", name:"A:コメダ珈琲店(客美多咖啡)宮崎柳丸店", tag:"meal", eat:"07:00-11:00晨間限定「點飲料免費送厚片吐司+水煮蛋/蛋沙拉/紅豆泥」套餐(也可加點味噌豬排三明治或冰與火丹麥麵包分食)", price:"約600~1,000日圓/人", note:"★首推(開車順路):營業時間07:00-23:00(無休)。\n停車場:附設免費大停車場，退房開車往日向岬北上方向超順路。\n地址:宮崎県宮崎市柳丸町140番地", map:"宮崎県宮崎市柳丸町140 コメダ珈琲店 宮崎柳丸店" },
-      { g:"早餐", time:"早上", name:"B:KEY'S CAFÉ 宮崎トヨタ高千穂通店(順路免費停車咖啡廳)", tag:"meal", eat:"晨間吐司輕食套餐、冰滴咖啡/拿鐵", price:"約600~900日圓/人", note:"營業時間:08:00-21:00(週三營業)。\n停車場:附設免費停車場，在高千穗通上，自駕順路停靠最省事。\n地址:宮崎県宮崎市高千穂通1-3-30", place:"KEY'S CAFE 宮崎トヨタ高千穂通店" },
-      { g:"早餐", time:"早上", name:"C:飯店早餐 或 買麵包咖啡車上吃", tag:"meal", price:"約500~1,800日圓/人", note:"準時出發" },
-      { time:"早上", name:"退房，自駕北上往日向", tag:"car", drive:"宮崎飯店→日向 走東九州自動車道約1小時15分(約80公里)" },
+    { date:"12/23", iso:"2026-12-23", wk:"三", city:"oita", scene:"onsen", title:"幸福神社→日向岬→佐伯城→大分市區領卡→別府→櫻湯", items:[
+      { time:"早上", name:"退房", tag:"car", drive:"宮崎飯店→日向 走東九州自動車道約1小時15分(約80公里)" },
+      { time:"早上", name:"早餐:コメダ珈琲店(客美多咖啡)宮崎柳丸店", tag:"meal", eat:"07:00-11:00晨間限定「點飲料免費送厚片吐司+水煮蛋/蛋沙拉/紅豆泥」套餐(也可加點味噌豬排三明治或冰與火丹麥麵包分食)", price:"約600~1,000日圓/人", note:"營業時間07:00-23:00(無休)。\n停車場:附設免費大停車場。\n地址:宮崎県宮崎市柳丸町140番地", map:"宮崎県宮崎市柳丸町140 コメダ珈琲店 宮崎柳丸店" },
       { time:"早上", name:"[水溝蓋卡3]日向市A001:日向市役所 上下水道局 下水道課", tag:"card", note:"平日08:30-17:15。", map:"日向市役所" },
-      { time:"早上", name:"日向岬(馬ヶ背・十字海)", tag:"cliff", note:"海邊斷崖景點，散策自由，有遊歩道通到展望台與「十字海」，免費停車場。\n建議11:30左右離開，往佐伯。", drive:"日向市役所→日向岬 約15分(預計)", map:"日向岬 馬ヶ背" },
-      { time:"中午", name:"往佐伯", tag:"car", note:"預計車程:日向岬→佐伯 約1小時15分，約12:45抵達。\n日向岬待比較久、超過12:30才離開:不進佐伯市區，直接上高速往大分，改吃午餐C。" },
-      { time:"中午", name:"[水溝蓋卡4]佐伯市A001:佐伯市城下町観光交流館", tag:"card", note:"09:00-18:00，無休。", map:"佐伯市城下町観光交流館" },
-      { g:"午餐", time:"中午", name:"A:さいき海の市場〇+旁邊 鮮度壱番", tag:"meal", eat:"豐後水道當日現切握壽司(1貫自選，比目魚、關竹莢魚、鮪魚腹)、佐伯海鮮丼、胡麻烏龍麵(ごまだしうどん)", price:"約1,200~2,200日圓/人", note:"★首推:不限午休最穩，下佐伯IC順路即達。\n營業時間:09:30-18:00(鮮魚餐飲供應到16:00無午休，週三營業)，13:00抵達也不怕午休關門。\n停車場:附設免費大型停車場，出餐快，吃飽直接上高速往大分。\n地址:大分県佐伯市葛港3-21", place:"さいき海の市場〇 佐伯" },
-      { g:"午餐", time:"中午", name:"B:佐伯拉麵 ラーメン上海 / 藤河内(ふじかわうち)", tag:"meal", eat:"佐伯拉麵(濃厚豚骨醬油湯頭+中粗直麵+蒜粉)", price:"約800~1,200日圓/人", note:"在地熱食備案。佐伯是九州有名的拉麵小鎮。\n營業時間:多營業到14:30~15:00(週三營業)，翻桌快、停車方便。\n也可選:味処 むさし。", place:"ラーメン上海 佐伯" },
-      { g:"午餐", time:"中午", name:"C:東九州道 別府灣SA休息站食堂", tag:"meal", eat:"豐後牛丼、烏龍麵(如玄林館)", price:"約800~1,500日圓/人", note:"趕路備案:日向岬待比較久時選，不進佐伯市區。\n全天營業無午休，還能俯瞰別府灣海景。\n停車場:休息站免費大型停車場。" },
-      { time:"下午", name:"[水溝蓋卡5]大分市D001:大分市美術館", tag:"card", note:"10:00-17:30，免費大廳櫃檯領取。\n大分4張裡最早關門，務必第一站先拿!", map:"大分市美術館" },
+      { time:"早上", name:"幸福神社", tag:"torii", note:"就在日向市役所旁邊。", map:"幸福神社 日向市" },
+      { time:"早上", name:"日向岬(馬ヶ背・十字海)", tag:"cliff", note:"海邊斷崖景點，有遊歩道通到展望台與「十字海」，免費停車場。", drive:"日向市役所→日向岬 約15分(預計)", map:"日向岬 馬ヶ背" },
+      { time:"中午", drive:"日向岬→佐伯 約1小時15分(預計)", name:"[水溝蓋卡4]佐伯市A001:佐伯市城下町観光交流館", tag:"card", note:"09:00-18:00，無休。", map:"佐伯市城下町観光交流館" },
+      { time:"中午", name:"佐伯城", tag:"castle", note:"1606年毛利高政蓋的山城，續日本100名城。山頂留有石垣，山腳的三の丸櫓門是1637年蓋的，也叫「黑門」。", map:"佐伯城跡" },
+      { time:"下午", name:"[水溝蓋卡5]大分市D001:大分市美術館", tag:"card", note:"10:00-17:30，免費大廳櫃檯領取。", map:"大分市美術館" },
       { time:"下午", name:"[水溝蓋卡6]大分市C001:大分県立美術館(OPAM)商店「PortoPorta」", tag:"card", note:"10:00-19:00，1樓免費區領取。", map:"大分県立美術館 OPAM" },
       { time:"下午", name:"[水溝蓋卡7]大分市B001:大分市竹町通商店街振興組合", tag:"card", note:"09:00-18:00。", map:"大分市 竹町通商店街" },
       { time:"下午", name:"[水溝蓋卡8]大分市A001:大分市観光案内所", tag:"card", note:"08:30-19:00，在JR大分站內。", map:"大分市観光案内所 JR大分駅" },
-      { time:"17:00", name:"別府Global Tower展望台夜景(ビーコンプラザ)", tag:"tower", note:"看~是我為你打下的天下~\n營業時間:09:00-19:00(最終入場18:30)。成人300日圓。\n停車場:附設收費停車場(最初1小時免費，之後每小時100日圓)。\n四樓展望台離地面100公尺，四面玻璃看得到別府灣與溫泉街燈火。", drive:"JR大分站→Global Tower約20~25分(預計)", map:"別府国際コンベンションセンター ビーコンプラザ グローバルタワー" },
-      { g:"晚餐", time:"晚上", name:"A:レストラン東洋軒(別府・雞天發源老店)", tag:"meal", eat:"元祖本家雞天定食(本家とり天定食，外皮香脆多汁、配特製醋醬油與黃芥末)、柚子雞天定食", price:"約1,500~2,200日圓/人", note:"★首推:最順路，還在平地市區、往飯店必經方向。先在平地吃飽再上山入住，不用折返。\n營業時間:11:00-15:00、17:00-21:00(L.O.20:30，週二休，12/23週三有開)，18:05抵達剛好趕上第一波，避開排隊。\n停車場:附設大型免費停車場。", drive:"Global Tower→東洋軒 約8~10分(預計)", place:"レストラン東洋軒 別府" },
-      { g:"晚餐", time:"晚上", name:"B:甘味茶屋(別府鄉土料理與麻糬甜點)", tag:"meal", eat:"大分團子湯(だんご汁)、雞天定食、雞肉炊飯(とり飯)、現做黃豆粉麻糬", price:"約1,200~2,000日圓/人", note:"營業時間:10:00-21:00(週三營業)。\n停車場:附設大型免費停車場，在別府山側，往飯店方向也順路，冷天喝熱湯超暖胃。", place:"甘味茶屋 別府" },
-      { g:"晚餐", time:"晚上", name:"C:ろばた仁(別府站前在地海鮮居酒屋)", tag:"meal", eat:"關竹莢魚(関あじ)刺身、琉球丼、炭火串燒與在地鄉土料理", price:"約2,500~4,000日圓/人", note:"營業時間:17:00-23:00(週三營業)。\n停車場:停別府站周邊付費停車場，吃完開車上飯店約10分鐘。", place:"ろばた仁 別府" },
-      { time:"晚上", name:"入住 別府觀光艾斯飯店", tag:"hotel", note:"12:00後可入住，隔天10:00前退房，附早餐。\n飯店附先到先得免費停車場。記得向櫃檯領堀田溫泉「櫻湯」大浴場的免費入浴券。", drive:"東洋軒→飯店(半山腰)約10~12分(預計)", map:"大分県別府市南立石434-3 別府観光ホテルエース" },
-      { time:"晚上", name:"泡櫻湯(堀田溫泉)", tag:"onsen", note:"拿飯店櫃檯給的免費入浴券，從飯店步行過馬路走一小段就到。\n12月晚上很冷，記得穿外套，頭髮吹乾再走回飯店。", place:"堀田温泉 別府" }
+      { time:"晚上", name:"晚餐:レストラン東洋軒(別府・雞天發源老店)", tag:"meal", eat:"元祖本家雞天定食(本家とり天定食，外皮香脆多汁、配特製醋醬油與黃芥末)、柚子雞天定食", price:"約1,500~2,200日圓/人", note:"別府雞天的發源老店。\n停車場:附設大型免費停車場。", place:"レストラン東洋軒 別府" },
+      { time:"晚上", name:"別府觀光艾斯飯店CHECK-IN", tag:"hotel", note:"附早餐，飯店有免費停車場。\n櫃檯會給堀田溫泉「櫻湯」的免費入浴券。", drive:"東洋軒→飯店(半山腰)約10~12分(預計)", map:"大分県別府市南立石434-3 別府観光ホテルエース" },
+      { time:"晚上", name:"泡櫻湯(堀田溫泉)", tag:"onsen", note:"拿飯店櫃檯給的免費入浴券，從飯店步行過馬路走一小段就到。", place:"堀田温泉 別府" }
     ]},
-    { date:"12/24", iso:"2026-12-24", wk:"四", city:"kokura", scene:"sarakura", title:"鶴見岳→國東半島領卡→北九州領卡→皿倉山夜景", items:[
-      { time:"早上", name:"早餐:別府觀光艾斯飯店早餐", tag:"meal", note:"省去外出找餐廳與停車時間，吃完08:45退房直接上山，開到鶴見岳纜車山麓站只要5~8分鐘!" },
-      { time:"09:00~10:30", name:"鶴見岳(別府ロープウェイ)", tag:"cable", note:"搶搭09:00首班纜車上山，走完七福神巡禮步道與展望台約45~60分鐘，10:30下山。\n營業時間:冬季09:00-17:00(上山末班16:30、下山末班17:00)，成人來回1,800日圓、單程1,200日圓。\n停車場:附設免費大型停車場。\n10分鐘就能從海拔503公尺的山下站直達1,300公尺的山頂，被譽為「十分鐘的空中漫步」。\n山頂風大極冷，務必戴帽子手套;天氣差或檢修可能停駛。", map:"別府ロープウェイ 鶴見岳" },
+    { date:"12/24", iso:"2026-12-24", wk:"四", city:"kokura", scene:"sarakura", title:"鶴見岳→日出城→杵築→昭和の町→中津→皿倉山夜景", items:[
+      { time:"早上", name:"早餐:別府觀光艾斯飯店早餐", tag:"meal" },
+      { time:"早上", name:"鶴見岳(別府ロープウェイ)", tag:"cable", note:"10分鐘就能從海拔503公尺的山下站直達1,300公尺的山頂，被譽為「十分鐘的空中漫步」。\n營業時間:冬季09:00-17:00(上山末班16:30、下山末班17:00)，成人來回1,800日圓。\n停車場:附設免費大型停車場。", map:"別府ロープウェイ 鶴見岳" },
       { time:"早上", name:"[水溝蓋卡9]日出町A001:二の丸館(日出町観光案内所)", tag:"card", note:"09:00-17:00，附免費停車場。", drive:"鶴見岳→二の丸館 約20分(預計)", map:"二の丸館 日出町" },
+      { time:"早上", name:"日出城(暘谷城)", tag:"castle", note:"1602年木下延俊蓋的城，就在二の丸館旁邊，看得到別府灣，現在留有石垣和天守台。", map:"日出城跡 暘谷城" },
       { time:"中午", name:"[水溝蓋卡10]杵築市A001:杵築ふるさと産業館", tag:"card", note:"09:00-17:00，附免費停車場。", drive:"二の丸館→杵築ふるさと産業館 約15~20分(預計)", map:"杵築ふるさと産業館" },
-      { time:"中午", name:"[水溝蓋卡11]豊後高田市A001:「豊後高田昭和の町」観光案内所", tag:"card", note:"09:00-17:00。領完卡在昭和之町懷舊老街裡吃午餐。", drive:"杵築→豊後高田 約25~30分(預計)", map:"豊後高田昭和の町 観光案内所" },
-      { g:"午餐", time:"中午", name:"A:豊後高田手打蕎麥麵(十割蕎麦 ゑつ / 大寅屋)", tag:"meal", eat:"當地名物手打十割蕎麥麵", price:"約1,000~1,500日圓/人", note:"在昭和之町懷舊老街裡，漫步用餐超順路。", place:"豊後高田 そば 昭和の町" },
-      { g:"午餐", time:"中午", name:"B:昭和復古食堂(如 ブルヴァール)", tag:"meal", eat:"懷舊鐵板拿坡里義大利麵、炸豬排飯", price:"約900~1,300日圓/人", note:"在昭和之町懷舊老街裡。", place:"ブルヴァール 豊後高田" },
-      { time:"中午", name:"[水溝蓋卡12]中津市A001:福澤諭吉旧居・福澤記念館", tag:"card", note:"09:00-17:00，售票窗口領取。\n領完直接上中津IC走東九州道北上往小倉。", drive:"豊後高田→中津 約25~30分(預計)", map:"福澤諭吉旧居 福澤記念館" },
-      { time:"下午", name:"[水溝蓋卡13]北九州市B001:日明浄化センター", tag:"card", note:"平日09:00-17:00，在關門前穩穩領到!", drive:"中津IC→日明浄化センター 約50~60分(預計)", map:"日明浄化センター" },
-      { time:"下午", name:"[水溝蓋卡14]北九州市A001:北九州市科学館(スペースLABO)", tag:"card", note:"10:00-18:00，就在皿倉山山麓站附近，上山前順路拿。", map:"スペースLABO 北九州市科学館" },
-      { time:"下午", name:"開車去皿倉山停車場", tag:"car", note:"帆柱公園立體停車場，24小時，2小時內100日圓/4小時內200日圓/超過4小時300日圓，高度限制2.2m，入口在屋頂側", map:"帆柱公園立体駐車場" },
-      { time:"16:30~19:30", name:"皿倉山夜景(纜車加斜坡車)+「皿倉山X'mas Night」聖誕夜活動", tag:"cable", note:"往返通票1,230日圓/人。12月日落約17:10，16:30上山可看夕陽→藍調時刻→夜景。營業時間10:00-20:00(上山最後一班19:20)。\n12/24當天18:30-19:30山頂展望台有「皿倉山X'mas Night」聖誕夜活動:現場演出(Angelic Shout!)，演出前發抽獎券、演出後抽獎。\n時間提醒:活動結束後要馬上往山頂站移動，搭斜坡車+纜車下山(冬季20:00收班)。聖誕夜排隊人多，實際取車離開帆柱公園立體停車場可能在19:45~20:15左右。\n山頂約622公尺，晚上很冷風大，帶帽子手套。", feat:"北九州夜景入選「日本新三大夜景」。能一次看到洞海灣、若戶大橋和整片城市燈海。", map:"皿倉山ケーブルカー山麓駅", web:"https://www.sarakurayama-cablecar.co.jp/event/sarakurayamaxmasnight/", webLabel:"聖誕夜活動" },
-      { time:"晚上", name:"[水溝蓋卡15]北九州市D001:セブン-イレブン 若松区役所前店", tag:"card", note:"24小時營業，下山過若戶大橋順路領取。\n若下山太晚，可以先回小倉停車吃飯，之後再補領。", map:"セブンイレブン 若松区役所前店" },
-      { time:"晚上", name:"回小倉飯店停車、放行李", tag:"hotel", note:"飯店停車場(戶外)21台，一晚900日圓(15:00~隔天10:00)，先到先停，停進去中途不能開出來。\n滿了就停附近淺野的投幣式停車場(下面A~D)。\n先放東西、把車停好，晚餐走路去最輕鬆。" },
-      { g:"飯店附近投幣式停車場(小倉站北口・淺野一帶)", time:"晚上", name:"A:ザ・パーク 浅野(步行約4分鐘)", tag:"car", note:"距離:離小倉站約300m。\n車位:約7台，量少，晚上容易滿。\n夜間:20:00~隔天08:00最大400日圓(以現場看板為準)。", place:"ザ・パーク 浅野" },
-      { g:"飯店附近投幣式停車場(小倉站北口・淺野一帶)", time:"晚上", name:"B:タイムズコンフォートホテル小倉(步行約5分鐘)", tag:"car", note:"距離:離小倉站約350m，就在飯店旁邊。\n車位:共20台。\n夜間:15:00~隔天08:00最大1,000日圓(60分200日圓，以現場看板為準)。", place:"タイムズコンフォートホテル小倉" },
-      { g:"飯店附近投幣式停車場(小倉站北口・淺野一帶)", time:"晚上", name:"C:エコロパーク北九州浅野第3(步行約8分鐘)", tag:"car", note:"距離:離小倉站約550m。\n車位:約148~156台，最多，聖誕夜比較不怕滿。\n收費:24小時最大650日圓(60分100日圓，以現場看板為準)。", place:"エコロパーク北九州浅野第3" },
-      { g:"飯店附近投幣式停車場(小倉站北口・淺野一帶)", time:"晚上", name:"D:スターパーク浅野第1(步行約5分鐘)", tag:"car", note:"距離:離小倉站約350m。\n車位和夜間收費都沒有公開，以現場看板為準。", place:"スターパーク浅野第1" },
-      { g:"晚餐(無訂位/晚到備案)", time:"晚上", name:"A:資さんうどん 魚町店(資先生烏龍麵)", tag:"meal", eat:"牛蒡天婦羅烏龍麵、關東煮、丼飯", note:"★首推(免訂位最穩):24小時營業，不怕下山延誤或聖誕夜客滿打烊，翻桌快，冷天喝熱湯很舒服。", place:"資さんうどん 魚町店" },
-      { g:"晚餐(無訂位/晚到備案)", time:"晚上", name:"B:魚町銀天街周邊居酒屋/拉麵(如 無法松 魚町店)", tag:"meal", eat:"在地海鮮小菜、烤物或深夜拉麵", note:"口味和12/25的鐵鍋煎餃、天婦羅、一蘭豚骨錯開，也不用像燒肉店一樣聖誕夜要訂位(出發前再確認12/24營業到幾點)。", place:"無法松 魚町店" },
-      { g:"晚餐(無訂位/晚到備案)", time:"晚上", name:"C:鳥貴族 小倉駅前店(或周邊平價串燒居酒屋)", tag:"meal", eat:"各式串燒、雞湯雜炊", note:"大多營業到深夜、翻桌快，就算21:00以後才進場也容易吃到熱食。", place:"鳥貴族 小倉駅前店" },
-      { g:"晚餐(想吃好一點，建議先訂位)", time:"晚上", name:"A:焼肉の龍園 小倉本店", tag:"meal", eat:"冰溫熟成神戶牛/九州和牛拼盤、厚切極上牛舌、龍園特製冷麵", price:"約5,000~8,000日圓/人", note:"小倉神戶牛/九州和牛燒肉名店，晚間營業時間17:00-22:30(最後點餐22:00左右，12/24週四營業)，聖誕夜務必提前訂位，電話093-531-1129。\n停車場:附設專用免費停車場(約8台，車位有限，建議先停飯店再步行前往)。\n地址:福岡県北九州市小倉北区鍛冶町1-8-15", place:"焼肉の龍園 小倉本店" },
-      { g:"晚餐(想吃好一點，建議先訂位)", time:"晚上", name:"B:炊き肉 牛ちゃん(GYU-CYAN)小倉店", tag:"meal", eat:"招牌和牛「炊肉鍋」(炊き肉，大量青蔥高麗菜+薄切和牛在特製凹型鐵鍋燉煮，最後加烏龍麵或雜炊收尾)", price:"約4,000~5,500日圓/人", note:"營業時間:17:00-23:00左右(週四營業)，看完冷冷夜景吃炊肉鍋非常暖胃，出發前確認營業並訂位。\n停車場:無附設停車場，停飯店或周邊付費停車場。", place:"炊き肉 牛ちゃん 小倉店" },
-      { g:"晚餐(想吃好一點，建議先訂位)", time:"晚上", name:"C:博多もつ鍋 前田屋 小倉店(或 もつ鍋 田しゅう 小倉店)", tag:"meal", eat:"味噌口味國產和牛牛腸鍋(もつ鍋 みそ味)、醋拌牛腸(すもつ)、明太子", price:"約3,500~5,000日圓/人", note:"營業時間:17:00-23:00/24:00左右(週四營業)，福岡名物和牛牛腸鍋，冷天吃鍋舒服且相對好預約。\n停車場:無附設停車場，停飯店或周邊付費停車場。", place:"もつ鍋 田しゅう 小倉店" },
-      { g:"晚餐(想吃好一點，建議先訂位)", time:"晚上", name:"D:焼肉酒場 天彦 / 焼肉商店 一(hazime)", tag:"meal", eat:"黑毛和牛燒肉拼盤、牛橫膈膜(ハラミ)", price:"約4,000~6,000日圓/人", note:"營業時間:17:00-23:00/24:00左右，小倉站周邊燒肉備選，出發前核對12/24營業與訂位。\n停車場:無附設停車場，停飯店或周邊付費停車場。", place:"焼肉酒場 天彦 小倉" }
+      { time:"中午", name:"[水溝蓋卡11]豊後高田市A001:「豊後高田昭和の町」観光案内所", tag:"card", note:"09:00-17:00。", drive:"杵築→豊後高田 約25~30分(預計)", map:"豊後高田昭和の町 観光案内所" },
+      { time:"中午", name:"昭和の町", tag:"walk", note:"豊後高田的懷舊老街。", map:"豊後高田 昭和の町" },
+      { time:"中午", name:"[水溝蓋卡12]中津市A001:福澤諭吉旧居・福澤記念館", tag:"card", note:"09:00-17:00，售票窗口領取。", drive:"豊後高田→中津 約25~30分(預計)", map:"福澤諭吉旧居 福澤記念館" },
+      { time:"下午", name:"[水溝蓋卡13]北九州市B001:日明浄化センター(沒拿到)", tag:"card", drive:"中津IC→日明浄化センター 約50~60分(預計)", map:"日明浄化センター" },
+      { time:"下午", name:"[水溝蓋卡14]北九州市A001:北九州市科学館(スペースLABO)", tag:"card", note:"10:00-18:00。", map:"スペースLABO 北九州市科学館" },
+      { time:"晚上", name:"皿倉山夜景(纜車加斜坡車)", tag:"cable", note:"往返通票1,230日圓/人。\n12/24當天18:30-19:30山頂展望台有「皿倉山X'mas Night」聖誕夜活動。\n停車場:帆柱公園立體停車場，2小時內100日圓/4小時內200日圓。", feat:"北九州夜景入選「日本新三大夜景」。能一次看到洞海灣、若戶大橋和整片城市燈海。", map:"皿倉山ケーブルカー山麓駅", web:"https://www.sarakurayama-cablecar.co.jp/event/sarakurayamaxmasnight/", webLabel:"聖誕夜活動" },
+      { time:"晚上", name:"晚餐:資さんうどん 貴船店(資先生烏龍麵)", tag:"meal", eat:"牛蒡天婦羅烏龍麵、關東煮、丼飯", place:"資さんうどん 貴船店" },
+      { time:"晚上", name:"小倉舒適酒店CHECK-IN", tag:"hotel", note:"附早餐。\n飯店停車場(戶外)21台，一晚900日圓(15:00~隔天10:00)，先到先停。", map:"福岡県北九州市小倉北区浅野2-6-21 コンフォートホテル小倉" },
+      { time:"晚上", name:"宵夜:飯店附近的居酒屋", tag:"meal" }
     ]},
     { date:"12/25", iso:"2026-12-25", wk:"五", city:"kokura", scene:"xmas", title:"門司港→唐戶市場→機場回家", items:[
       { g:"早餐", time:"早上", name:"A:シロヤ(SHIROYA)小倉店+站內咖啡", tag:"meal", eat:"招牌煉乳法國麵包(サニーパン)、迷你歐姆蛋捲(オムレット，鮮奶油夾心超經典)", price:"約300~600日圓/人(外帶麵包價格超佛心)", note:"★首推:營業時間08:00-19:30左右(無休)，北九州超人氣老字號麵包，外帶配咖啡最快，不耽誤08:30退房還車。\n停車場:無附設停車場(位於小倉站前商店街步行圈)。", place:"シロヤ 小倉店" },
       { g:"早餐", time:"早上", name:"B:小倉站內/アミュプラザ周邊連鎖咖啡店", tag:"meal", price:"約600~900日圓/人", note:"營業時間:07:00/07:30起營業(Doutor / Tully's / Starbucks)。\n停車場:無附設停車場(站內步行即達)。", place:"小倉駅 カフェ" },
       { g:"早餐", time:"早上", name:"C:飯店早餐", tag:"meal", price:"約1,200~1,800日圓/人", note:"若07:30前可快速吃完。" },
       { time:"早上", name:"退房(10:00前)", tag:"hotel", note:"行李寄放小倉站投幣置物櫃或飯店櫃檯，傍晚回站領取" },
+      { time:"早上", name:"[水溝蓋卡15]北九州市D001:セブン-イレブン 若松区役所前店", tag:"card", note:"24小時營業。", map:"セブンイレブン 若松区役所前店" },
       { time:"早上", name:"小倉站還車", tag:"car", note:"確認免滿油還車驗車手續", map:"JR小倉駅" },
       { time:"11:00", name:"[水溝蓋卡16|全制霸!]北九州市C001:北九州市漫画ミュージアム", tag:"card", note:"11:00-19:00，週五有開，あるあるCity 5、6樓櫃檯領取。", map:"北九州市漫画ミュージアム" },
       { time:"中午~下午", name:"門司港懷舊區(可選:關門聯絡船往返下關唐戶市場)", tag:"train", note:"提醒:12/25(週五)唐戶市場1樓沒有週末壽司街「活きいき馬關街」(資料寫2026年最後一場為12/20)，要吃海鮮需去2樓食堂，所以建議把門司港燒咖哩設為首選。唐戶→門司港可搭關門聯絡船，約5分鐘(單程成人400日圓，約20分鐘一班)。", feat:"「門司港レトロ」保留大正時期的西洋建築，例如舊門司站，港邊傍晚會點燈。當地名物是焗烤咖哩。", map:"門司港駅" },
@@ -1203,16 +1185,18 @@ function itemBlock(it, links){
   }
   return `<div class="item ${it.must?"must":""}"><div class="time">${esc(it.time)}</div><div class="name">${it.tag ? tagIcon(it.tag) : ""}${esc(it.name)} ${it.must?`<span class="must-badge">必去</span>`:""}</div>${itemBody(it, links)}</div>`;
 }
-/* 旅遊影片: 一天一支，連結在 TRIP.videos。每日行程、影片區塊、彩蛋2號彈窗共用 */
+/* 旅遊影片: 一天一支，連結在 TRIP.videos。每日行程、成果發表會、彈窗結尾共用 */
 const videoOf = d => (TRIP.videos[d.date] || "").trim();
 const hasVideo = () => TRIP.days.some(videoOf);
+const showDemo = /[?&]demo=1/.test(location.search);
+let showOpen = !showDemo && store.get("show_open", false);   // 成果發表會: 彈窗看到最後一頁才打開
 const videoLink = (url, text) => `<a class="lg-btn lg-c" style="display:inline-block;text-decoration:none" href="${esc(url)}" target="_blank" rel="noopener">${text}</a>`;
 const videoWait = text => `<span class="lg-hint" style="display:inline-block;border:3px dashed var(--ink);border-radius:999px;padding:2px 16px">${text}</span>`;
 const videoList = () => TRIP.days.map((d, i) => `<div class="cq-row">` +
   (videoOf(d) ? videoLink(videoOf(d), `Day ${i+1} · ${esc(d.date)}🎬`) : videoWait(`Day ${i+1} · ${esc(d.date)} 剪輯中`)) + `</div>`).join("");
 const videoBtn = () => hasVideo()
-  ? `<button type="button" class="lg-btn lg-c" data-egg2>打開驚喜彩蛋2號🎁</button>`
-  : videoWait("🥚驚喜彩蛋2號孵化中 敬請期待");
+  ? `<button type="button" class="lg-btn lg-c" data-show>去看成果發表會🎬</button>`
+  : videoWait("🎬成果發表會準備中 敬請期待");
 function renderDays(){
   $("#days").innerHTML = TRIP.days.map((d,i) =>
     `<button class="daybtn ${i===cur?"on":""}" role="tab" aria-selected="${i===cur}" data-i="${i}"><small>週${esc(d.wk)}</small><b>${esc(d.date)}</b></button>`).join("");
@@ -1222,11 +1206,11 @@ function renderDay(animate, dir){
   const w = d.city ? WX[d.city+"|"+d.iso] : null;
   $("#dayCard").innerHTML =
     (d.scene ? sceneSvg(d.scene, "banner") : "") +
+    (showOpen && videoOf(d) ? `<div class="cq-row" style="margin:8px 0 12px">${videoLink(videoOf(d), "看這天的影片🎬")}</div>` : "") +
     `<div class="daytitle">Day ${cur+1} · ${esc(d.title)}</div>` +
     (w ? `<div class="dayweather">${esc(CITIES[d.city].name)} ${wxText(w)}</div>` : "") +
     (d.sample ? `<div class="sample">這天內容是範例,之後請改成真正的安排</div>` : "") +
-    `<div class="timeline">` + groupItems(d.items).map(it => itemBlock(it, true)).join("") + `</div>` +
-    (videoOf(d) ? `<div class="cq-row" style="margin-top:14px">${videoLink(videoOf(d), "看這天的影片🎬")}</div>` : "");
+    `<div class="timeline">` + groupItems(d.items).map(it => itemBlock(it, true)).join("") + `</div>`;
   if (animate){ const c = $("#dayCard"); c.classList.remove("pop", "slideR", "slideL"); void c.offsetWidth; c.classList.add(dir < 0 ? "slideL" : "slideR"); }
 }
 function setDay(i){
@@ -1472,11 +1456,17 @@ $("#pdfBtn").onclick = () => {
   setTimeout(() => window.print(), 100);
 };
 
-if (hasVideo() || /[?&]demo=1/.test(location.search)){
+function showVideos(){
+  if (!showOpen || !hasVideo()) return;
   $("#videoBtn").innerHTML = videoList();
   $("#video").hidden = false;
   $("#navVideo").hidden = false;
 }
+function unlockVideos(){   // 彈窗走到最後一頁時呼叫
+  if (!showOpen){ showOpen = true; if (!showDemo) store.set("show_open", true); renderDay(false); }
+  showVideos();
+}
+showVideos();
 
 /* 回台灣後的情侶小視窗: 抵達台灣時間(回程班機抵達時間)一到就跳出來問一次,答案只存在這支手機的瀏覽器 */
 (function(){
@@ -1528,8 +1518,7 @@ if (hasVideo() || /[?&]demo=1/.test(location.search)){
       setTimeout(() => h.remove(), 5400);
     }
   }
-  const eggs = () => show('<h3>驚喜彩蛋2號🎁</h3>' + (hasVideo() ? '<p>想看哪一天?</p>' + videoList() : '<p>彩蛋還在孵🥚<br>敬請期待</p>'));
-  body.addEventListener("click", e => { if (e.target.closest("[data-egg2]")) eggs(); });
+  body.addEventListener("click", e => { if (e.target.closest("[data-show]")){ close(); document.getElementById("video").scrollIntoView({behavior:"instant", block:"start"}); } });
   function thanks(){
     show('<h3>謝謝臭豬<br>帶小豬出來玩❤️</h3><div class="cq-row"><button class="lg-btn lg-c" id="cq-thx">不客氣</button></div>');
     document.getElementById("cq-thx").onclick = ask;
@@ -1562,6 +1551,7 @@ if (hasVideo() || /[?&]demo=1/.test(location.search)){
           show('<h3>親好了❤️</h3><div class="cq-row"><button class="lg-btn lg-g" id="cq-send">跟小豬說一說吧</button></div>', hugged);
           document.getElementById("cq-send").onclick = () => {
             show('<h3>真的要說哦<br>不然小豬會當僵尸豬🧟</h3><div class="cq-row"><button class="lg-btn lg-g" id="cq-send2">好,我說</button></div><div class="cq-row">' + videoBtn() + '</div>');
+            unlockVideos();
             document.getElementById("cq-send2").onclick = () => send(a);
           };
         };
@@ -1571,7 +1561,7 @@ if (hasVideo() || /[?&]demo=1/.test(location.search)){
       return;
     }
     show('<h3>' + esc(msg).replace(/\n/g, "<br>") + '</h3><div class="cq-row"><button class="lg-btn lg-g" id="cq-send">現在給我berrr一口💋</button></div>', back);
-    document.getElementById("cq-send").onclick = () => show('<h3>期待和臭豬<br>下次再出去玩❤️</h3><div class="cq-row">' + videoBtn() + '</div>');
+    document.getElementById("cq-send").onclick = () => { show('<h3>期待和臭豬<br>下次再出去玩❤️</h3><div class="cq-row">' + videoBtn() + '</div>'); unlockVideos(); };
   }
   const arrived = demo || Date.now() >= ARRIVE.getTime();
   if (arrived && !document.getElementById("cq-fab")){
@@ -1580,12 +1570,8 @@ if (hasVideo() || /[?&]demo=1/.test(location.search)){
     f.setAttribute("aria-label", "有沒有當瑞比"); f.title = "有沒有當瑞比";
     f.onclick = thanks;
     document.body.appendChild(f);
-    const v = document.createElement("button");   // 影片按鈕: 跳出 5 天的影片清單，都還沒有就跳「孵化中」
-    v.id = "cq-fab-video"; v.className = "cq-fab cq-fab2"; v.type = "button"; v.textContent = "🎁 驚喜彩蛋2號";
-    v.onclick = eggs;
-    document.body.appendChild(v);
   }
-  if (arrived && !rd()) thanks();
+  if (arrived && (!rd() || !showOpen)) thanks();
 })();
 
 /* 出發前的興奮小視窗: 照時鐘時段(台灣時間)換內容,時段內每次打開都跳(網址加 ?hype=1~8 可以預覽各時段) */
