@@ -473,7 +473,14 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
    - 標示"範例"的內容是先放的示意,請改成真正的安排
    ========================================================== */
 const TRIP = {
-  video: "",   // ★旅遊影片的 Drive 連結貼在這兩個引號中間。空白=彈窗顯示「彩蛋孵化中」、網頁上不出現;貼上後兩邊都變成按鈕
+  // ★旅遊影片: 一天一支，Drive 連結貼在那一天後面的引號中間。空白=還沒好;貼上哪天，哪天就出現按鈕
+  videos: {
+    "12/21": "",
+    "12/22": "",
+    "12/23": "",
+    "12/24": "",
+    "12/25": ""
+  },
   start: "2026-12-21T03:00:00+08:00",   // 出發倒數的基準(去程起飛時間,台北時間)
 
   flights: [
@@ -1196,6 +1203,16 @@ function itemBlock(it, links){
   }
   return `<div class="item ${it.must?"must":""}"><div class="time">${esc(it.time)}</div><div class="name">${it.tag ? tagIcon(it.tag) : ""}${esc(it.name)} ${it.must?`<span class="must-badge">必去</span>`:""}</div>${itemBody(it, links)}</div>`;
 }
+/* 旅遊影片: 一天一支，連結在 TRIP.videos。每日行程、影片區塊、彩蛋2號彈窗共用 */
+const videoOf = d => (TRIP.videos[d.date] || "").trim();
+const hasVideo = () => TRIP.days.some(videoOf);
+const videoLink = (url, text) => `<a class="lg-btn lg-c" style="display:inline-block;text-decoration:none" href="${esc(url)}" target="_blank" rel="noopener">${text}</a>`;
+const videoWait = text => `<span class="lg-hint" style="display:inline-block;border:3px dashed var(--ink);border-radius:999px;padding:2px 16px">${text}</span>`;
+const videoList = () => TRIP.days.map((d, i) => `<div class="cq-row">` +
+  (videoOf(d) ? videoLink(videoOf(d), `Day ${i+1} · ${esc(d.date)}🎬`) : videoWait(`Day ${i+1} · ${esc(d.date)} 剪輯中`)) + `</div>`).join("");
+const videoBtn = () => hasVideo()
+  ? `<button type="button" class="lg-btn lg-c" data-egg2>打開驚喜彩蛋2號🎁</button>`
+  : videoWait("🥚驚喜彩蛋2號孵化中 敬請期待");
 function renderDays(){
   $("#days").innerHTML = TRIP.days.map((d,i) =>
     `<button class="daybtn ${i===cur?"on":""}" role="tab" aria-selected="${i===cur}" data-i="${i}"><small>週${esc(d.wk)}</small><b>${esc(d.date)}</b></button>`).join("");
@@ -1208,7 +1225,8 @@ function renderDay(animate, dir){
     `<div class="daytitle">Day ${cur+1} · ${esc(d.title)}</div>` +
     (w ? `<div class="dayweather">${esc(CITIES[d.city].name)} ${wxText(w)}</div>` : "") +
     (d.sample ? `<div class="sample">這天內容是範例,之後請改成真正的安排</div>` : "") +
-    `<div class="timeline">` + groupItems(d.items).map(it => itemBlock(it, true)).join("") + `</div>`;
+    `<div class="timeline">` + groupItems(d.items).map(it => itemBlock(it, true)).join("") + `</div>` +
+    (videoOf(d) ? `<div class="cq-row" style="margin-top:14px">${videoLink(videoOf(d), "看這天的影片🎬")}</div>` : "");
   if (animate){ const c = $("#dayCard"); c.classList.remove("pop", "slideR", "slideL"); void c.offsetWidth; c.classList.add(dir < 0 ? "slideL" : "slideR"); }
 }
 function setDay(i){
@@ -1454,12 +1472,8 @@ $("#pdfBtn").onclick = () => {
   setTimeout(() => window.print(), 100);
 };
 
-/* 旅遊影片: 彈窗結尾和網頁區塊共用同一顆按鈕，連結在 TRIP.video */
-const videoBtn = egg => TRIP.video
-  ? `<a class="lg-btn lg-c" style="display:inline-block;text-decoration:none" href="${esc(TRIP.video)}" target="_blank" rel="noopener">${egg ? "打開驚喜彩蛋2號🎁" : "看旅遊影片🎬"}</a>`
-  : `<span class="lg-hint" style="display:inline-block;border:3px dashed var(--ink);border-radius:999px;padding:2px 16px">${egg ? "🥚驚喜彩蛋2號孵化中 敬請期待" : "🎬旅遊影片剪輯中 敬請期待"}</span>`;
-if (TRIP.video || /[?&]demo=1/.test(location.search)){
-  $("#videoBtn").innerHTML = videoBtn();
+if (hasVideo() || /[?&]demo=1/.test(location.search)){
+  $("#videoBtn").innerHTML = videoList();
   $("#video").hidden = false;
   $("#navVideo").hidden = false;
 }
@@ -1514,6 +1528,8 @@ if (TRIP.video || /[?&]demo=1/.test(location.search)){
       setTimeout(() => h.remove(), 5400);
     }
   }
+  const eggs = () => show('<h3>驚喜彩蛋2號🎁</h3>' + (hasVideo() ? '<p>想看哪一天?</p>' + videoList() : '<p>彩蛋還在孵🥚<br>敬請期待</p>'));
+  body.addEventListener("click", e => { if (e.target.closest("[data-egg2]")) eggs(); });
   function thanks(){
     show('<h3>謝謝臭豬<br>帶小豬出來玩❤️</h3><div class="cq-row"><button class="lg-btn lg-c" id="cq-thx">不客氣</button></div>');
     document.getElementById("cq-thx").onclick = ask;
@@ -1545,7 +1561,7 @@ if (TRIP.video || /[?&]demo=1/.test(location.search)){
         document.getElementById("cq-kissed").onclick = () => {
           show('<h3>親好了❤️</h3><div class="cq-row"><button class="lg-btn lg-g" id="cq-send">跟小豬說一說吧</button></div>', hugged);
           document.getElementById("cq-send").onclick = () => {
-            show('<h3>真的要說哦<br>不然小豬會當僵尸豬🧟</h3><div class="cq-row"><button class="lg-btn lg-g" id="cq-send2">好,我說</button></div><div class="cq-row">' + videoBtn(true) + '</div>');
+            show('<h3>真的要說哦<br>不然小豬會當僵尸豬🧟</h3><div class="cq-row"><button class="lg-btn lg-g" id="cq-send2">好,我說</button></div><div class="cq-row">' + videoBtn() + '</div>');
             document.getElementById("cq-send2").onclick = () => send(a);
           };
         };
@@ -1555,7 +1571,7 @@ if (TRIP.video || /[?&]demo=1/.test(location.search)){
       return;
     }
     show('<h3>' + esc(msg).replace(/\n/g, "<br>") + '</h3><div class="cq-row"><button class="lg-btn lg-g" id="cq-send">現在給我berrr一口💋</button></div>', back);
-    document.getElementById("cq-send").onclick = () => show('<h3>期待和臭豬<br>下次再出去玩❤️</h3><div class="cq-row">' + videoBtn(true) + '</div>');
+    document.getElementById("cq-send").onclick = () => show('<h3>期待和臭豬<br>下次再出去玩❤️</h3><div class="cq-row">' + videoBtn() + '</div>');
   }
   const arrived = demo || Date.now() >= ARRIVE.getTime();
   if (arrived && !document.getElementById("cq-fab")){
@@ -1564,9 +1580,9 @@ if (TRIP.video || /[?&]demo=1/.test(location.search)){
     f.setAttribute("aria-label", "有沒有當瑞比"); f.title = "有沒有當瑞比";
     f.onclick = thanks;
     document.body.appendChild(f);
-    const v = document.createElement("button");   // 影片按鈕: 有連結就開影片，還沒有就跳「剪輯中」
+    const v = document.createElement("button");   // 影片按鈕: 跳出 5 天的影片清單，都還沒有就跳「孵化中」
     v.id = "cq-fab-video"; v.className = "cq-fab cq-fab2"; v.type = "button"; v.textContent = "🎁 驚喜彩蛋2號";
-    v.onclick = () => { if (TRIP.video) window.open(TRIP.video, "_blank", "noopener"); else show('<h3>驚喜彩蛋2號🎁</h3><p>彩蛋還在孵🥚<br>敬請期待</p>'); };
+    v.onclick = eggs;
     document.body.appendChild(v);
   }
   if (arrived && !rd()) thanks();
