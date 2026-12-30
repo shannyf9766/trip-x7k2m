@@ -1337,8 +1337,8 @@ checklist("before", TRIP.before, "#l-before", "#p-before");
 
 /* 記帳 (兩個人: 臭豬 與 小豬) */
 const LG_KEY = "ledger_v1";
-let LG = store.get(LG_KEY, null) || {rate:0.209, budget:0, people:["臭豬","小豬"], nid:1, items:[]};
-if (LG.rate === 0.21) LG.rate = 0.209; /* 舊預設匯率沒被改過的,換成 2026/12/11 台銀日圓現金賣出 0.2087 */
+let LG = store.get(LG_KEY, null) || {rate:0.205, budget:0, people:["臭豬","小豬"], nid:1, items:[]};
+if (LG.rate === 0.21 || LG.rate === 0.209) LG.rate = 0.205; /* 手機裡存的舊預設匯率換成 0.205(2026-12-31 Shanny 指定); 自己改過別的數字就不動 */
 /* 網站寫好的帳(ledgerPreset)是鎖住的: 每次打開、匯入、清空後都對齊網站內容，手機上不能刪; 自己在手機上新增的才有 × */
 function lgSync(){
   const pre = TRIP.ledgerPreset || [], keys = new Set(pre.map(p => p.key)), seen = new Set();
