@@ -620,6 +620,7 @@ const TRIP = {
   /* 網站寫好的帳: 每支手機都會顯示，而且鎖住不能刪。who: 0=臭豬 1=小豬 "all"=兩人一起湊 */
   ledgerPreset: [
     { key:"car_rental", day:0, o:0, cur:"JPY", amt:30630, cat:"交通", pay:"信用卡", who:0, split:[0,1], note:"租車車資" },
+    { key:"flight", day:0, o:1, cur:"TWD", amt:16986, cat:"交通", pay:"信用卡", who:1, split:[1], note:"機票(小豬抖內)" },
     { key:"d1_juice", day:0, o:840, cur:"JPY", amt:541, cat:"餐飲", pay:"信用卡", who:1, split:[1], note:"7-11果汁+維C" },
     { key:"d1_711_am", day:0, o:845, cur:"JPY", amt:891, cat:"餐飲", pay:"信用卡", who:0, split:[0,1], note:"08:45早餐7-11" },
     { key:"d1_lunch", day:0, o:1245, cur:"JPY", amt:2850, cat:"餐飲", pay:"信用卡", who:0, split:[0,1], note:"12:45午餐休息站" },
@@ -627,6 +628,7 @@ const TRIP = {
     { key:"d1_711_pm", day:0, o:1440, cur:"JPY", amt:280, cat:"餐飲", pay:"信用卡", who:0, split:[0,1], note:"14:40 7-11" },
     { key:"d1_nichinan", day:0, o:1534, cur:"JPY", amt:2000, cat:"門票", pay:"信用卡", who:0, split:[0,1], note:"15:34日南太陽花園" },
     { key:"d1_park", day:0, o:1800, cur:"JPY", amt:800, cat:"交通", pay:"信用卡", who:0, split:[0,1], note:"晚上停車(24小時)" },
+    { key:"d1_hotel", day:0, o:1804, cur:"JPY", amt:7006, cat:"住宿", pay:"信用卡", who:1, split:[0,1], note:"宮崎天空塔藝術飯店2晚(4073+2933)" },
     { key:"d1_hoteltax", day:0, o:1805, cur:"JPY", amt:800, cat:"住宿", pay:"信用卡", who:1, split:[0,1], note:"宮崎飯店宿泊稅" },
     { key:"d1_karamen", day:0, o:2038, cur:"JPY", amt:2300, cat:"餐飲", pay:"信用卡", who:0, split:[0,1], note:"20:38晚餐辛麺屋 桝元" },
     { key:"d1_donki", day:0, o:2117, cur:"JPY", amt:1959, cat:"購物", pay:"信用卡", who:0, split:[0,1], note:"21:17唐吉訶德" },
@@ -646,6 +648,7 @@ const TRIP = {
     { key:"d3_tengado", day:2, o:1832, cur:"JPY", amt:692, cat:"餐飲", pay:"信用卡", who:0, split:[0,1], note:"18:32大分車站 天河堂車輪餅" },
     { key:"d3_gas2", day:2, o:1914, cur:"JPY", amt:1790, cat:"交通", pay:"信用卡", who:0, split:[0,1], note:"19:14加油" },
     { key:"d3_dinner", day:2, o:2015, cur:"JPY", amt:4000, cat:"餐飲", pay:"信用卡", who:0, split:[0,1], note:"20:15晚餐東洋軒" },
+    { key:"d3_hotel", day:2, o:2100, cur:"JPY", amt:8823, cat:"住宿", pay:"信用卡", who:1, split:[0,1], note:"別府觀光艾斯飯店" },
     { key:"d3_sticker", day:2, o:2203, cur:"JPY", amt:880, cat:"購物", pay:"信用卡", who:0, split:[0], note:"22:03櫻湯貼紙" },
     { key:"d3_milk", day:2, o:2204, cur:"JPY", amt:300, cat:"餐飲", pay:"現金", who:0, split:[0,1], note:"櫻湯牛奶" },
     { key:"d3_family", day:2, o:2220, cur:"JPY", amt:3520, cat:"餐飲", pay:"信用卡", who:0, split:[0,1], note:"22:20全家" },
@@ -656,6 +659,7 @@ const TRIP = {
     { key:"d4_sarakura", day:3, o:1839, cur:"JPY", amt:2460, cat:"門票", pay:"現金", who:1, split:[0,1], note:"18:39皿倉山纜車" },
     { key:"d4_sarakura_park", day:3, o:1840, cur:"JPY", amt:300, cat:"交通", pay:"現金", who:1, split:[0,1], note:"皿倉山停車" },
     { key:"d4_dinner", day:3, o:2125, cur:"JPY", amt:1898, cat:"餐飲", pay:"信用卡", who:0, split:[0,1], note:"21:25晚餐資先生 貴船店" },
+    { key:"d4_hotel", day:3, o:2159, cur:"JPY", amt:2633, cat:"住宿", pay:"信用卡", who:1, split:[0,1], note:"小倉舒適酒店" },
     { key:"d4_hoteltax", day:3, o:2200, cur:"JPY", amt:400, cat:"住宿", pay:"信用卡", who:1, split:[0,1], note:"小倉舒適酒店宿泊稅" },
     { key:"d4_taiyaki", day:3, o:2300, cur:"JPY", amt:300, cat:"餐飲", pay:"信用卡", who:0, split:[0,1], note:"23:00鳴門鯛燒本鋪 小倉" },
     { key:"d4_donki_pig", day:3, o:2330, cur:"JPY", amt:4649, cat:"購物", pay:"信用卡", who:0, split:[1], note:"小倉DONKI:洋芋片800、UNA軟糖1,100、吐司醬3條共999、草莓餅乾1,750" },
