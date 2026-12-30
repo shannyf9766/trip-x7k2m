@@ -440,7 +440,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
     </div>
     <label for="lg-box">匯入:貼上備份文字或選備份檔</label>
     <textarea id="lg-box" rows="3" placeholder="貼上之前複製的備份文字"></textarea>
-    <div class="lg-row" style="margin-top:8px"><button class="lg-btn lg-w" id="lg-imp">匯入文字</button><input type="file" id="lg-file" accept=".json,application/json" style="max-width:220px"><button class="lg-btn lg-w" id="lg-reset">清空明細</button></div>
+    <div class="lg-row" style="margin-top:8px"><button class="lg-btn lg-w" id="lg-imp">匯入文字</button><input type="file" id="lg-file" accept=".json,application/json" style="max-width:220px"><button class="lg-btn lg-w" id="lg-reset">清空自己加的</button></div>
     <div id="lg-msg"></div>
     <div class="lg-hint">資料只存在這支手機的這個瀏覽器,換手機或清除瀏覽器資料前,請先按下載備份檔或複製成文字</div>
   </div>
@@ -617,7 +617,7 @@ const TRIP = {
     "其他": ["折疊雨傘","小背包","購物袋","抱枕"]
   },
 
-  /* 記帳裡預先放好的已知費用: 每支手機第一次打開時自動加一次(刪掉後不會再跑回來) */
+  /* 網站寫好的帳: 每支手機都會顯示，而且鎖住不能刪。who: 0=臭豬 1=小豬 "all"=兩人一起湊 */
   ledgerPreset: [
     { key:"car_rental", day:0, o:0, cur:"JPY", amt:30630, cat:"交通", pay:"信用卡", who:0, split:[0,1], note:"租車車資" },
     { key:"d1_juice", day:0, o:840, cur:"JPY", amt:541, cat:"餐飲", pay:"信用卡", who:1, split:[1], note:"7-11果汁+維C" },
@@ -631,9 +631,9 @@ const TRIP = {
     { key:"d1_karamen", day:0, o:2038, cur:"JPY", amt:2300, cat:"餐飲", pay:"信用卡", who:0, split:[0,1], note:"20:38晚餐辛麺屋 桝元" },
     { key:"d1_donki", day:0, o:2117, cur:"JPY", amt:1959, cat:"購物", pay:"信用卡", who:0, split:[0,1], note:"21:17唐吉訶德" },
     { key:"d1_711_night", day:0, o:2129, cur:"JPY", amt:613, cat:"餐飲", pay:"信用卡", who:0, split:[0,1], note:"21:29宵夜7-11" },
-    { key:"d2_ramen", day:1, o:800, cur:"JPY", amt:1950, cat:"餐飲", pay:"信用卡", who:0, split:[0,1], note:"早餐拉麺男(900+900+150)" },
+    { key:"d2_ramen", day:1, o:800, cur:"JPY", amt:1950, cat:"餐飲", pay:"現金", who:0, split:[0,1], note:"早餐拉麺男(900+900+150)" },
     { key:"d2_aoshima_park", day:1, o:1000, cur:"JPY", amt:500, cat:"交通", pay:"信用卡", who:0, split:[0,1], note:"青島停車" },
-    { key:"d2_undama", day:1, o:1400, cur:"JPY", amt:200, cat:"其他", pay:"信用卡", who:0, split:[0,1], note:"鵜戶神宮運玉" },
+    { key:"d2_undama", day:1, o:1400, cur:"JPY", amt:200, cat:"其他", pay:"現金", who:"all", split:[0,1], note:"鵜戶神宮運玉" },
     { key:"d2_obiten", day:1, o:1530, cur:"JPY", amt:730, cat:"餐飲", pay:"信用卡", who:0, split:[0,1], note:"15:30小點心おび天 蔵" },
     { key:"d2_toll", day:1, o:1700, cur:"JPY", amt:150, cat:"交通", pay:"現金", who:0, split:[0,1], note:"過路費" },
     { key:"d2_aeon", day:1, o:1822, cur:"JPY", amt:3940, cat:"餐飲", pay:"信用卡", who:0, split:[0,1], note:"18:22晚餐AEON" },
@@ -662,7 +662,7 @@ const TRIP = {
     { key:"d4_donki", day:3, o:2331, cur:"JPY", amt:12972, cat:"購物", pay:"信用卡", who:0, split:[0], note:"小倉DONKI" },
     { key:"d4_izakaya", day:3, o:2446, cur:"JPY", amt:2380, cat:"餐飲", pay:"信用卡", who:0, split:[0,1], note:"隔天00:46宵夜居酒屋" },
     { key:"d4_711", day:3, o:2453, cur:"JPY", amt:607, cat:"餐飲", pay:"信用卡", who:0, split:[0,1], note:"隔天00:53 7-11" },
-    { key:"d5_park", day:4, o:844, cur:"JPY", amt:500, cat:"交通", pay:"信用卡", who:0, split:[0,1], note:"08:44小倉飯店旁停車" },
+    { key:"d5_park", day:4, o:844, cur:"JPY", amt:500, cat:"交通", pay:"現金", who:"all", split:[0,1], note:"08:44小倉飯店旁停車" },
     { key:"d5_etc", day:4, o:932, cur:"JPY", amt:15160, cat:"交通", pay:"信用卡", who:0, split:[0,1], note:"09:32 ETC過路費(還車時結算)" },
     { key:"d5_ferry", day:4, o:1040, cur:"JPY", amt:800, cat:"交通", pay:"現金", who:0, split:[0,1], note:"門司港渡船到唐戶" },
     { key:"d5_lunch", day:4, o:1055, cur:"JPY", amt:2500, cat:"餐飲", pay:"信用卡", who:0, split:[0,1], note:"10:55午餐唐戶市場 市場食堂" },
@@ -1335,17 +1335,18 @@ checklist("before", TRIP.before, "#l-before", "#p-before");
 const LG_KEY = "ledger_v1";
 let LG = store.get(LG_KEY, null) || {rate:0.209, budget:0, people:["臭豬","小豬"], nid:1, items:[]};
 if (LG.rate === 0.21) LG.rate = 0.209; /* 舊預設匯率沒被改過的,換成 2026/12/11 台銀日圓現金賣出 0.2087 */
-LG.seeded = LG.seeded || [];
-(TRIP.ledgerPreset || []).forEach(p => {
-  const {key, ...it} = p;
-  if (LG.seeded.includes(key)){   // 加過的: 內容有更正就跟著更新，自己刪掉的不會回來
+/* 網站寫好的帳(ledgerPreset)是鎖住的: 每次打開、匯入、清空後都對齊網站內容，手機上不能刪; 自己在手機上新增的才有 × */
+function lgSync(){
+  const pre = TRIP.ledgerPreset || [], keys = new Set(pre.map(p => p.key)), seen = new Set();
+  LG.items = LG.items.filter(x => !x.k || (keys.has(x.k) && !seen.has(x.k) && seen.add(x.k)));
+  pre.forEach(p => {
+    const {key, ...it} = p;
     const old = LG.items.find(x => x.k === key || (!x.k && key === "car_rental" && x.cat === it.cat && x.amt === it.amt));
     if (old) Object.assign(old, it, {k:key});
-    return;
-  }
-  LG.items.push({id:LG.nid++, k:key, ...it});
-  LG.seeded.push(key);
-});
+    else LG.items.push({id:LG.nid++, k:key, ...it});
+  });
+}
+lgSync();
 const lgDay = di => LG.items.filter(it => it.day === di).sort((a, b) => (a.o ?? 9999) - (b.o ?? 9999));   // 同一天照時間排
 const lgTwd = it => it.cur === "JPY" ? it.amt * LG.rate : it.amt;
 const lgFmt = n => Math.round(n).toLocaleString("en-US");
@@ -1378,14 +1379,14 @@ function lgRender(){
     const its = lgDay(di); if (!its.length) return;
     html += `<div class="lg-dayhead"><span>${esc(d.date)}(${esc(d.wk)})</span><span class="lg-num">NT$${lgFmt(its.reduce((a, it) => a + lgTwd(it), 0))}</span></div>`;
     its.forEach(it => {
-      html += `<div class="lg-entry"><div class="lg-m"><span class="lg-tag">${esc(it.cat)}</span>${esc(it.note || "(沒有備註)")}<small>${esc(LG.people[it.who] ?? "?")}付 · ${esc(it.pay)} · 分攤${it.split.length}人</small></div>` +
+      html += `<div class="lg-entry"><div class="lg-m"><span class="lg-tag">${esc(it.cat)}</span>${esc(it.note || "(沒有備註)")}<small>${esc(it.who === "all" ? "兩人一起" : LG.people[it.who] ?? "?")}付 · ${esc(it.pay)} · 分攤${it.split.length}人</small></div>` +
         `<div class="lg-a">${it.cur === "JPY" ? "¥" + lgFmt(it.amt) + `<small>NT$${lgFmt(lgTwd(it))}</small>` : "NT$" + lgFmt(it.amt)}</div>` +
-        `<button class="lg-x" data-lgdel="${it.id}" aria-label="刪除這筆">×</button></div>`;
+        (it.k ? "" : `<button class="lg-x" data-lgdel="${it.id}" aria-label="刪除這筆">×</button>`) + `</div>`;
     });
   });
   $("#lg-list").innerHTML = html || `<div class="lg-hint">還沒有任何一筆</div>`;
   const bal = LG.people.map(() => 0);
-  LG.items.forEach(it => { const t = lgTwd(it), n = it.split.length || 1; bal[it.who] += t; it.split.forEach(k => { bal[k] -= t / n; }); });
+  LG.items.forEach(it => { if (it.who === "all") return; const t = lgTwd(it), n = it.split.length || 1; bal[it.who] += t; it.split.forEach(k => { bal[k] -= t / n; }); });
   const cr = [], de = [];
   bal.forEach((v, i) => { if (v > 0.5) cr.push({i, v}); else if (v < -0.5) de.push({i, v:-v}); });
   cr.sort((x, y) => y.v - x.v); de.sort((x, y) => y.v - x.v);
@@ -1403,7 +1404,7 @@ function lgExport(){
   TRIP.days.forEach((d, di) => {
     const its = lgDay(di); if (!its.length) return;
     t += `\n${d.date}(${d.wk}) 小計NT$${lgFmt(its.reduce((a, it) => a + lgTwd(it), 0))}\n`;
-    its.forEach(it => { t += `- ${it.cat} ${it.cur === "JPY" ? "¥" + lgFmt(it.amt) + "(NT$" + lgFmt(lgTwd(it)) + ")" : "NT$" + lgFmt(it.amt)} ${it.note || ""} [${LG.people[it.who] ?? "?"}付]\n`; });
+    its.forEach(it => { t += `- ${it.cat} ${it.cur === "JPY" ? "¥" + lgFmt(it.amt) + "(NT$" + lgFmt(lgTwd(it)) + ")" : "NT$" + lgFmt(it.amt)} ${it.note || ""} [${it.who === "all" ? "兩人一起" : LG.people[it.who] ?? "?"}付]\n`; });
   });
   t += `\n總計NT$${lgFmt(LG.items.reduce((a, it) => a + lgTwd(it), 0))}\n`;
   const dt = $("#lg-debts").innerText.trim(); if (dt) t += `\n${dt}\n`;
@@ -1413,8 +1414,7 @@ function lgImport(raw){
   try{
     const i = raw.indexOf("--備份資料--"); const j = JSON.parse((i >= 0 ? raw.slice(i + 8) : raw).trim());
     if (!j || !Array.isArray(j.items) || !Array.isArray(j.people)) throw new Error("bad");
-    j.seeded = (TRIP.ledgerPreset || []).map(p => p.key); /* 匯入的資料不再自動補預設費用,避免重複 */
-    LG = j; lgForm(); lgRender(); lgMsg(`已匯入${LG.items.length}筆`);
+    LG = j; LG.nid = Math.max(0, ...LG.items.map(x => +x.id || 0)) + 1; lgSync(); lgForm(); lgRender(); lgMsg(`已匯入${LG.items.length}筆`);
   }catch(e){ lgMsg("匯入失敗,看起來不是備份資料"); }
 }
 lgForm(); lgRender();
@@ -1426,7 +1426,7 @@ $("#lg-add").onclick = () => {
   LG.items.push({id:LG.nid++, day:+$("#lg-day").value, cur:$("#lg-cur").value, amt, cat:$("#lg-cat").value, pay:$("#lg-pay").value, who:+$("#lg-who").value, split, note:$("#lg-note").value.trim()});
   $("#lg-amt").value = ""; $("#lg-note").value = ""; $("#lg-addMsg").textContent = "已新增"; lgRender();
 };
-$("#lg-list").onclick = e => { const b = e.target.closest("[data-lgdel]"); if (!b) return; LG.items = LG.items.filter(x => x.id !== +b.dataset.lgdel); lgRender(); };
+$("#lg-list").onclick = e => { const b = e.target.closest("[data-lgdel]"); if (!b) return; LG.items = LG.items.filter(x => x.k || x.id !== +b.dataset.lgdel); lgRender(); };
 $("#lg-copy").onclick = async () => {
   const t = lgExport();
   try{ await navigator.clipboard.writeText(t); lgMsg("已複製,可以貼到LINE或備忘錄"); }
@@ -1444,7 +1444,7 @@ $("#lg-dl").onclick = () => {
 };
 $("#lg-imp").onclick = () => lgImport($("#lg-box").value);
 $("#lg-file").onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => lgImport(String(r.result)); r.readAsText(f); };
-$("#lg-reset").onclick = () => { LG = {rate:LG.rate, budget:LG.budget, people:LG.people, nid:1, items:[], seeded:LG.seeded}; lgForm(); lgRender(); lgMsg("已清空明細"); };
+$("#lg-reset").onclick = () => { LG = {rate:LG.rate, budget:LG.budget, people:LG.people, nid:1, items:[]}; lgSync(); lgForm(); lgRender(); lgMsg("已清空自己加的，網站寫好的都還在"); };
 
 /* 匯出 PDF: 組一份只給列印用的版面(全部天數展開、不含按鈕/天氣/待辦),再叫瀏覽器列印成 PDF */
 function buildPrintDoc(){
