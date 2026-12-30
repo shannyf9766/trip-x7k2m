@@ -364,11 +364,10 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
 
 <!-- ===== 天氣 ===== -->
 <section id="weather">
-  <h2><span class="dot" style="background:var(--water)"></span>天氣預報</h2>
+  <h2><span class="dot" style="background:var(--water)"></span>當天天氣</h2>
   <div class="card">
-    <div class="wxstatus" id="wxstatus">讀取中...</div>
+    <div class="wxstatus" id="wxstatus">資料來源 Open-Meteo 歷史天氣</div>
     <div id="wxlist"></div>
-    <div class="btnrow" id="wxlinks"></div>
   </div>
 </section>
 
@@ -494,7 +493,7 @@ const TRIP = {
   ],
 
   days: [
-    { date:"12/21", iso:"2026-12-21", wk:"一", city:"miyazaki", scene:"car", title:"抵達北九州→日南太陽花園→宮崎領卡→宮崎市區", items:[
+    { date:"12/21", iso:"2026-12-21", wx:{code:2, max:15.4, min:5.5, rain:0}, wk:"一", city:"miyazaki", scene:"car", title:"抵達北九州→日南太陽花園→宮崎領卡→宮崎市區", items:[
       { time:"早上", name:"抵達北九州機場", tag:"plane", note:"提醒⚠️請牽好你的小豬避免被抓去賣掉\n入境，領行李" },
       { time:"早上", name:"早餐:在機場解決", tag:"meal", note:"1樓抵達大廳有7-Eleven", place:"北九州空港 セブンイレブン" },
       { g:"養豬蓄銳", time:"早上", name:"A:3樓展望台(免費)", tag:"rest", note:"3樓，可看飛機起降、坐南側展望台的人工草皮與桌椅吃早餐。\n行李可推行李車或先寄放" },
@@ -510,7 +509,7 @@ const TRIP = {
       { time:"晚上", name:"MEGA唐吉訶德 宮崎橘通店", tag:"shop", note:"晚餐後散步順逛、挖寶補貨，步行回飯店即可。", place:"MEGAドン・キホーテ 宮崎橘通店" },
       { time:"晚上", name:"回飯店養豬蓄銳", tag:"hotel", note:"吃宵夜", map:"宮崎県宮崎市高千穂通2-1-26 アートホテル宮崎スカイタワー" }
     ]},
-    { date:"12/22", iso:"2026-12-22", wk:"二", city:"miyazaki", scene:"aoshima", title:"宮崎神宮→青島神社→鵜戶神宮→飫肥城→AEON→聖誕市集", items:[
+    { date:"12/22", iso:"2026-12-22", wx:{code:2, max:14.8, min:2.9, rain:0}, wk:"二", city:"miyazaki", scene:"aoshima", title:"宮崎神宮→青島神社→鵜戶神宮→飫肥城→AEON→聖誕市集", items:[
       { time:"早上", name:"早餐:拉麺男(ラーメンマン)", tag:"meal", eat:"豚骨拉麵(とんこつラーメン，湯頭濃郁不膩，可選濃淡度)", price:"約800~1,100日圓/人", note:"★首推:SSS級必吃拉麵。體驗宮崎早上吃拉麵的文化，營業時間06:00-21:00(週四休，週二營業)。\n停車場:附設大型免費停車場。", place:"ラーメンマン 宮崎市" },
       { time:"早上", name:"宮崎神宮", tag:"torii", note:"參拜免費、全年開放，附設免費大型停車場。", feat:"供奉神武天皇的千年古社，高聳古老的杉木林道氣氛清幽莊嚴，與熱鬧的青島神社風格截然不同。", drive:"拉麵男→宮崎神宮 約15分(預計)", map:"宮崎県宮崎市神宮2-4-1 宮崎神宮" },
       { time:"早上", name:"青島神社+鬼之洗衣板", tag:"torii", note:"青島神社營業時間08:00-17:30。鬼之洗衣板是海邊波浪狀的岩層，滿潮時會被海水蓋住看不到。12/22約10:30退潮、16:00左右滿潮，最好11:30前抵達青島(宮崎神宮別待太久)。\n旁邊的「宮交植物園青島」戶外花園週二照開(免費)，週二休息的是大溫室和園內咖啡廳。", feat:"海中小島上的神社，周圍環繞著熱帶植物，以緣結聞名。\n島的外圍是「鬼之洗衣板」，退潮時露出一整片像洗衣板的波浪狀岩層。", drive:"宮崎神宮→青島 約30分(預計)", map:"宮崎県宮崎市青島2-13-1 青島神社", web:"https://www.data.jma.go.jp/kaiyou/db/tide/suisan/suisan.php?stn=MG", webLabel:"潮汐" },
@@ -522,7 +521,7 @@ const TRIP = {
       { time:"晚上", name:"東橫INN買徽章", tag:"mango", note:"東橫INN的「ご当地GENKIバッジ」，每個縣市圖案都不一樣的地區限定徽章，全套52種(日本47都道府縣+海外5國)。\n宮崎限定款是芒果造型。\n1個300日圓(含稅)，在飯店櫃檯買，沒有住宿也可以買。\n每間店只賣當地的款式，不能調貨，想收集就要到當地買。", place:"東横INN 宮崎" },
       { time:"晚上", name:"回飯店養豬蓄銳", tag:"hotel", note:"吃宵夜", map:"宮崎県宮崎市高千穂通2-1-26 アートホテル宮崎スカイタワー" },
     ]},
-    { date:"12/23", iso:"2026-12-23", wk:"三", city:"oita", scene:"onsen", title:"幸福神社→日向岬→佐伯城→大分市區領卡→別府→櫻湯", items:[
+    { date:"12/23", iso:"2026-12-23", wx:{code:2, max:12.7, min:2.4, rain:0}, wk:"三", city:"oita", scene:"onsen", title:"幸福神社→日向岬→佐伯城→大分市區領卡→別府→櫻湯", items:[
       { time:"早上", name:"退房", tag:"car", drive:"宮崎飯店→日向 走東九州自動車道約1小時15分(約80公里)" },
       { time:"早上", name:"早餐:コメダ珈琲店(客美多咖啡)宮崎柳丸店", tag:"meal", eat:"07:00-11:00晨間限定「點飲料免費送厚片吐司+水煮蛋/蛋沙拉/紅豆泥」套餐(也可加點味噌豬排三明治或冰與火丹麥麵包分食)", price:"約600~1,000日圓/人", note:"營業時間07:00-23:00(無休)。\n停車場:附設免費大停車場，退房開車往日向岬北上方向超順路。\n地址:宮崎県宮崎市柳丸町140番地", map:"宮崎県宮崎市柳丸町140 コメダ珈琲店 宮崎柳丸店" },
       { time:"早上", name:"[水溝蓋卡3]日向市A001:日向市役所 上下水道局 下水道課", tag:"card", note:"平日08:30-17:15。", map:"日向市役所" },
@@ -538,7 +537,7 @@ const TRIP = {
       { time:"晚上", name:"別府觀光艾斯飯店CHECK-IN", tag:"hotel", note:"12:00後可入住，隔天10:00前退房，附早餐。\n飯店附先到先得免費停車場。向櫃檯領堀田溫泉「櫻湯」大浴場的免費入浴券。", drive:"東洋軒→飯店(半山腰)約10~12分(預計)", map:"大分県別府市南立石434-3 別府観光ホテルエース" },
       { time:"晚上", name:"泡櫻湯(堀田溫泉)", tag:"onsen", note:"拿飯店櫃檯給的免費入浴券，從飯店步行過馬路走一小段就到。\n12月晚上很冷，記得穿外套，頭髮吹乾再走回飯店。", place:"堀田温泉 別府" }
     ]},
-    { date:"12/24", iso:"2026-12-24", wk:"四", city:"kokura", scene:"sarakura", title:"鶴見岳→日出城→杵築→昭和の町→中津→皿倉山夜景", items:[
+    { date:"12/24", iso:"2026-12-24", wx:{code:2, max:14.4, min:9.4, rain:0.1}, wk:"四", city:"kokura", scene:"sarakura", title:"鶴見岳→日出城→杵築→昭和の町→中津→皿倉山夜景", items:[
       { time:"早上", name:"早餐:別府觀光艾斯飯店早餐", tag:"meal", note:"省去外出找餐廳與停車時間，吃完退房直接上山，開到鶴見岳纜車山麓站只要5~8分鐘!" },
       { time:"早上", name:"鶴見岳(別府ロープウェイ)", tag:"cable", note:"10分鐘就能從海拔503公尺的山下站直達1,300公尺的山頂，被譽為「十分鐘的空中漫步」。\n山頂有七福神巡禮步道與展望台，走完約45~60分鐘。\n營業時間:冬季09:00-17:00(上山末班16:30、下山末班17:00)，成人來回1,800日圓、單程1,200日圓。\n停車場:附設免費大型停車場。\n山頂風大極冷，務必戴帽子手套。", map:"別府ロープウェイ 鶴見岳" },
       { time:"早上", name:"[水溝蓋卡9]日出町A001:二の丸館(日出町観光案内所)", tag:"card", note:"09:00-17:00，附免費停車場。", drive:"鶴見岳→二の丸館 約20分(預計)", map:"二の丸館 日出町" },
@@ -554,7 +553,7 @@ const TRIP = {
       { time:"晚上", name:"小倉舒適酒店CHECK-IN", tag:"hotel", note:"15:00後可入住，隔天10:00前退房，附早餐。", map:"福岡県北九州市小倉北区浅野2-6-21 コンフォートホテル小倉" },
       { time:"晚上", name:"宵夜:飯店附近的居酒屋", tag:"meal" }
     ]},
-    { date:"12/25", iso:"2026-12-25", wk:"五", city:"kokura", scene:"xmas", title:"唐戶市場→長府→關門隧道→門司港→小倉城→回家", items:[
+    { date:"12/25", iso:"2026-12-25", wx:{code:63, max:12.7, min:5.4, rain:17.6}, wk:"五", city:"kokura", scene:"xmas", title:"唐戶市場→長府→關門隧道→門司港→小倉城→回家", items:[
       { time:"早上", name:"早餐:小倉舒適酒店早餐", tag:"meal" },
       { time:"早上", name:"退房", tag:"hotel", note:"行李先寄放在飯店，晚上再回來拿。" },
       { time:"早上", name:"[水溝蓋卡14]北九州市D001:セブン-イレブン 若松区役所前店", tag:"card", note:"24小時營業。", map:"セブンイレブン 若松区役所前店" },
@@ -1091,9 +1090,7 @@ $("#flights").innerHTML = TRIP.flights.map((f,i) => {
   </div>`;
 }).join("");
 
-/* 天氣資料 */
-const WX = {};   // key: city|date -> {code,max,min,pop}
-let wxTime = null, wxFailed = false;
+/* 天氣: 旅程已結束，每天的實際天氣直接寫在 TRIP.days 的 wx (歷史資料，不再上網抓預報) */
 function wxIcon(c){
   if (c === 0) return ["☀️","晴"];
   if (c <= 2) return ["🌤️","晴時多雲"];
@@ -1106,57 +1103,13 @@ function wxIcon(c){
   if (c <= 86) return ["❄️","陣雪"];
   return ["⛈️","雷雨"];
 }
-function wxText(w){ const [i,n] = wxIcon(w.code); return `${i} ${n} ${Math.round(w.max)}°/${Math.round(w.min)}°,降雨 ${w.pop ?? "-"}%`; }
-
-async function loadWeather(){
-  const cities = Object.keys(CITIES);
-  const cached = store.get("wx_cache", null);
-  try{
-    await Promise.all(cities.map(async c => {
-      const C = CITIES[c];
-      const u = `https://api.open-meteo.com/v1/forecast?latitude=${C.lat}&longitude=${C.lon}` +
-        `&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=16`;
-      const r = await fetch(u); if (!r.ok) throw new Error("http "+r.status);
-      const j = await r.json();
-      j.daily.time.forEach((t,i) => { WX[c+"|"+t] = {
-        code:j.daily.weather_code[i], max:j.daily.temperature_2m_max[i], min:j.daily.temperature_2m_min[i], pop:j.daily.precipitation_probability_max[i] }; });
-    }));
-    wxTime = new Date();
-    store.set("wx_cache", {t: wxTime.toISOString(), data: WX});
-  }catch(e){
-    wxFailed = true;
-    if (cached){ Object.assign(WX, cached.data); wxTime = new Date(cached.t); }
-  }
-  renderWeather(); renderDay(false);
-}
-function extraWeather(){
-  const used = new Set(TRIP.days.map(d => d.city));
-  let out = "";
-  Object.keys(CITIES).filter(k => !used.has(k)).forEach(k => {
-    out += `<div class="wxextra">${esc(CITIES[k].name)} (還沒指定哪一天)</div><div class="wxmini">`;
-    TRIP.days.forEach(d => {
-      const w = WX[k + "|" + d.iso];
-      out += w
-        ? `<div class="mc"><b>${esc(d.date)}</b><span>${wxIcon(w.code)[0]}</span><small>${Math.round(w.max)}°/${Math.round(w.min)}°</small></div>`
-        : `<div class="mc na"><b>${esc(d.date)}</b><span>·</span><small>待開放</small></div>`;
-    });
-    out += `</div>`;
-  });
-  return out;
-}
+const wxRain = w => w.rain >= 0.5 ? `雨量 ${w.rain}mm` : "沒什麼雨";
+function wxText(w){ const [i,n] = wxIcon(w.code); return `${i} ${n} ${Math.round(w.max)}°/${Math.round(w.min)}°,${wxRain(w)}`; }
 function renderWeather(){
-  $("#wxlist").innerHTML = TRIP.days.map(d => {
-    const C = CITIES[d.city]; const w = d.city ? WX[d.city+"|"+d.iso] : null;
-    const head = `<div class="d">${esc(d.date)} (${esc(d.wk)})<small>${C ? esc(C.name) : ""}</small></div>`;
-    if (!w) return `<div class="wxrow na">${head}<div class="i">·</div><div class="t">預報尚未開放<small>出發前約16天起才會有資料</small></div></div>`;
-    const [ic, nm] = wxIcon(w.code);
-    return `<div class="wxrow">${head}<div class="i">${ic}</div><div class="t">${nm}<small>最高${Math.round(w.max)}°/最低${Math.round(w.min)}°</small></div><div class="p">降雨 ${w.pop ?? "-"}%</div></div>`;
-  }).join("") + extraWeather();
-  const hh = wxTime ? wxTime.toLocaleString("zh-TW",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false}) : "";
-  $("#wxstatus").textContent = wxTime
-    ? (wxFailed ? `目前連不上網路,顯示上次資料 (${hh})` : `已更新 ${hh},資料來源 Open-Meteo`)
-    : "目前連不上網路,請改看下方氣象廳連結";
-  $("#wxlinks").innerHTML = Object.values(CITIES).map(c => `<a class="btn blue" href="${esc(c.jma)}" target="_blank" rel="noopener">${esc(c.name)} 氣象廳</a>`).join("");
+  $("#wxlist").innerHTML = TRIP.days.filter(d => d.wx).map(d => {
+    const w = d.wx, [ic, nm] = wxIcon(w.code);
+    return `<div class="wxrow"><div class="d">${esc(d.date)} (${esc(d.wk)})<small>${esc(CITIES[d.city].name)}</small></div><div class="i">${ic}</div><div class="t">${nm}<small>${Math.round(w.max)}°/${Math.round(w.min)}°</small></div><div class="p">${wxRain(w)}</div></div>`;
+  }).join("");
 }
 
 /* 每日行程: 日期按鈕 + 小公路 + 滑動 */
@@ -1226,7 +1179,7 @@ function renderDays(){
 }
 function renderDay(animate, dir){
   const d = TRIP.days[cur];
-  const w = d.city ? WX[d.city+"|"+d.iso] : null;
+  const w = d.wx;
   $("#dayCard").innerHTML =
     (d.scene ? sceneSvg(d.scene, "banner") : "") +
     (showOpen && videoOf(d) ? `<div class="cq-row" style="margin:8px 0 12px">${videoLink(videoOf(d), "看這天的影片🎬")}</div>` : "") +
@@ -1260,7 +1213,7 @@ $("#dayCard").addEventListener("touchend", e => {
   const flat = Math.abs(dx) > Math.abs(dy) * 2.5;
   if (far && flat && dt < 700) setDay(cur + (dx < 0 ? 1 : -1));
 }, {passive:true});
-renderDays(); renderDay(false); buildRoad(); moveVehicle(cur, true); renderWeather(); loadWeather();
+renderDays(); renderDay(false); buildRoad(); moveVehicle(cur, true); renderWeather();
 
 /* 住宿 */
 /* 住宿卡每行前面的小圖示: pin=地址、bed=房型、meal=早餐、bag=行李 */
