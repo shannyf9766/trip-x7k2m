@@ -121,14 +121,14 @@ nav a:nth-child(4n+4){background:var(--green)}
 
 /* 天氣 */
 .wx{width:100%}
-.wxrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:3px dashed var(--ink)}
+.wxrow{display:flex;align-items:center;gap:6px;padding:8px 0;border-bottom:3px dashed var(--ink)}
 .wxrow:last-child{border-bottom:0}
 .wxrow .d{flex:none;width:76px;font-size:15px;line-height:1.3}
 .wxrow .d small{display:block;color:var(--muted);font-size:12px}
-.wxrow .i{font-size:28px;flex:none;width:36px;text-align:center}
-.wxrow .t{flex:1;font-size:15px}
+.wxrow .i{font-size:26px;flex:none;width:32px;text-align:center}
+.wxrow .t{flex:1;min-width:0;font-size:15px}
 .wxrow .t small{display:block;color:var(--muted);font-size:12px}
-.wxrow .p{flex:none;font-size:14px;border:3px solid var(--ink);border-radius:999px;padding:0 10px;background:var(--water)}
+.wxrow .p{flex:none;font-size:14px;border:3px solid var(--ink);border-radius:999px;padding:0 8px;white-space:nowrap;background:var(--water)}
 .wxrow.na{color:var(--muted)}
 .wxstatus{font-size:13px;color:var(--muted);margin-bottom:6px}
 .btnrow{margin-top:8px}
@@ -223,7 +223,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
 .bp-time small{font-family:"Iansui",sans-serif;font-weight:400}
 .daybtn b{font-size:15px;line-height:1.3}
 .item .time{font-size:19px}
-.wxrow .d{font-size:18px;width:98px;white-space:nowrap}
+.wxrow .d{font-size:17px;width:88px;white-space:nowrap}
 .wxrow .d small{font-family:"Iansui",sans-serif;font-weight:400}
 .mc b{font-size:17px}
 .road{background:#FFFFFF;border:3px solid var(--ink);border-radius:20px;padding:4px 6px 0;margin:2px 0 12px;overflow:hidden}
@@ -322,8 +322,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
 <body>
 
 <nav><div class="wrap">
-  <a href="#top">首頁</a><a href="#video" id="navVideo" hidden>成果發表會</a><a href="#flight">航班</a><a href="#plan">行程</a><a href="#weather">天氣</a>
-  <a href="#hotel">住宿</a><a href="#before">出發前</a><a href="#pack">行李</a><a href="#ledger">記帳</a>
+  <a href="#top">首頁</a><a href="#video" id="navVideo" hidden>成果發表會</a><a href="#plan">行程</a><a href="#ledger">記帳</a><a href="#hotel">住宿</a><a href="#flight">航班</a>
 </div></nav>
 
 <div class="wrap">
@@ -351,47 +350,12 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
   </div>
 </section>
 
-<!-- ===== 航班 ===== -->
-<section id="flight">
-  <h2><span class="dot"></span>航班</h2>
-  <p class="sec-note">時間皆為當地時間</p>
-  <div id="flights"></div>
-</section>
-
 <!-- ===== 每日行程 ===== -->
 <section id="plan">
   <h2><span class="dot" style="background:var(--yellow)"></span>每日行程</h2>
   <div class="days" id="days" role="tablist"></div>
   <div class="road"><svg id="roadSvg" viewBox="0 0 360 64" role="img" aria-label="小公路: 選到哪天,交通工具就開到那天"></svg></div>
   <div class="card" id="dayCard"></div>
-</section>
-
-<!-- ===== 天氣 ===== -->
-<section id="weather">
-  <h2><span class="dot" style="background:var(--water)"></span>當天天氣</h2>
-  <div class="card">
-    <div class="wxstatus" id="wxstatus">資料來源 Open-Meteo 歷史天氣</div>
-    <div id="wxlist"></div>
-  </div>
-</section>
-
-
-<!-- ===== 住宿 ===== -->
-<section id="hotel">
-  <h2><span class="dot"></span>住宿資訊</h2>
-  <div id="hotels"></div>
-</section>
-
-<!-- ===== 出發前 ===== -->
-<section id="before">
-  <h2><span class="dot" style="background:var(--yellow)"></span>出發前清單</h2>
-  <div class="card"><div class="progress"><i id="p-before"></i></div><ul class="check" id="l-before"></ul></div>
-</section>
-
-<!-- ===== 行李 ===== -->
-<section id="pack">
-  <h2><span class="dot" style="background:var(--water)"></span>行李清單</h2>
-  <div class="card"><div class="progress"><i id="p-pack"></i></div><div id="l-pack"></div></div>
 </section>
 
 <!-- ===== 記帳 ===== -->
@@ -406,6 +370,19 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
   <div id="lg-each"></div>
   <div class="card"><div class="lg-title">誰要給誰</div><div id="lg-debts"></div><div class="lg-hint" id="lg-why"></div></div>
   <div class="card"><div class="lg-title">明細</div><div id="lg-list"></div></div>
+</section>
+
+<!-- ===== 住宿 ===== -->
+<section id="hotel">
+  <h2><span class="dot"></span>住宿資訊</h2>
+  <div id="hotels"></div>
+</section>
+
+<!-- ===== 航班 ===== -->
+<section id="flight">
+  <h2><span class="dot"></span>航班</h2>
+  <p class="sec-note">時間皆為當地時間</p>
+  <div id="flights"></div>
 </section>
 
 <!-- ===== 匯出 PDF ===== -->
@@ -483,7 +460,7 @@ const TRIP = {
       { time:"下午", name:"鵜戶神宮", tag:"torii", note:"參拜免費。12月日落約17:10。\n⚠️停車:靠近本殿的第1、2停車場因坍方封路(12/25起才改單線通行)，只能停「觀光駐車場」，走到本殿約20分鐘(石階坡道，沒有接駁車)，穿好走的鞋。\n授與所約17:00關閉，想買「運玉」最晚16:00要停好車開始走。\n青島→鵜戶的國道220號宮浦、伊比井可能單線輪流通行，連續大雨170毫米會封路，改走東九州道。", feat:"本殿建在面海的斷崖洞窟裡，朱紅色的殿宇和海浪是日南海岸代表景色。可以在海邊的龜石投擲「運玉」許願，以安產、緣結聞名。", luck:"安產、育兒、夫婦和合、緣結。運玉投進龜石凹洞就能許願(男生左手、女生右手)。", drive:"青島→鵜戶神宮 約35~40分(預計)", map:"鵜戸神宮" },
       { time:"下午", name:"小點心:おび天 蔵(飫肥天名店)", tag:"obiten", note:"我們有買!就在飫肥城下町的老街上。\n飫肥天是飫肥的名物，魚漿做的甜味炸天婦羅。\n營業時間:外帶09:30-17:00、內用10:30-16:00(不定休)。\n地址:宮崎県日南市飫肥9-1-8", drive:"鵜戶神宮→飫肥城 約25~30分(預計)", place:"おび天蔵 日南市飫肥9-1-8" },
       { time:"下午", name:"飫肥城下町(九州小京都)", tag:"castle", note:"城跡、大手門、石牆和武家屋敷老街散步免費，不限時間。\n飫肥城歷史資料館等收費景點約9:30-17:00(最後入館16:30)，想進館要16:30前到。\n觀光駐車場免費(約160台)。\n想邊走邊吃可在停車場售票處買「あゆみちゃんMAP」(約800日圓，附老街小吃兌換券)。\n特色:被稱為「九州小京都」的城下町，苔石牆、杉木參道和大手門很好拍，必吃飫肥天(魚漿甜天婦羅)和厚燒玉子。", place:"飫肥城 観光駐車場" },
-      { time:"下午", name:"逛街+吃東西:AEON MALL Miyazaki", tag:"shop", note:"營業時間10:00-21:00，附設免費大型停車場，自駕方便。\n2樓有全宮崎縣唯一的超大型「3COINS+plus」。", drive:"飫肥城→AEON MALL約1小時(預計)", place:"イオンモール宮崎" },
+      { time:"晚上", name:"逛街+吃東西:AEON MALL Miyazaki", tag:"shop", note:"營業時間10:00-21:00，附設免費大型停車場，自駕方便。\n2樓有全宮崎縣唯一的超大型「3COINS+plus」。", drive:"飫肥城→AEON MALL約1小時(預計)", place:"イオンモール宮崎" },
       { time:"晚上", name:"宮崎站聖誕市集+AMU PLAZA宮崎 海館", tag:"xmas", note:"聖誕市集11/20~12/25，平日營業時間16:00-22:00(以現場為準)。\nAMU PLAZA海館營業時間10:00-20:00(10樓屋頂還有空中「交通神社」可看夜景)。", place:"AMU PLAZA 宮崎 宮崎駅" },
       { time:"晚上", name:"東橫INN買徽章", tag:"mango", note:"東橫INN的「ご当地GENKIバッジ」，每個縣市圖案都不一樣的地區限定徽章，全套52種(日本47都道府縣+海外5國)。\n宮崎限定款是芒果造型。\n1個300日圓(含稅)，在飯店櫃檯買，沒有住宿也可以買。\n每間店只賣當地的款式，不能調貨，想收集就要到當地買。", place:"東横INN 宮崎" },
       { time:"晚上", name:"回飯店養豬蓄銳", tag:"hotel", note:"吃宵夜", map:"宮崎県宮崎市高千穂通2-1-26 アートホテル宮崎スカイタワー" },
@@ -492,10 +469,10 @@ const TRIP = {
       { time:"早上", name:"退房", tag:"car", drive:"宮崎飯店→日向 走東九州自動車道約1小時15分(約80公里)" },
       { time:"早上", name:"早餐:コメダ珈琲店(客美多咖啡)宮崎柳丸店", tag:"meal", eat:"07:00-11:00晨間限定「點飲料免費送厚片吐司+水煮蛋/蛋沙拉/紅豆泥」套餐(也可加點味噌豬排三明治或冰與火丹麥麵包分食)", price:"約600~1,000日圓/人", note:"營業時間07:00-23:00(無休)。\n停車場:附設免費大停車場，退房開車往日向岬北上方向超順路。\n地址:宮崎県宮崎市柳丸町140番地", map:"宮崎県宮崎市柳丸町140 コメダ珈琲店 宮崎柳丸店" },
       { time:"早上", name:"[水溝蓋卡3]日向市A001:日向市役所 上下水道局 下水道課", tag:"card", note:"平日08:30-17:15。", map:"日向市役所" },
-      { time:"早上", name:"幸福神社", tag:"torii", note:"就在日向市役所旁邊。", map:"幸福神社 日向市" },
-      { time:"早上", name:"日向岬(馬ヶ背・十字海)", tag:"cliff", note:"海邊斷崖景點，散策自由，有遊歩道通到展望台與「十字海」，免費停車場。", drive:"日向市役所→日向岬 約15分(預計)", map:"日向岬 馬ヶ背" },
-      { time:"中午", drive:"日向岬→佐伯 約1小時15分(預計)", name:"[水溝蓋卡4]佐伯市A001:佐伯市城下町観光交流館", tag:"card", note:"09:00-18:00，無休。", map:"佐伯市城下町観光交流館" },
-      { time:"中午", name:"佐伯城", tag:"castle", note:"1606年毛利高政蓋的山城，續日本100名城。山頂留有石垣，山腳的三の丸櫓門是1637年蓋的，也叫「黑門」。", map:"佐伯城跡" },
+      { time:"中午", name:"幸福神社", tag:"torii", note:"就在日向市役所旁邊。", map:"幸福神社 日向市" },
+      { time:"中午", name:"日向岬(馬ヶ背・十字海)", tag:"cliff", note:"海邊斷崖景點，散策自由，有遊歩道通到展望台與「十字海」，免費停車場。", drive:"日向市役所→日向岬 約15分(預計)", map:"日向岬 馬ヶ背" },
+      { time:"下午", drive:"日向岬→佐伯 約1小時15分(預計)", name:"[水溝蓋卡4]佐伯市A001:佐伯市城下町観光交流館", tag:"card", note:"09:00-18:00，無休。", map:"佐伯市城下町観光交流館" },
+      { time:"下午", name:"佐伯城", tag:"castle", note:"1606年毛利高政蓋的山城，續日本100名城。山頂留有石垣，山腳的三の丸櫓門是1637年蓋的，也叫「黑門」。", map:"佐伯城跡" },
       { time:"下午", name:"[水溝蓋卡5]大分市D001:大分市美術館", tag:"card", note:"10:00-17:30，免費大廳櫃檯領取。\n大分4張裡最早關門，第一站先拿!", map:"大分市美術館" },
       { time:"下午", name:"[水溝蓋卡6]大分市C001:大分県立美術館(OPAM)商店「PortoPorta」", tag:"card", note:"10:00-19:00，1樓免費區領取。", map:"大分県立美術館 OPAM" },
       { time:"下午", name:"[水溝蓋卡7]大分市B001:大分市竹町通商店街振興組合", tag:"card", note:"09:00-18:00。", map:"大分市 竹町通商店街" },
@@ -518,6 +495,7 @@ const TRIP = {
       { time:"晚上", name:"晚餐:資さんうどん 貴船店(資先生烏龍麵)", tag:"meal", note:"翻桌快，冷天喝熱湯很舒服。", eat:"牛蒡天婦羅烏龍麵、關東煮、丼飯", place:"資さんうどん 貴船店" },
       { time:"晚上", name:"停車:飯店旁邊的投幣式停車場", tag:"car", note:"我們停這裡，沒有停飯店的停車場。" },
       { time:"晚上", name:"小倉舒適酒店CHECK-IN", tag:"hotel", note:"15:00後可入住，隔天10:00前退房，附早餐。", map:"福岡県北九州市小倉北区浅野2-6-21 コンフォートホテル小倉" },
+      { time:"晚上", name:"小倉唐吉訶德", tag:"shop", map:"ドン・キホーテ 小倉" },
       { time:"晚上", name:"宵夜:飯店附近的居酒屋", tag:"meal" }
     ]},
     { date:"12/25", iso:"2026-12-25", wx:{code:63, max:12.7, min:5.4, rain:17.6}, wk:"五", city:"kokura", scene:"xmas", title:"唐戶市場→長府→關門隧道→門司港→小倉城→回家", items:[
@@ -525,13 +503,15 @@ const TRIP = {
       { time:"早上", name:"退房", tag:"hotel", note:"行李先寄放在飯店，晚上再回來拿。" },
       { time:"早上", name:"[水溝蓋卡14]北九州市D001:セブン-イレブン 若松区役所前店", tag:"card", note:"24小時營業。", map:"セブンイレブン 若松区役所前店" },
       { time:"早上", name:"小倉站還車", tag:"car", note:"再見了!戰友——小藍", map:"JR小倉駅" },
-      { time:"中午", name:"門司港搭船到唐戶", tag:"boat", note:"關門聯絡船，約5分鐘就到對岸的下關(單程成人400日圓，約20分鐘一班)。", map:"門司港 関門汽船のりば" },
+      { time:"早上", name:"搭JR:小倉→門司港", tag:"train", map:"門司港駅" },
+      { time:"早上", name:"門司港搭船到唐戶", tag:"boat", note:"關門聯絡船，約5分鐘就到對岸的下關(單程成人400日圓，約20分鐘一班)。", map:"門司港 関門汽船のりば" },
       { time:"中午", name:"午餐:唐戶市場", tag:"meal", price:"約1,500~2,800日圓/人", eat:"河豚生魚片定食(ふく刺し定食)、炸河豚(ふぐ唐揚げ)、海鮮丼", feat:"下關是河豚之都，市場有現做現吃的海鮮與握壽司。吃完走幾分鐘就是海邊。", note:"吃了河豚刺身!", map:"唐戸市場" },
-      { time:"下午", name:"[水溝蓋卡15]下關市:長府観光会館", tag:"card", note:"09:00-18:00。\n逛城下町長府的起點，裡面有觀光案內所，也可以租腳踏車。\n還有餐廳和土產店「ふくの関」，賣的多是河豚相關的東西。下關人把河豚叫做「ふく」，和「福」同音，討個好兆頭。\n停車場:免費，約20台。", map:"長府観光会館 下関市" },
-      { time:"下午", name:"[水溝蓋卡16]下關市:長府庭園", tag:"card", note:"以前長府毛利藩家老的宅邸，以池塘為中心的日式庭園。", map:"長府庭園 下関市" },
-      { time:"下午", name:"關門隧道(人行道)", tag:"walk", note:"走路穿過海底，從下關走回門司，全長780公尺，中間會跨過山口縣和福岡縣的縣界。\n兩邊都蓋章，之後到舊門司三井俱樂部換「關門TOPPA!記念證」。", map:"関門トンネル人道 下関側入口" },
+      { time:"中午", name:"[水溝蓋卡15]下關市:長府観光会館", tag:"card", note:"09:00-18:00。\n逛城下町長府的起點，裡面有觀光案內所，也可以租腳踏車。\n還有餐廳和土產店「ふくの関」，賣的多是河豚相關的東西。下關人把河豚叫做「ふく」，和「福」同音，討個好兆頭。\n停車場:免費，約20台。", map:"長府観光会館 下関市" },
+      { time:"中午", name:"[水溝蓋卡16]下關市:長府庭園", tag:"card", note:"以前長府毛利藩家老的宅邸，以池塘為中心的日式庭園。", map:"長府庭園 下関市" },
+      { time:"中午", name:"關門隧道(人行道)", tag:"walk", note:"走路穿過海底，從下關走回門司，全長780公尺，中間會跨過山口縣和福岡縣的縣界。\n兩邊都蓋章，之後到舊門司三井俱樂部換「關門TOPPA!記念證」。", map:"関門トンネル人道 下関側入口" },
       { time:"下午", name:"和布刈神社", tag:"torii", note:"關門海峽旁邊的神社，就在隧道門司側出口附近。\n參拜完搭公車回門司港。", map:"和布刈神社" },
-      { time:"下午", name:"舊門司三井俱樂部", tag:"walk", feat:"「門司港レトロ」保留大正時期的西洋建築，例如舊門司站，港邊傍晚會點燈。當地名物是焗烤咖哩。", note:"1921年蓋的西洋建築，愛因斯坦夫婦也住過。\n在這裡拿到走完關門隧道的「關門TOPPA!記念證」!\n看完搭JR回小倉。", map:"旧門司三井倶楽部" },
+      { time:"下午", name:"舊門司三井俱樂部", tag:"walk", feat:"「門司港レトロ」保留大正時期的西洋建築，例如舊門司站，港邊傍晚會點燈。當地名物是焗烤咖哩。", note:"1921年蓋的西洋建築，愛因斯坦夫婦也住過。\n在這裡拿到走完關門隧道的「關門TOPPA!記念證」!", map:"旧門司三井倶楽部" },
+      { time:"下午", name:"搭JR:門司港→小倉", tag:"train", map:"JR小倉駅" },
       { time:"下午", name:"[水溝蓋卡17]北九州市C001:北九州市漫画ミュージアム", tag:"card", note:"11:00-19:00，週五有開，あるあるCity 5、6樓櫃檯領取。", map:"北九州市漫画ミュージアム" },
       { time:"下午", name:"東橫INN買徽章", tag:"mentai", note:"收集小倉的「ご当地GENKIバッジ」，是明太子造型。\n1個300日圓(含稅)，在飯店櫃檯買，沒有住宿也可以買。", map:"東横INN 小倉駅南口" },
       { time:"下午", name:"小倉城", tag:"castle", note:"從小倉站這邊走路過去參觀。1602年細川忠興開始蓋的城。", map:"小倉城" },
@@ -562,25 +542,6 @@ const TRIP = {
       notes:[{ic:"meal", t:"附早餐"}, {ic:"pin", t:"停車場:戶外21台，一晚900日圓(15:00~隔天10:00)，先到先停，中途不能進出"}],
       addr:"802-0001 福岡縣北九州市小倉北區淺野2-6-21", mapQuery:"福岡県北九州市小倉北区浅野2-6-21 コンフォートホテル小倉", mapUrl:"", tel:"", mapcode:"" }
   ],
-
-  before: [
-    "護照效期(6個月以上)",
-    "駕照正本+日文譯本(自駕必備)",
-    "租車預約確認單/高速公路 ETC 方案",
-    "Visit Japan Web 填寫入境資料",
-    "兌換日幣/準備信用卡",
-    "航班線上報到(星悅航空)",
-    "下載離線地圖",
-    "手機與行動電源充飽"
-  ],
-
-  packing: {
-    "證件與錢": ["護照","駕照正本+日文譯本","日幣現金","信用卡","訂房/航班/租車截圖"],
-    "電子用品": ["手機充電線","車用手機架","車用充電器","行動電源","轉接頭(日本為雙平頭)"],
-    "衣物(12月偏冷)": ["保暖外套","發熱衣","圍巾手套","好走的鞋","睡衣"],
-    "盥洗與藥品": ["牙刷牙膏","保養品","常備藥","口罩"],
-    "其他": ["折疊雨傘","小背包","購物袋","抱枕"]
-  },
 
   /* 網站寫好的帳: 每支手機都會顯示，而且鎖住不能刪。who: 0=臭豬 1=小豬 "all"=兩人一起湊。treat:true=請客，算在付錢的人身上 */
   ledgerPreset: [
@@ -1075,15 +1036,8 @@ function wxIcon(c){
   if (c <= 86) return ["❄️","陣雪"];
   return ["⛈️","雷雨"];
 }
-const wxRain = w => w.rain >= 0.5 ? `雨量 ${w.rain}mm` : "沒什麼雨";
+const wxRain = w => w.rain >= 0.5 ? `雨量 ${w.rain}mm` : "沒下雨";
 function wxText(w){ const [i,n] = wxIcon(w.code); return `${i} ${n} ${Math.round(w.max)}°/${Math.round(w.min)}°,${wxRain(w)}`; }
-function renderWeather(){
-  $("#wxlist").innerHTML = TRIP.days.filter(d => d.wx).map(d => {
-    const w = d.wx, [ic, nm] = wxIcon(w.code);
-    return `<div class="wxrow"><div class="d">${esc(d.date)} (${esc(d.wk)})<small>${esc(CITIES[d.city].name)}</small></div><div class="i">${ic}</div><div class="t">${nm}<small>${Math.round(w.max)}°/${Math.round(w.min)}°</small></div><div class="p">${wxRain(w)}</div></div>`;
-  }).join("");
-}
-
 /* 每日行程: 日期按鈕 + 小公路 + 滑動 */
 let cur = store.get("day", 0);
 if (!(cur >= 0 && cur < TRIP.days.length)) cur = 0;
@@ -1186,7 +1140,7 @@ $("#dayCard").addEventListener("touchend", e => {
   const flat = Math.abs(dx) > Math.abs(dy) * 2.5;
   if (far && flat && dt < 700) setDay(cur + (dx < 0 ? 1 : -1));
 }, {passive:true});
-renderDays(); renderDay(false); buildRoad(); moveVehicle(cur, true); renderWeather();
+renderDays(); renderDay(false); buildRoad(); moveVehicle(cur, true);
 
 /* 住宿 */
 /* 住宿卡每行前面的小圖示: pin=地址、bed=房型、meal=早餐、bag=行李 */
@@ -1214,51 +1168,6 @@ $("#hotels").innerHTML = TRIP.hotels.map(h => {
     ${navHref ? `<div class="btnrow"><a class="btn nav" href="${esc(navHref)}" target="_blank" rel="noopener">開車導航</a></div>` : ""}
   </div>`;
 }).join("");
-
-/* 可打勾清單 */
-function checklist(key, items, listSel, barSel){
-  if (!items.length){ $(listSel).innerHTML = `<li class="done">全部完成✿</li>`; $(barSel).style.width = "100%"; return; }
-  const saved = store.get("ck_"+key, {});
-  const ul = $(listSel);
-  ul.innerHTML = items.map((t,i) => `
-    <li class="${saved[i]?"done":""}"><input type="checkbox" id="${key}${i}" ${saved[i]?"checked":""} data-i="${i}"><label for="${key}${i}">${esc(t)}</label></li>`).join("");
-  const bar = $(barSel);
-  const update = () => {
-    const n = ul.querySelectorAll("input:checked").length;
-    bar.style.width = items.length ? (n/items.length*100)+"%" : "0";
-  };
-  ul.addEventListener("change", e => {
-    const i = e.target.dataset.i; saved[i] = e.target.checked;
-    e.target.closest("li").classList.toggle("done", e.target.checked);
-    store.set("ck_"+key, saved); update();
-  });
-  update();
-}
-checklist("before", TRIP.before, "#l-before", "#p-before");
-
-/* 行李(分組) */
-(function(){
-  const flat = [];
-  const saved = store.get("ck_pack", {});
-  const box = $("#l-pack"), bar = $("#p-pack");
-  let out = "";
-  Object.entries(TRIP.packing).forEach(([g, arr]) => {
-    out += `<div class="group">${esc(g)}</div><ul class="check">`;
-    arr.forEach(t => {
-      const i = flat.length; flat.push(t);
-      out += `<li class="${saved[i]?"done":""}"><input type="checkbox" id="pk${i}" ${saved[i]?"checked":""} data-i="${i}"><label for="pk${i}">${esc(t)}</label></li>`;
-    });
-    out += `</ul>`;
-  });
-  box.innerHTML = out;
-  const update = () => { bar.style.width = flat.length ? (box.querySelectorAll("input:checked").length/flat.length*100)+"%" : "0"; };
-  box.addEventListener("change", e => {
-    saved[e.target.dataset.i] = e.target.checked;
-    e.target.closest("li").classList.toggle("done", e.target.checked);
-    store.set("ck_pack", saved); update();
-  });
-  update();
-})();
 
 /* 記帳 (兩個人: 臭豬 與 小豬) */
 /* 旅程已結束: 只顯示 TRIP.ledgerPreset，不再從手機輸入或讀手機裡存的帳，每支手機看到的都一樣 */
